@@ -18,6 +18,10 @@ jobs:
       url: ${{ steps.w.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+      - run: |
+          v=${GITHUB_SHA::7}
+          sed -i -E "s#(from ?'\./[A-Za-z]+\.js)'#\1?v=$v'#g" src/*.js
+          sed -i -E "s#(src/Entra\.js|src/estilo\.css)#\1?v=$v#" index.html
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
