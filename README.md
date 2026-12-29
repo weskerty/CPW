@@ -10,6 +10,10 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - En una sala privada, quien la crea elige el tiempo de turno y de partida: `RG_TT` y `RG_MT` en `src/Reglas.js`.
 - Al terminar, todos juegan a la vez hasta la partida siguiente, sin sumar puntos.
 
+## Enlaces
+
+La direccion del juego con `#CODIGO` al final abre esa sala, en cualquier dominio. Con 6 letras es una busqueda publica, con 5 una sala privada. Los enlaces viejos con `?sala=` siguen andando.
+
 ## Versiones
 
 - La version de reglas se calcula sola al publicar: `tools/lista.mjs` saca un hash de la simulacion, las armas, la red y los mapas. No hay que cambiar nada a mano.
