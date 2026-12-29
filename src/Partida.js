@@ -19,7 +19,7 @@ export class Partida{
   yo(){return{id:this.id,n:this.o.nombre(),ro:this.o.ropa()};}
   mapa(n){const R=this.o.mapas().m,l=Object.keys(R).filter(k=>n>4?R[k].w>=1600:n<3?R[k].w<=2000:1),q=l.filter(k=>!this.mapas.includes(k));const m=(q.length?q:l)[Math.random()*(q.length||l.length)|0];this.mapas.push(m);if(this.mapas.length>6)this.mapas.shift();return m;}
   async crea(js,mp){await MU_LISTO;this.monta(new Mundo(this.o.mapas(),{m:mp||this.mapa(js.length),r:Math.random()*4294967295,j:js}));}
-  monta(M){const v=this.M;this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.mt=performance.now();this.UI.monta();if(this.g)this.UI.espera('');}
+  monta(M){const v=this.M;this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.fo=new Map();if(!this.pra)this.bien={t:M.S.t,h:M.huella(),f:M.foto()};this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.mt=performance.now();this.UI.monta();if(this.g)this.UI.espera('');}
   practica(n){this.g=0;this.pra=1;const l=[this.yo()];for(let i=0;i<n;i++)l.push({id:'bot'+i,n:BO_N[(i+this.mapas.length)%8],bot:1,ro:this.o.azar()});return this.crea(l);}
   hum(){return this.M?this.M.S.j.filter(j=>!j.bot&&!j.out):[];}
   quien(){const S=this.M.S,j=S.j[S.tu.i];return j&&!j.bot&&!j.out?j.id:this.hum()[0]?.id;}
@@ -72,7 +72,7 @@ export class Partida{
     if(this.g===d.g&&(d.e<this.ep||d.e===this.ep&&!this.pide))return;if(this.g&&this.g!==d.g&&!this.cede)return;
     try{
       const o=JSON.parse(await MU_ABRE(t.c.join('')));await MU_LISTO;if(!this.o.mapas().m[o.S.m]||o.S.j.length>40)return;
-      const bu=this.bu,igual=this.g===d.g&&this.ep===d.e;this.g=d.g;this.ep=d.e;this.pra=0;this.pide=0;this.cede=0;this.monta(new Mundo(this.o.mapas(),o));this.UI.espera('');
+      const bu=this.bu,igual=this.g===d.g&&this.ep===d.e;this.g=d.g;this.ep=d.e;this.pra=0;this.pide=0;this.cede=0;{const N=new Mundo(this.o.mapas(),o),u=this.duda;this.duda=null;if(u&&N.huella()!==u.h){this.UI.aviso('Partida alterada');this.UI.salir();return;}this.monta(N);}this.UI.espera('');
       if(igual)for(const[q,m]of bu){for(const n of m.keys())if(n<=o.S.t)m.delete(n);this.bu.set(q,m);}
       for(const[q,x]of(this.pen||[]).splice(0))if(x.e===this.ep)this.tramo(q,x);
     }catch(e){this.UI.aviso('Error Partida '+(e.message||e));}
@@ -84,13 +84,19 @@ export class Partida{
     for(const[m,c]of d.i)for(let q=0;q<min(200,c|0);q++,k++,n++)if(n>this.M.S.t&&n<this.M.S.t+20000)b.set(n,[m&7,(d.v.find(v=>v[0]===k)||[0,null])[1],a,w]);
     this.lt=performance.now();
   }
-  compara(){if(this.pra||!this.red)return;const t=this.M.S.t,h=this.M.huella();this.anota(this.id,t,h);this.red.todos({k:'h',e:this.ep,t,h});}
+  compara(){if(this.pra||!this.red)return;const t=this.M.S.t,h=this.M.huella();this.fo.set(t,this.M.foto());if(this.fo.size>3)this.fo.delete(this.fo.keys().next().value);this.anota(this.id,t,h);this.red.todos({k:'h',e:this.ep,t,h});}
   anota(p,t,h){
-    const m=this.hs.get(t)||new Map();m.set(p,h);this.hs.set(t,m);if(this.hs.size>12)this.hs.delete(this.hs.keys().next().value);
-    const y=m.get(this.id);if(y==null||m.size<2||m.ya)return;const c={};m.forEach(v=>c[v]=(c[v]||0)+1);
-    const L=Object.entries(c).sort((a,b)=>b[1]-a[1]);if(L.length<2)return;const e=L[0][1]===L[1][1],A=this.hum()[0]?.id,bien=e?m.get(A):+L[0][0];
-    if(bien!=null&&y!==bien){const q=[...m].find(x=>x[1]===bien)?.[0];if(q&&q!==this.id){m.ya=1;this.pide=performance.now();this.red.a(q,{k:'r',e:this.ep});}}
-    else if(bien!=null)m.forEach((v,q)=>{if(v!==bien&&!m.ya){m.ya=1;this.UI.aviso(this.nom(q)+' tenia otra jugada, se corrigio');}});
+    const m=this.hs.get(t)||new Map(),G=this.red.gente.map(x=>x.id);m.set(p,h);this.hs.set(t,m);if(this.hs.size>12)this.hs.delete(this.hs.keys().next().value);
+    const y=m.get(this.id),n=this.hum().filter(j=>j.id===this.id||G.includes(j.id)).length;if(y==null||m.ya)return;const c={};m.forEach(v=>c[v]=(c[v]||0)+1);
+    const L=Object.entries(c).sort((a,b)=>b[1]-a[1]),f=m.size<n;if(L.length<2){if(!f&&this.fo.has(t))this.bien={t,h:y,f:this.fo.get(t)};return;}
+    if(f&&!m.fz){m.tm??=setTimeout(()=>{m.fz=1;if(this.hs.get(t)===m)this.anota(this.id,t,y);},2500);return;}
+    m.ya=1;
+    if(L[0][1]===L[1][1]){
+      this.UI.aviso('Las jugadas no coinciden, se repite el turno');
+      if(this.hum()[0]?.id===this.id){this.monta(new Mundo(this.o.mapas(),JSON.parse(this.bien.f)));this.envia();}else this.duda=this.bien;return;
+    }
+    const bien=+L[0][0];if(y!==bien){this.pide=performance.now();this.red.a([...m].find(x=>x[1]===bien)[0],{k:'r',e:this.ep});}
+    else m.forEach((v,q)=>{if(v!==bien)this.UI.aviso(this.nom(q)+' tenia otra jugada, se corrigio');});
   }
   nom(p){return this.M?.S.j.find(j=>j.id===p)?.n||this.ps.get(p)?.n||'Jugador';}
   dato(p,d){
@@ -100,7 +106,7 @@ export class Partida{
     else if(d.k==='t')this.tramo(p,d);
     else if(d.k==='f')this.recibe(p,d);
     else if(d.k==='h'){if(d.e===this.ep&&this.g)this.anota(p,d.t,d.h);}
-    else if(d.k==='r'){if(this.g&&d.e===this.ep)this.envia(p,0);}
+    else if(d.k==='r'){if(this.g&&d.e===this.ep)p===this.quien()?this.envia():this.envia(p,0);}
     else if(d.k==='c'||d.k==='m'){const t=performance.now();if(s&&t-s.l<350)return;if(s)s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else this.UI.gesto(p,String(d.x||''));}
     else if(d.k==='g')this.UI.gallina(p,!!d.x);
   }

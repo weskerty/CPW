@@ -60,7 +60,7 @@ class Pingu{
     this.ba.visible=this.tx.visible=vi;this.c.visible=true;this.c.position.set(x,y);
     if(this.nn!==j.n){this.nn=j.n;this.tx.text=j.n;}
     if(this.hp!==j.v){this.hp=j.v;const p=min(1,j.v/RG_VIDA);this.ba.clear().roundRect(-23,-48,46,8,4).fill(0x10233c).roundRect(-21.5,-46.5,43*max(.02,p),5,2.5).fill(p>.6?0x62d63a:p>.3?0xffc528:0xff4a3f);}
-    this.fl.visible=vi&&T.i===this.i&&T.f!=='final';this.fl.y=-84+sin(t*6)*4;
+    this.fl.visible=vi&&!h&&T.i===this.i&&T.f!=='final';this.fl.y=-84+sin(t*6)*4;
     const A=V.arma(j,this.i),D=yo&&vi&&A?AR[A]:null,b=vi?V.M.B(j):null,v=b?b.linvel():{x:0,y:0},q=D?'_'+D.q:'';
     let k='idle'+q,c,giro=0;
     if(!vi)k='';else if(T.f==='final')k=V.puesto(this.i)===0?'win':'lose_01';
