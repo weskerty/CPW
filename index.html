@@ -1,1 +1,32 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><title>Crazy Penguin Wars</title><p>Armando el juego
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Crazy Penguin Wars</title>
+<meta name="description" content="Batallas de pinguinos por turnos en el navegador, de 2 a 8 jugadores, gratis y sin servidor.">
+<meta name="theme-color" content="#0b6fc2">
+<meta property="og:title" content="Crazy Penguin Wars">
+<meta property="og:description" content="Batallas de pinguinos por turnos, de 2 a 8 jugadores, gratis.">
+<link rel="icon" href="recursos/ui/logo.webp">
+<link rel="manifest" href="app.json">
+<link rel="stylesheet" href="src/estilo.css">
+</head>
+<body>
+<div id="J"></div>
+<div id="H" hidden>
+<ol id="HJ"></ol>
+<div id="HT"><small id="HR"></small><b id="HS"></b><span id="HN"></span></div>
+<div id="HB"><button id="BV" title="Voz (V)">🎙️</button><button id="BC" title="Chat (Enter)">💬</button><button id="BM" title="Menu (Esc)">☰</button></div>
+<div id="AV"></div><div id="GR"></div>
+<div id="CH"></div><form id="CF" hidden><input id="CI" maxlength="160" placeholder="Escribi un mensaje" autocomplete="off"><button>➤</button></form>
+<div id="ES" hidden><span></span></div>
+<div id="TI"><button id="TA">◀</button><button id="TD">▶</button></div>
+<div id="TS"><button id="TJ">▲</button></div>
+<div id="BA"><button id="BE" title="Emotes (E)"><img src="recursos/emotes/laugh.webp" alt=""></button><button id="BW" title="Armas (Q)"><img id="WI" alt=""><b id="WM"></b><span id="WN"></span></button><button id="BP" title="Terminar turno">⏭</button></div>
+</div>
+<div id="P" hidden></div>
+<div id="C"><h1><span>Crazy</span> <span>Penguin</span> <span>Wars</span></h1><div id="CB"><i></i></div><p id="CP">Cargando</p></div>
+<script type="module" src="src/Entra.js"></script>
+</body>
+</html>

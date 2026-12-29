@@ -93,16 +93,11 @@ export class Mundo{
   LUGAR(n){
     const{w,a,s}=this.M,L=this.S.j.filter(j=>j.b!=null).map(j=>this.B(j).translation()),g=GR(65535,GT|GO|GC),bola=new RP.Ball(PR+3);
     const OK=(x,y,d)=>x>60&&x<w-60&&y<a-50&&!this.W.intersectionWithShape({x,y},0,bola,undefined,g)&&L.every(p=>{const u=p.x-x,v=p.y-y;return u*u+v*v>d*d;});
-    if(n!=null&&n<s.length&&OK(s[n][0],s[n][1],60))return s[n];
-    for(let i=0;i<60;i++){
-      const x=70+this.RN()*(w-140);let y=-400;
-      const c=1+floor(this.RN()*3);
-      for(let k=0;k<c;k++){
-        const h=this.W.castRayAndGetNormal(new RP.Ray({x,y},{x:0,y:1}),a+400-y,false,undefined,GR(65535,GT));
-        if(!h)break;y+=h.timeOfImpact;
-        if(h.normal.y<-.8&&y>40&&OK(x,y-PR-5,i<40?170:60))return[x,y-PR-5];
-        y+=30;
-      }
+    const RY=(x,y)=>this.W.castRayAndGetNormal(new RP.Ray({x,y},{x:0,y:1}),a+400-y,false,undefined,GR(65535,GT)),LL=this.M.t==='winter'?-.94:-.82;
+    if(n!=null&&n<s.length&&OK(s[n][0],s[n][1],60)){const h=RY(...s[n]);if(h&&h.normal.y<LL&&s[n][1]+h.timeOfImpact<a-20)return s[n];}
+    for(let i=0;i<300;i++){
+      const x=70+this.RN()*(w-140),y=30+this.RN()*(a-110);if(!OK(x,y,0))continue;
+      const h=RY(x,y),z=h?y+h.timeOfImpact-PR-14:0;if(h&&h.normal.y<(i<150?LL:-.8)&&OK(x,z,i<100?170:i<220?90:52))return[x,z];
     }
     const q=s[floor(this.RN()*s.length)];return[q[0],q[1]-20];
   }
@@ -273,7 +268,7 @@ export class Mundo{
     if(this.RN()<.42&&S.c.length<5)this.CAE();
   }
   CAE(){
-    const x=80+this.RN()*(this.M.w-160),b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,-60).setLinearDamping(2.2).setAngularDamping(3));
+    const[x,Y]=this.LUGAR(),h=this.W.castRay(new RP.Ray({x,y:Y},{x:0,y:-1}),520,true,undefined,GR(65535,GT|GO)),b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,max(-80,Y-(h?max(0,h.timeOfImpact-24):520))).setLinearDamping(2.2).setAngularDamping(3));
     this.W.createCollider(RP.ColliderDesc.cuboid(15,15).setDensity(.03).setFriction(.8).setCollisionGroups(GR(GC,TODO|GM)),b);
     const r=this.RN();this.S.c.push({id:this.S.n++,k:r<.4?'vida':r<.8?'muni':'punto',v:20,b:b.handle});this.EV.push(['caja',x]);
   }
