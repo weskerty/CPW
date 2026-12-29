@@ -19,7 +19,7 @@ export class Partida{
   yo(){return{id:this.id,n:this.o.nombre(),ro:this.o.ropa()};}
   mapa(n){const R=this.o.mapas().m,l=Object.keys(R).filter(k=>n>4?R[k].w>=1600:n<3?R[k].w<=2000:1),q=l.filter(k=>!this.mapas.includes(k));const m=(q.length?q:l)[Math.random()*(q.length||l.length)|0];this.mapas.push(m);if(this.mapas.length>6)this.mapas.shift();return m;}
   async crea(js,mp){await MU_LISTO;this.monta(new Mundo(this.o.mapas(),{m:mp||this.mapa(js.length),r:Math.random()*4294967295,j:js}));}
-  monta(M){const v=this.M;this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.UI.monta();}
+  monta(M){const v=this.M;this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.mt=performance.now();this.UI.monta();if(this.g)this.UI.espera('');}
   practica(n){this.g=0;this.pra=1;const l=[this.yo()];for(let i=0;i<n;i++)l.push({id:'bot'+i,n:BO_N[(i+this.mapas.length)%8],bot:1,ro:this.o.azar()});return this.crea(l);}
   hum(){return this.M?this.M.S.j.filter(j=>!j.bot&&!j.out):[];}
   quien(){const S=this.M.S,j=S.j[S.tu.i];return j&&!j.bot&&!j.out?j.id:this.hum()[0]?.id;}
@@ -134,7 +134,9 @@ export class Partida{
     const H=this.hum(),B=this.M.S.j.some(j=>j.bot&&!j.out);
     if(H.length&&this.quien()===this.id)for(const j of H)if(j.id!==this.id&&!G.includes(j.id)){j.fu=(j.fu||0)+1;if(j.fu>8){j.fu=0;this.fuera(j.id);}}else j.fu=0;
     if(!L.length&&!B){this.UI.aviso('Todos salieron');this.g=0;this.practica(1);return;}
-    const q=this.quien();if(q!==this.id){
+    const mj=this.M.S.j[this.mi];if((!mj||mj.out)&&this.ti%6===0)R.todos({k:'q'});
+    const q=this.quien();if(q!==this.qa){this.qa=q;this.mt=t;}
+    if(q!==this.id){
       const cola=H.map(j=>j.id).filter(p=>p!==q&&(p===this.id||G.includes(p))),n=cola.indexOf(this.id),au=!G.includes(q),es=t-max(this.lt||0,this.mt||0);
       if(n>=0&&es>(au?1500:7000)+n*3000&&!this.sig){this.sig=1;this.mt=t;this.M.EVEN(['-',q]);this.V.ev(this.M.EV);this.M.EV=[];this.UI.aviso(this.nom(q)+' salio');this.envia().finally(()=>this.sig=0);}
     }
