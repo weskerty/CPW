@@ -10,6 +10,13 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - En una sala privada, quien la crea elige el tiempo de turno y de partida: `RG_TT` y `RG_MT` en `src/Reglas.js`.
 - Al terminar, todos juegan a la vez hasta la partida siguiente, sin sumar puntos.
 
+## Versiones
+
+- La version de reglas se calcula sola al publicar: `tools/lista.mjs` saca un hash de la simulacion, las armas, la red y los mapas. No hay que cambiar nada a mano.
+- Si cambia uno de esos archivos, cambia la version y las salas publicas quedan separadas de la anterior. Si cambia solo la interfaz o un dibujo, sigue igual.
+- Para que otro archivo cuente, se agrega a la lista de esa herramienta.
+- `sw.js` guarda el juego en Cache API (`CPW`). Al abrir baja en segundo plano solo lo que cambio y lo usa en la apertura siguiente.
+
 ## Carpetas
 
 | Carpeta | Que hay | Licencia |
@@ -19,6 +26,8 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 | `recursos/` | Dibujos, sonidos y mapas del juego original | No son nuestros, ver `recursos/LEEME.md` |
 | `fuentes/` | Letras | OFL |
 | `tools/` | Pruebas y empaquetador de recursos | MIT |
+
+`tools/iconos.py` arma los iconos de `recursos/pwa`.
 
 ## Creditos
 

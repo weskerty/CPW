@@ -8,7 +8,11 @@
 <meta name="theme-color" content="#0b6fc2">
 <meta property="og:title" content="Crazy Penguin Wars">
 <meta property="og:description" content="Batallas de pinguinos por turnos, de 2 a 8 jugadores, gratis.">
-<link rel="icon" href="recursos/ui/logo.webp">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="recursos/pwa/icono-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="recursos/pwa/apple-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:image" content="https://weskerty.github.io/CPW/recursos/pwa/icono-512.png">
 <link rel="manifest" href="app.json">
 <link rel="stylesheet" href="src/estilo.css">
 </head>
@@ -21,6 +25,7 @@
 <div id="HB"><button id="BV" title="Voz (V)">🎙️</button><button id="BC" title="Chat (Enter)">💬</button><button id="BM" title="Menu (Esc)">☰</button></div>
 <div id="GR"></div><div id="FI" hidden></div>
 <div id="CH"></div><form id="CF" hidden><input id="CI" maxlength="160" placeholder="Escribi un mensaje" autocomplete="off"><button>➤</button></form>
+<div id="MA" hidden></div>
 <div id="TI"><button id="TA">◀</button><button id="TD">▶</button></div>
 <div id="TS"><button id="TJ">▲</button></div>
 <div id="BA"><button id="BW" title="Armas (Q)"><img id="WI" alt=""><b id="WM"></b><span id="WN"></span></button></div>

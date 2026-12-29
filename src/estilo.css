@@ -113,7 +113,13 @@ label{display:flex;gap:10px;align-items:center;margin-top:9px}label input[type=r
 #FI img{height:120px;margin:4px 0;display:block;margin-inline:auto;transition:height .5s}#FI.ch img{height:0}#FI.ch h2{font-size:24px}
 #FI p{display:inline-block;background:#0b2c55cc;border-radius:12px;padding:4px 14px;font-size:15px}
 #HJ small{font-weight:500;font-size:11px;opacity:.9}
-@media(max-height:520px){.ge{grid-template-columns:repeat(8,1fr);margin:6px 0}.ge div{min-height:70px}.ge canvas{width:50px;height:50px}#FI img{height:70px}#P.mn{place-items:center}#MM{width:min(720px,100%);display:grid;grid-template-columns:1fr 1.2fr;column-gap:16px;align-items:center}#MM h1{font-size:40px}#MM canvas{width:130px;height:136px}#MM>div{grid-column:2;grid-row:1/4}#MM small{grid-column:1/3}#CH{bottom:calc(84px + var(--sa))}}
+#MM p.nu{text-align:center;font-weight:600;margin:0}
+#MA{position:absolute;left:50%;bottom:calc(112px + var(--sa));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;width:max-content;max-width:94vw;font-size:13px;background:#0b2c55d0;border-radius:12px;padding:6px 12px}
+#MA b,.ay b{white-space:nowrap}#MA b{background:#fff;color:var(--ti);text-shadow:none;border-radius:7px;padding:0 7px;margin-right:5px}
+.md #TI,.md #TS{display:none}
+.md #P :focus{outline:4px solid #ffd23f;outline-offset:2px}
+input[type=checkbox]{width:26px;height:26px;accent-color:var(--ve)}
+@media(max-height:520px){.bu h4{font-size:19px;margin:2px 0}.bu p{margin-top:2px}.bu .ge{margin:4px 0}.bu .ti{margin-top:4px}.ge{grid-template-columns:repeat(8,1fr);margin:6px 0}.ge div{min-height:70px}.ge canvas{width:50px;height:50px}#FI img{height:70px}#P.mn{place-items:center}#MM{width:min(720px,100%);display:grid;grid-template-columns:1fr 1.2fr;column-gap:16px;align-items:center}#MM h1{font-size:40px}#MM canvas{width:130px;height:136px}#MM>div{grid-column:2;grid-row:1/4}#MM small{grid-column:1/3}#CH{bottom:calc(84px + var(--sa))}}
 @media(max-width:560px){.bu{margin-top:54px}.ge div{min-height:78px}.ge canvas{width:56px;height:56px}#BW{width:66px!important;height:62px!important}#TI button,#TS button{width:56px;height:56px}#CH{bottom:calc(150px + var(--sa))}#CF{bottom:calc(150px + var(--sa))}#CH.ab{bottom:calc(200px + var(--sa))}}
 @media(max-width:700px),(max-height:520px){
 :root{--bw:clamp(33px,10.4vw,38px)}
