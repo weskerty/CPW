@@ -1,9 +1,9 @@
 export function LO1(o){
-  const id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join(''),G=new Map();let c=null,cod='';
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(32)),b=>b.toString(16).padStart(2,'0')).join(''),G=new Map();let c=null,cod='',pu=false;
   const E=(k,...a)=>o[k]?.(...a),D=(p,d)=>setTimeout(()=>c?.postMessage({f:id,t:p,d}),30+Math.random()*50);
   const iv=setInterval(()=>{c?.postMessage({f:id,v:1});const t=Date.now();G.forEach((v,p)=>{if(t-v>4000){G.delete(p);E('sale',p);}});},700);
-  const R={get yo(){return id;},get sala(){return cod;},get host(){return[...G.keys()].every(p=>id<p);},publica:false,get gente(){return[...G.keys()].map(id=>({id,directo:true,ms:50}));},
-    async entrar(x){cod=x;c=new BroadcastChannel('cpw'+x);c.onmessage=({data:m})=>{if(m.x){if(G.delete(m.f))E('sale',m.f);return;}const n=!G.has(m.f);if(n&&G.size>=o.max-1)return;G.set(m.f,Date.now());if(n){c.postMessage({f:id,v:1});E('entra',m.f);}if(m.d&&(!m.t||m.t===id))E('dato',m.f,m.d);};c.postMessage({f:id,v:1});E('sala',x);},
-    jugar(){return R.entrar('LOCAL');},todos(d){D(0,d);},a(p,d){D(p,d);},rapido(){},salir(){},fin(){clearInterval(iv);c?.postMessage({f:id,x:1});c?.close();c=null;cod='';}};
+  const R={get yo(){return id;},get sala(){return cod;},get host(){return[...G.keys()].every(p=>id<p);},get publica(){return pu;},get gente(){return[...G.keys()].map(id=>({id,directo:true,ms:50}));},
+    async entrar(x){cod=x;pu=x==='LOCAL';c=new BroadcastChannel('cpw'+x);c.onmessage=({data:m})=>{if(m.x){if(G.delete(m.f))E('sale',m.f);return;}const n=!G.has(m.f);if(n&&G.size>=o.max-1)return;G.set(m.f,Date.now());if(n){c.postMessage({f:id,v:1});E('entra',m.f);}if(m.d&&(!m.t||m.t===id))E('dato',m.f,m.d);};c.postMessage({f:id,v:1});E('sala',x);},
+    jugar(){pu=true;return R.entrar('LOCAL');},todos(d){D(0,d);},a(p,d){D(p,d);},rapido(){},salir(){},fin(){clearInterval(iv);c?.postMessage({f:id,x:1});c?.close();c=null;cod='';}};
   addEventListener('pagehide',R.fin);return R;
 }

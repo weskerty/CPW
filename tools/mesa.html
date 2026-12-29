@@ -3,6 +3,15 @@
 <button id="M">Sumar jugador</button>
 <script>
 const q=new URLSearchParams(location.search),s=q.get('sala')||'PRUEBA7';let n=0;
-const S=()=>{const f=document.createElement('iframe');f.allow='microphone;autoplay;clipboard-write';f.title='Jugador '+(++n);f.src='../?sala='+s+'&nombre=Jugador'+n+(q.has('local')?'&local=1':'')+(q.has('tactil')?'&tactil=1':'');if(q.has('alto'))f.style.cssText='flex:none;width:844px;height:'+q.get('alto')+'px';document.body.append(f);document.body.className=n>2?'d':'';};
+const OIDO=(f,n)=>{
+  const l=document.createElement('ol');l.id='O'+n;l.setAttribute('aria-label','Sonidos '+n);l.style.cssText='position:fixed;left:0;bottom:0;max-height:45%;overflow:auto;background:#000a;color:#fff;font:12px monospace;z-index:3;margin:0;padding-left:30px';document.body.append(l);
+  const D=k=>{const d=f.contentDocument,e=document.createElement('li');e.textContent=k+' | reloj '+(d.querySelector('#HS')?.textContent||'-')+' '+(d.querySelector('#HR')?.textContent||'');l.prepend(e);while(l.children.length>60)l.lastChild.remove();};
+  const P=()=>{const w=f.contentWindow;if(!w.AudioContext||w.oid)return;w.oid=1;const U=new WeakMap(),B=new WeakMap(),F=w.fetch;w.fetch=async(...a)=>{const r=await F(...a),A=r.arrayBuffer.bind(r);r.arrayBuffer=async()=>{const b=await A();U.set(b,String(a[0]).split('/').pop());return b;};return r;};
+    const X=w.BaseAudioContext.prototype,G=X.decodeAudioData;X.decodeAudioData=function(b){const u=U.get(b);return G.call(this,b).then(r=>{B.set(r,u);return r;});};
+    const S=w.AudioBufferSourceNode.prototype,T=S.start;S.start=function(a,o){D(B.get(this.buffer)+(o?' desde '+o.toFixed(1):''));return T.apply(this,arguments);};
+    const M=w.HTMLMediaElement.prototype,Y=M.play;M.play=function(){const r=Y.call(this);r.then(()=>D('pista '+this.src.split('/').pop()),e=>D('pista no '+e.name));return r;};};
+  f.addEventListener('load',P);const v=setInterval(()=>{if(f.contentWindow?.location.href!=='about:blank'){P();if(f.contentWindow.oid)clearInterval(v);}},5);
+};
+const S=()=>{const f=document.createElement('iframe');f.allow='microphone;autoplay;clipboard-write';f.title='Jugador '+(++n);f.src='../?'+(q.has('menu')?'':'sala='+s+'&')+'nombre=Jugador'+n+(q.has('local')?'&local=1':'')+(q.has('tactil')?'&tactil=1':'');if(q.has('alto'))f.style.cssText='flex:none;width:844px;height:'+q.get('alto')+'px';document.body.append(f);if(q.has('oido'))OIDO(f,n);document.body.className=n>2?'d':'';};
 document.querySelector('#M').onclick=S;for(let i=0;i<(q.get('n')||2);i++)S();
 </script></html>

@@ -2,12 +2,13 @@ export const RG_ROTAS=['doom','mega','vaci','orbi'];
 export const RG_MAX=8,RG_VIDA=150,RG_G=600,RG_R=22;
 export const RG_TURNO=n=>[20,20,20,18,16,14,12,10,10][n]*60;
 export const RG_RONDAS=n=>[6,6,6,5,4,4,3,3,3][n];
+export const RG_TT=[0,10,15,20,30,45,60],RG_MT=[0,3,5,8,12,20],RG_CF=c=>Array.isArray(c)&&c.length===2&&RG_TT.includes(c[0])&&RG_MT.includes(c[1]);
 const bum=(d,r,i,a,b,o)=>({x:[d,r,i,a,b],...o});
 const mis=(s,a,o)=>({s,r:6,d:.05,b:0,g:1,k:'t',t:900,a,...o});
 const gra=(s,t,a,o)=>({s,r:7,d:.05,b:.5,g:1,k:'r',t,a,...o});
 const zona=(s,t,c,o)=>({s,r:4,d:.02,b:0,g:1,k:'r',t,a:[],z:1,cada:c,...o});
-const V=[170,1050],FU=zona('fuego',260,{t:26,x:[4,45,0,0,0],st:'fu'}),AC=zona('acido',240,{t:30,x:[4,42,0,0,0],st:'ac'}),GA=zona('gas',330,{t:30,x:[5,85,0,0,0]},{g:.04,b:.4});
-const PL=(d,r,n,a)=>({s:'ammo_fire_plasma',r:6,d:.02,b:.3,g:.25,k:'b',t:55,tr:'plasma',a:[bum(d,r,220,30,48,{fx:'plasma',so:'plasma'}),...(n?[{h:[{c:2,v:[260,260],f:a,P:n}]}]:[])]});
+const V=[170,1050],VC=[90,760],FU=zona('fuego',260,{t:26,x:[4,45,0,0,0],st:'fu'}),AC=zona('acido',240,{t:30,x:[4,42,0,0,0],st:'ac'}),GA=zona('gas',330,{t:30,x:[5,85,0,0,0]},{g:.04,b:.4});
+const PL=(d,r,n,a)=>({s:'plasma',r:6,d:.02,b:.3,g:.25,k:'b',t:55,tr:'plasma',a:[bum(d,r,220,30,48,{fx:'plasma',so:'plasma'}),...(n?[{h:[{c:2,v:[260,260],f:a,P:n}]}]:[])]});
 export const RG_ARMAS={
 nuke:{n:'Bazuca',i:'bazooka',s:'bazooka',q:'large_weapon',t:'p',m:99,so:'cohete',e:[{v:V,P:mis('ammo_bazooka',[bum(42,150,330,58,76)],{tr:'humo'})}]},
 puno:{n:'Pinazo',i:'punch',s:'punch',q:'punch',t:'a',m:99,so:'puno',e:[{X:bum(25,40,560,0,0,{am:1,fx:'golpe',so:'puno_g'}),l:42}]},
@@ -17,22 +18,22 @@ roca:{n:'Roca',i:'rock',s:'rock',q:'large_object',t:'p',m:4,so:'piedra',e:[{v:[1
 mbaz:{n:'Mini bazuca',i:'minigun_bazooka',s:'minigun_bazooka',q:'large_weapon',t:'p',m:3,so:'cohetitos',e:[{c:4,d:18,v:V,f:5,P:mis('ammo_minigun_bazooka',[bum(18,80,190,30,40)],{r:4,tr:'humo'})}]},
 esco:{n:'Escopeta',i:'shotgun',s:'shotgun',q:'large_weapon',t:'a',m:4,so:'escopeta',e:[{c:9,f:16,R:520,X:bum(8,26,85,4,9,{fx:'bala',so:'perdigon'})}]},
 fran:{n:'Rifle de precision',i:'sniper_rifle',s:'sniper_rifle',q:'large_weapon',t:'a',m:3,so:'franco',e:[{R:2600,X:bum(55,26,260,4,7,{fx:'bala',so:'pega'})}]},
-mini:{n:'Ametralladora',i:'jatimatic',s:'chocolate_cannon',q:'large_weapon',t:'a',m:3,so:'mini',e:[{c:22,d:4,f:9,z:1,R:900,X:bum(4,18,48,6,11,{fx:'bala',so:'pega'})}]},
-dina:{n:'Dinamita',i:'dynamite',s:'dynamite',q:'large_object',t:'x',m:3,so:'mecha',e:[{v:[90,90],P:gra('ammo_dynamite',270,[bum(78,260,500,88,120,{so:'bum_g'})],{b:0,tr:'chispa'})}]},
+mini:{n:'Ametralladora',i:'jatimatic',s:'jatimatic',q:'large_weapon',t:'a',m:3,so:'mini',e:[{c:22,d:4,f:9,z:1,R:900,X:bum(4,18,48,6,11,{fx:'bala',so:'pega'})}]},
+dina:{n:'Dinamita',i:'dynamite',s:'dynamite',q:'large_object',t:'p',m:3,so:'mecha',e:[{v:VC,P:gra('ammo_dynamite',270,[bum(78,260,500,88,120,{so:'bum_g'})],{b:0,tr:'chispa'})}]},
 mort:{n:'Mortero',i:'mortar',s:'mortar',q:'large_weapon',t:'p',m:2,so:'mortero',e:[{v:[130,1380],P:mis('ammo_mortar',[bum(70,240,430,86,108)],{r:8,tr:'humo'})}]},
 pega:{n:'Bomba pegajosa',i:'sticky_bomb',s:'ammo_sticky_bomb',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_sticky_bomb',170,[bum(52,150,330,70,92,{st:'pe'})],{pe:1})}]},
 molo:{n:'Molotov',i:'molotov',s:'molotov',q:'small_object',t:'p',m:3,so:'molotov',e:[{v:V,P:mis('ammo_molotov',[bum(10,60,60,0,0,{st:'fu',fx:'fuego',so:'fuego'}),{h:[{c:8,v:[120,260],f:150,P:FU}]}],{gi:1,tr:'chispa'})}]},
-gas:{n:'Granada de gas',i:'gas_grenade',s:'gas_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_gas_grenade',170,[bum(5,60,40,0,0,{fx:'gas',so:'gas'}),{h:[{c:6,v:[20,70],f:360,P:GA}]}])}]},
-limo:{n:'Limon acido',i:'acid_lemon',s:'acid_lemon_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_acid_lemon_grenade',160,[bum(22,130,200,0,0,{st:'ac',fx:'acido',so:'limon'}),{h:[{c:8,v:[120,300],f:160,P:AC}]}])}]},
-raci:{n:'Granada racimo',i:'cluster_grenade',s:'cluster_grenade',q:'small_object',t:'p',m:2,so:'lanza',e:[{v:V,P:gra('ammo_cluster_grenade',165,[bum(34,130,280,50,66),{h:[{c:6,v:[190,330],f:110,P:gra('ammo_frag_grenade',95,[bum(24,100,230,34,48)],{r:4})}]}])}]},
-crac:{n:'Cohete racimo',i:'cluster_rocket',s:'cluster_rocket',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_cluster_rocket_01',[bum(28,130,240,45,60),{h:[{c:5,v:[180,300],f:100,P:mis('ammo_cluster_rocket_02',[bum(24,95,210,34,46)],{r:4,tr:'humo'})}]}],{k:'b',t:58,tr:'humo'})}]},
-frag:{n:'Misil de esquirlas',i:'flak_missile',s:'fragmentation_missile',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_fragmentation_missile',[bum(34,150,290,52,70,{so:'flak'}),{h:[{c:12,v:[420,620],f:200,P:mis('ammo_fragmentation_missile_child',[bum(9,26,80,8,14,{fx:'bala',so:'pega'})],{r:3,t:200})}]}],{k:'b',t:105,tr:'humo'})}]},
+gas:{n:'Granada de gas',i:'gas_grenade',s:'gas_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_gas_grenade',180,[bum(5,60,40,0,0,{fx:'gas',so:'gas'}),{h:[{c:6,v:[20,70],f:360,P:GA}]}])}]},
+limo:{n:'Limon acido',i:'acid_lemon',s:'acid_lemon_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_acid_lemon_grenade',180,[bum(22,130,200,0,0,{st:'ac',fx:'acido',so:'limon'}),{h:[{c:8,v:[120,300],f:160,P:AC}]}])}]},
+raci:{n:'Granada racimo',i:'cluster_grenade',s:'cluster_grenade',q:'small_object',t:'p',m:2,so:'lanza',e:[{v:V,P:gra('ammo_cluster_grenade',180,[bum(34,130,280,50,66),{h:[{c:6,v:[190,330],f:110,P:gra('ammo_frag_grenade',95,[bum(24,100,230,34,48)],{r:4})}]}])}]},
+crac:{n:'Cohete racimo',i:'cluster_rocket',s:'cluster_rocket',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_cluster_rocket_01',[bum(28,130,240,45,60),{h:[{c:5,v:[180,300],f:130,ab:1,P:mis('ammo_cluster_rocket_02',[bum(24,95,210,34,46)],{r:4,tr:'humo'})}]}],{k:'b',t:420,ca:120,tr:'humo'})}]},
+frag:{n:'Misil de esquirlas',i:'flak_missile',s:'fragmentation_missile',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_fragmentation_missile',[bum(34,150,290,52,70,{so:'flak'}),{h:[{c:12,v:[420,620],f:200,ab:1,P:mis('ammo_fragmentation_missile_child',[bum(9,26,80,8,14,{fx:'bala',so:'pega'})],{r:3,t:200})}]}],{k:'b',t:420,ca:90,tr:'humo'})}]},
 tala:{n:'Taladro',i:'drillbot',s:'drillbot',q:'large_object',t:'p',m:3,so:'taladro',e:[{v:V,P:mis('ammo_drillbot',[bum(34,95,300,45,60)],{r:8,D:{v:125,t:150,c:14,x:[13,48,60,30,38]}})}]},
 perf:{n:'Cohete perforante',i:'armor_piercing_rocket',s:'armor_piercing_rocket',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_armor_piercing_rocket',[bum(62,170,380,62,80)],{D:{j:1,v:640,t:17,c:3,x:[7,40,60,17,22]},tr:'humo'})}]},
 saco:{n:'Escopeta de salva',i:'beanbag_gun',s:'bean_bag',q:'small_weapon',t:'a',m:3,so:'bolsa',e:[{v:[900,900],P:mis('ammo_bean_bag',[bum(14,34,900,3,6,{fx:'golpe',so:'bolsa_g'})],{g:.25,t:90,k:'b'})}]},
 riel:{n:'Canon de riel',i:'railgun',s:'railgun',q:'small_weapon',t:'a',m:1,so:'riel',e:[{R:3000,pa:1,ra:'riel',X:bum(65,26,330,10,14,{fx:'plasma'})}]},
 llam:{n:'Lanzallamas',i:'flamethrower',s:'flamethrower',q:'large_weapon',t:'a',m:2,so:'lanzallamas',e:[{c:14,d:7,v:[480,480],f:10,z:1,P:{s:'fuego',r:4,d:.02,b:0,g:.45,k:'b',t:46,a:[bum(4,34,20,0,0,{st:'fu',fx:'nada'}),{h:[{c:1,v:[0,0],f:0,P:{...FU,t:130,cada:{...FU.cada,am:1}}}]}]}}]},
-napa:{n:'Napalm',i:'napalm',s:'napalm',q:'large_object',t:'x',m:2,so:'mecha',e:[{v:[90,90],P:gra('ammo_napalm',240,[bum(30,140,260,30,42,{st:'fu',fx:'fuego',so:'fuego'}),{h:[{c:12,v:[180,420],f:170,P:FU}]}],{b:0,tr:'chispa'})}]},
+napa:{n:'Napalm',i:'napalm',s:'napalm',q:'large_object',t:'p',m:2,so:'mecha',e:[{v:VC,P:gra('ammo_napalm',240,[bum(30,140,260,30,42,{st:'fu',fx:'fuego',so:'fuego'}),{h:[{c:12,v:[180,420],f:170,P:FU}]}],{b:0,tr:'chispa'})}]},
 cind:{n:'Granada de brasas',i:'cinder_grenade',s:'cinder_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_cinder_grenade',230,[bum(42,110,280,58,76,{st:'fu'}),{h:[{c:5,v:[150,280],f:140,P:FU}]}],{tr:'chispa'})}]},
 beng:{n:'Bengala',i:'flaregun',s:'flare_gun',q:'small_weapon',t:'a',m:3,so:'bengala',e:[{v:[620,620],P:gra('ammo_flaregun_sparkle',190,[bum(24,80,130,0,0,{st:'fu',fx:'fuego',so:'fuego'})],{b:.7,g:.5,dm:.02,st:'fu',tr:'chispa'})}]},
 impa:{n:'Canon de impacto',i:'impact_cannon',s:'impact_cannon',q:'large_weapon',t:'a',m:2,so:'impacto',e:[{X:bum(26,55,650,0,0,{am:1,fx:'aire'}),l:50},{X:bum(20,90,560,0,0,{am:1,fx:'aire'}),l:105,w:4},{X:bum(14,120,460,0,0,{am:1,fx:'aire'}),l:180,w:8}]},
@@ -40,9 +41,9 @@ vien:{n:'Vara de viento',i:'wind_wand',s:'wind_wand',q:'small_weapon',t:'a',m:2,
 gato:{n:'Gato',i:'halloween_cat',s:'halloween_cat',q:'large_object',t:'p',m:2,so:'gato',e:[{v:V,P:mis('ammo_halloween_cat',[bum(8,85,90,0,0,{st:'ga',fx:'pelos',so:'gato_g'})],{r:12,gi:1})}]},
 esba:{n:'Escobazo',i:'broom',s:'broom',q:'large_weapon',t:'a',m:3,so:'puno',e:[{X:bum(12,55,820,0,0,{am:1,fx:'golpe',so:'puno_g'}),l:48}]},
 niev:{n:'Bola de nieve',i:'snowball',s:'snowball',q:'small_object',t:'p',m:4,so:'lanza',e:[{v:V,P:mis('ammo_snowball',[bum(32,125,150,0,0,{st:'hi',fx:'nieve',so:'ice_r'})],{r:9})}]},
-arti:{n:'Fuegos artificiales',i:'fireworks',s:'fireworks_rocket',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_fireworks_rocket',[{h:[{c:6,d:13,v:[220,320],f:360,P:{s:'nada',r:3,d:.02,b:0,g:0,k:'b',t:16,a:[bum(15,95,210,20,30,{fx:'fiesta'})]}}]}],{k:'b',t:85,tr:'chispa'})}]},
+arti:{n:'Fuegos artificiales',i:'fireworks',s:'fireworks_rocket',q:'large_weapon',t:'p',m:2,so:'cohete',e:[{v:V,P:mis('ammo_fireworks_rocket',[{h:[{c:6,d:13,v:[220,320],f:360,P:{s:'nada',r:3,d:.02,b:0,g:0,k:'b',t:16,a:[bum(15,95,210,20,30,{fx:'fiesta'})]}}]}],{k:'b',t:300,ca:-30,tr:'chispa'})}]},
 plas:{n:'Canon de plasma',i:'plasma_cannon',s:'plasmagun',q:'small_weapon',t:'a',m:2,so:'plasma',e:[{v:[430,430],P:{...PL(38,100,PL(20,80,PL(12,60),80),90),g:.05,t:300}}]},
-pbom:{n:'Bomba de plasma',i:'plasma_bomb',s:'plasma_bomb',q:'large_object',t:'x',m:2,so:'lanza',e:[{v:[90,90],P:gra('ammo_plasma_bomb',240,[bum(30,170,380,58,74,{fx:'plasma',so:'plasma'}),{h:[{c:4,v:[330,430],f:120,P:PL(18,110)}]}],{b:0})}]},
+pbom:{n:'Bomba de plasma',i:'plasma_bomb',s:'plasma_bomb',q:'large_object',t:'p',m:2,so:'lanza',e:[{v:VC,P:gra('ammo_plasma_bomb',240,[bum(30,170,380,58,74,{fx:'plasma',so:'plasma'}),{h:[{c:4,v:[330,430],f:120,P:PL(18,110)}]}],{b:0})}]},
 pmor:{n:'Mortero de plasma',i:'plasma_mortar',s:'plasma_mortar',q:'large_weapon',t:'p',m:2,so:'mortero',e:[{v:V,P:mis('ammo_plasma_mortar',[bum(26,130,260,46,60,{fx:'plasma',so:'plasma'}),{h:[{c:3,v:[320,400],f:100,P:PL(16,100,PL(10,70),80)}]}],{tr:'plasma'})}]},
 lase:{n:'Pistola laser',i:'laser_pistol',s:'laserpistol',q:'small_weapon',t:'a',m:3,so:'laser',e:[{c:3,d:9,f:2,z:1,R:1600,ra:'laser',X:bum(16,22,120,5,9,{fx:'plasma'})}]},
 mlas:{n:'Laser minero',i:'mining_laser',s:'mining_laser',q:'large_weapon',t:'a',m:2,so:'laser',e:[{c:16,d:6,f:0,R:900,ra:'laser',X:bum(4,30,40,24,32,{fx:'plasma',so:'nada'})}]},
@@ -51,14 +52,14 @@ huev:{n:'Huevos de pascua',i:'easter_eggs',s:'easter_egg',q:'small_object',t:'p'
 caza:{n:'Misil buscador',i:'heatseeker',s:'heat_seeker',q:'large_weapon',t:'p',m:1,so:'cohete',e:[{v:V,P:mis('ammo_heat_seeker',[bum(48,120,320,52,68)],{g:.25,H:26,t:420,k:'b',tr:'humo'})}]},
 glob:{n:'Globo de agua',i:'water_balloon',s:'water_balloon',q:'small_object',t:'p',m:5,so:'lanza',e:[{v:V,P:mis('ammo_waterBalloon',[bum(16,95,560,0,0,{fx:'agua',so:'agua',apaga:1})],{r:9})}]},
 mang:{n:'Manguera',i:'fire_hose',s:'fire_hose',q:'large_weapon',t:'a',m:3,so:'gas',e:[{c:24,d:4,v:[560,560],f:7,z:1,P:mis('ammo_waterHose',[bum(1,34,95,0,0,{fx:'gota',so:'nada',apaga:1})],{r:4})}]},
-choc:{n:'Canon de chocolate',i:'chocolate_cannon2',s:'blunderbuss',q:'large_weapon',t:'p',m:2,so:'mortero',e:[{v:V,P:mis('ammo_chocolate_cannonball',[bum(46,150,300,0,0,{st:'pe',fx:'chocolate',so:'pegote'})],{r:11})}]},
-bomb:{n:'Bombardeo',i:'artillery_barrage',s:'artillery_barrage',q:'large_object',t:'o',m:1,so:'lanza',e:[{c:6,d:16,ci:240,v:[520,520],P:mis('ammo_artillery_barrage',[bum(24,115,240,42,56)],{tr:'humo'})}]},
-gtel:{n:'Granada teletransporte',i:'teleport_grenade',s:'ammo_teleport_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_teleport_grenade',170,[bum(22,120,260,0,0,{fx:'tele',so:'tele',am:1}),{te:1}])}]},
-tele:{n:'Teletransporte',i:'teleport_gun',s:'ammo_teleport_grenade',q:'small_object',t:'o',m:2,so:'tele',e:[{T:1}]},
+choc:{n:'Canon de chocolate',i:'chocolate_cannon2',s:'chocolate_cannon2',q:'large_weapon',t:'p',m:2,so:'mortero',e:[{v:V,P:mis('ammo_chocolate_cannonball',[bum(46,150,300,0,0,{st:'pe',fx:'chocolate',so:'pegote'})],{r:11})}]},
+bomb:{n:'Bombardeo',i:'artillery_barrage',s:'artillery_barrage',q:'large_object',t:'o',m:1,so:'lanza',e:[{c:6,d:16,ci:240,v:[520,520],P:mis('ammo_mortar',[bum(24,115,240,42,56)],{tr:'humo'})}]},
+gtel:{n:'Granada teletransporte',i:'teleport_grenade',s:'ammo_teleport_grenade',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:gra('ammo_teleport_grenade',180,[bum(22,120,260,0,0,{fx:'tele',so:'tele',am:1}),{te:1}])}]},
+tele:{n:'Teletransporte',i:'teleport_gun',s:'orbital_plasma_attack',q:'small_weapon',t:'o',m:2,so:'tele',e:[{T:1}]},
 muro:{n:'Muro de hielo',i:'shieldwall',s:'ammo_shield_generator',q:'small_object',t:'p',m:3,so:'lanza',e:[{v:V,P:mis('ammo_shield_generator',[{mu:1}],{r:7})}]},
 doom:{n:'Dia del juicio',i:'doomsday_device',s:'doomsday_device',q:'large_object',t:'p',m:1,so:'lanza',e:[{v:V,P:gra('ammo_doomsday_device',100,[bum(200,250,500,275,300,{so:'bum_g'}),{h:[{c:8,v:[760,760],f:360,P:mis('ammo_doomsday_device_shard',[bum(200,500,700,200,260,{so:'bum_g'})])}]}])}]},
 mega:{n:'Mega bomba nuclear',i:'mega_nuke',s:'meganuke',q:'large_weapon',t:'p',m:1,so:'cohete',e:[{v:V,P:mis('ammo_meganuke',[bum(200,800,800,200,300,{so:'bum_g'})],{r:12,tr:'humo'})}]},
 vaci:{n:'Generador de vacio',i:'void_generator',s:'void_generator',q:'large_weapon',t:'a',m:1,so:'vacio',e:[{v:[900,900],P:mis('ammo_void_generator',[bum(100,500,900,420,500,{fx:'plasma',so:'vacio'})],{g:.1})}]},
-orbi:{n:'Laser orbital',i:'orbital_laser',s:'laserpistol',q:'small_weapon',t:'o',m:1,so:'laser',e:[{c:40,d:2,O:1,X:bum(60,60,200,48,58,{fx:'plasma',so:'nada'})}]}
+orbi:{n:'Laser orbital',i:'orbital_laser',s:'orbital_plasma_attack',q:'small_weapon',t:'o',m:1,so:'laser',e:[{c:40,d:2,O:1,X:bum(60,60,200,48,58,{fx:'plasma',so:'nada'})}]}
 };
 export const RG_LISTA=Object.keys(RG_ARMAS);

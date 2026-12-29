@@ -1,4 +1,4 @@
-import glob,json,os,re,shutil,sys,xml.etree.ElementTree as ET
+import glob,json,os,re,shutil,subprocess,sys,xml.etree.ElementTree as ET
 from PIL import Image
 RM,SV,OU=sys.argv[1],sys.argv[2],sys.argv[3]
 R=RM+'/Assets/CPW/Resources/';O=R+'Original/'
@@ -6,6 +6,14 @@ LJ=lambda p:json.load(open(p,encoding='utf-8'))
 def SA(p,o):
     os.makedirs(os.path.dirname(p),exist_ok=True)
     json.dump(o,open(p,'w'),separators=(',',':'))
+FF=['ffmpeg','-hide_banner','-y','-i']
+def SN(k,f,d):
+    if k in('menu','busca','espera','musica'):a='loudnorm=I=-16:TP=-1.5'
+    elif k.startswith('amb_'):a='loudnorm=I=-26:TP=-4'
+    else:
+        q=float(re.search(r'max_volume: ([-\d.]+)',subprocess.run([*FF,f,'-af','volumedetect','-f','null','-'],capture_output=True,text=True).stderr)[1])
+        a=f'volume={-2-q}dB,acompressor=threshold=-34dB:ratio=6:attack=1:release=60:makeup=8,alimiter=limit=.8' if k=='reloj' else f'volume={(-4-q)*(.95 if k in("final","apura","cola","entra","cambio") else .65)}dB'
+    subprocess.run([*FF,f,'-map','0:a','-map_metadata','-1','-af',a,'-ar','44100','-b:a','128k',d],check=True,capture_output=True)
 def LA(n,gs,T=2048):
     F={};S={}
     for d,z,rx in gs:
@@ -53,7 +61,7 @@ def LA(n,gs,T=2048):
 if 'p' in sys.argv[4]:
     LA('pj',[('characters/penguin_animations',1.7,'(?!idle01|damagefall).*'),('characters/penguin_overhead_animations',1.7,'.*'),('clothes',1.7,'.*')])
 if 'a' in sys.argv[4]:
-    LA('ar',[('weapons/weapon_animations',1.7,'(?!orbital_plasma_attack|jatimatic|chocolate_cannon2|meganuke_rocket).*'),('missiles/ammo',1.7,'(?!orbital_bomb).*')])
+    LA('ar',[('weapons/weapon_animations',1.7,'(?!chocolate_cannon$|blunderbuss|fire_plasma|meganuke_rocket).*'),('missiles/ammo',1.7,'(?!orbital_bomb).*')])
 if 'x' in sys.argv[4]:
     LA('fx',[('fx/particles',1,'(?!foliage|lava_ball|low_perf|cat_sil|void_gen|plasma_ring_1).*'),('emotes/emotes',1.1,'(?!icon_).*')])
     for t in ['forest','desert','mountain','winter']:LA('f_'+t,[('levels/level_bg_'+t,1,'parallax_.*')])
@@ -128,15 +136,15 @@ if 'm' in sys.argv[4]:
 if 's' in sys.argv[4]:
     M=R+'Audio/music/';W='weapons/';C='character/'
     G={'bum':W+'standard[2-8]','bum_g':W+'nuke','cohete':W+'bazooka_fire*','vuela':W+'missile_fly_low','lanza':W+'small_throw_bling*','pique':W+'bounces/grenade_pong*','pique_p':W+'bounces/stone_impact*','molotov':W+'throw_molotov','fuego':W+'fire','llama':W+'flame','piedra':W+'throw_stone','mini':W+'minigun_fire','pistola':W+'pistol_fire','pega':W+'pistol_hits','mecha':W+'dynamite_hiss','mortero':W+'fx_mortar','escopeta':W+'shotgun_fire','perdigon':W+'shotgun_hits','gas':W+'gas','plasma':W+'plasma','puno':W+'fx_punch_new','puno_g':W+'fx_punch_hit','vacio':W+'vortex','flak':W+'fx_flak_missile_hits','pegote':W+'goo_splat','riel':W+'fx_railgun','bolsa':W+'fx_beanback_fire','bolsa_g':W+'fx_beanbag','lanzallamas':W+'fx_flamethrower','taladro':W+'fx_drill_machine','tele':W+'fx_teleport','limon':W+'fx_lemon_grenade','cohetitos':W+'mini_rockets','impacto':W+'impact_cannon','bengala':W+'flare_gun','franco':W+'sniper_rifle','viento':W+'windwand_travelsound_fadeout','viento_g':W+'windwand_explosion','gato':W+'halloween_wep_cat_launcher','gato_g':W+'halloween_wep_cat_attack','laser':W+'fx_laser','saca':W+'draw/draw_basic','saca_g':W+'draw/draw_gun1',
-    'camina':C+'walk2','duele':C+'hurt[2-5]','salta':C+'jump','turno':C+'fx_your_turn*','nace':C+'spawn','muere':C+'death[2-7]','ahoga':C+'death_drowning','pinguino':C+'idle/pengu*','fin1':C+'clapping_1st','fin2':C+'clapping_4th','reloj':C+'time_ending_effect2_with_pengu',
+    'camina':C+'walk2','duele':C+'hurt[2-5]','salta':C+'jump','turno':C+'fx_your_turn*','nace':C+'spawn','muere':C+'death[2-7]','ahoga':C+'death_drowning','pinguino':C+'idle/pengu*','fin1':C+'clapping_1st','fin2':C+'clapping_4th','final':'ending','cambio':'screens/clock_transforms_play','entra':'screens/playbutton_activated','cola':'tuxwars_enterqueue','reloj':C+'time_ending_effect2_with_pengu',
     'click':'menu/button','ropa':'menu/clothes*','caja':'pickups/spawn3','vida':'pickups/pickup*','muni':'pickups/ammo*','punto':'pickups/exper*','crece':'boosters/growth',
     'wood_r':'materials/wood_break*','wood':'materials/wood[1-8]','ice_r':'materials/ice_break*','ice':'materials/ice[1-8]','stone_r':'materials/stone_break*','stone':'materials/stone[1-8]','metal_r':'materials/stone_break4','metal':'materials/metal[1-8]',
-    'agua':'water_splash/splash/waterhitmedium*','menu':'tuxwars_menumusic','espera':'tuxwars_waitingmusic','inicio':'tuxwars_gamestart','musica':'gameplay_background_music','apura':'tuxwars_warning_12seconds_left','amb_forest':'tuxwars_ambibg_forest','amb_winter':'tuxwars_ambibg_snow','amb_mountain':'tuxwars_ambibg_lava','amb_desert':'tuxwars_ambibg_desert'}
+    'agua':'water_splash/splash/waterhitmedium*','menu':'tuxwars_menumusic|tuxwars_maintitle','busca':'itux_waitingmodemusic','espera':'tuxwars_waitingmusic','inicio':'tuxwars_gamestart','musica':'gameplay_background_music|tuxwars_briefing','apura':'tuxwars_warning_12seconds_left','amb_forest':'ambient/ambi_mus_forest','amb_winter':'ambient/ambi_mus_snow','amb_mountain':'ambient/ambi_mus_lava','amb_desert':'ambient/ambi_mus_desert'}
     for a,b in {'angry':'Angry','ouch':'BeatenUp','waiting':'Bored','woot':'Cheer','scream':'Crazy','cry':'Crying','dizzy':'Dizzy','facepalm':'Facepalm','srsly':'Grumpy','wtf':'Huh','laugh':'Lol','taunt':'MakingFaces','phew':'Sigh','wow':'Surprise','nice':'ThumbsUp','trollface':'TrollFace'}.items():G['e_'+a]='emoticons/Emoticon'+b
     os.makedirs(OU+'/sonidos',exist_ok=True);ix={}
     for k,g in G.items():
-        fs=sorted(glob.glob(M+g+'.mp3'))
+        fs=[f for p in g.split('|') for f in sorted(glob.glob(M+p+'.mp3'))]
         if not fs:print('falta',k,g)
-        for n,f in enumerate(fs):shutil.copy(f,f'{OU}/sonidos/{k}{n}.mp3')
+        for n,f in enumerate(fs):SN(k,f,f'{OU}/sonidos/{k}{n}.mp3')
         ix[k]=len(fs)
     SA(OU+'/sonidos.json',ix)

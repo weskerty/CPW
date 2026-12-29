@@ -1,16 +1,22 @@
-const{min,max}=Math;
+const{min,max}=Math,PRE=['reloj','apura','final','cambio','inicio','entra'];
 export class Sonido{
-  constructor(){this.v=+(localStorage.cpw_v??.7);this.m=+(localStorage.cpw_m??.35);this.b={};this.u={};this.n={};}
+  constructor(){this.v=+(localStorage.cpw_v??.7);this.m=+(localStorage.cpw_m??.35);this.b={};this.u={};this.n={};this.l={};}
   async ini(){this.n=await fetch('recursos/sonidos.json').then(r=>r.json());}
-  abre(){if(!this.c){this.c=new(window.AudioContext||webkitAudioContext)();this.g=this.c.createGain();this.g.gain.value=this.v;this.g.connect(this.c.destination);this.z=this.c.createGain();this.z.connect(this.c.destination);if(this.p)this.musica(this.p,1);}if(this.c.state==='suspended')this.c.resume();}
-  vol(v,m){this.v=v;this.m=m;localStorage.cpw_v=v;localStorage.cpw_m=m;if(this.g)this.g.gain.value=v;if(this.a)this.a.volume=m;if(this.e)this.e.volume=m*.7;}
-  buf(k){return this.b[k]??=fetch(`recursos/sonidos/${k}.mp3`).then(r=>r.arrayBuffer()).then(a=>this.c.decodeAudioData(a)).catch(()=>null);}
-  async toca(k,v=1,pan=0){
-    const n=this.n[k];if(!n||!this.c||!this.v||document.hidden)return;const t=performance.now();if(t-(this.u[k]||0)<45)return;this.u[k]=t;
-    const b=await this.buf(k+(Math.random()*n|0));if(!b||performance.now()-t>900)return;
-    const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start();return s;
+  nodo(v){const g=this.c.createGain();g.gain.value=v;g.connect(this.c.destination);return g;}
+  abre(){
+    if(!this.c){this.c=new(window.AudioContext||webkitAudioContext)();this.g=this.nodo(this.v);this.z=this.nodo(1);this.h=this.nodo(this.m);PRE.forEach(k=>this.buf(k+0));}
+    if(this.c.state!=='running')this.c.resume();for(const k in this.l){const p=this.l[k];if(!p.a)this.pon(k);else if(p.a.paused)p.a.play().catch(()=>{});}
   }
-  pista(k,v){const a=new Audio(`recursos/sonidos/${k}0.mp3`);a.loop=true;a.volume=v;a.play().catch(()=>{});return a;}
-  musica(k,f){if(this.p===k&&!f)return;this.p=k;if(!this.c)return;this.a?.pause();this.a=k?this.pista(k,this.m):null;}
-  ambiente(k){if(this.q===k)return;this.q=k;this.e?.pause();this.e=k&&this.c?this.pista(k,this.m*.7):null;if(!this.c)this.q=null;}
+  vol(v,m){this.v=v;this.m=m;localStorage.cpw_v=v;localStorage.cpw_m=m;if(this.c){this.g.gain.value=v;this.h.gain.cancelScheduledValues(0);this.h.gain.value=m;}}
+  buf(k){return this.b[k]??=fetch(`recursos/sonidos/${k}.mp3`).then(r=>r.arrayBuffer()).then(a=>this.c.decodeAudioData(a)).catch(()=>this.b[k]=null);}
+  async toca(k,v=1,pan=0,of){
+    const n=this.n[k];if(!n||!this.c||!this.v||document.hidden)return;const t=performance.now();if(t-(this.u[k]||0)<45)return;this.u[k]=t;
+    const b=await this.buf(k+(Math.random()*n|0)),d=(performance.now()-t)/1000;if(!b||of==null&&d>.9)return;
+    const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;if(of==null)s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start(0,min(b.duration,max(0,of==null?0:of+d)));return s;
+  }
+  pista(q,k,v){const p=this.l[q];if(p?.k===k)return;p?.a?.pause();p?.g?.disconnect();delete this.l[q];if(!k)return;this.l[q]={k,v};if(this.c)this.pon(q);}
+  pon(q){const p=this.l[q],a=p.a=new Audio(`recursos/sonidos/${p.k}${Math.random()*(this.n[p.k]||1)|0}.mp3`);a.loop=true;p.g=this.c.createGain();p.g.gain.value=p.v;this.c.createMediaElementSource(a).connect(p.g).connect(this.h);a.play().catch(()=>{});}
+  musica(k){this.pista('m',k,1);}
+  ambiente(k){this.pista('a',k,.8);}
+  baja(s){if(!this.c)return;const g=this.h.gain,t=this.c.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(this.m*.25,t,.2);g.setTargetAtTime(this.m,t+s,.6);}
 }

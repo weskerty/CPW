@@ -6,6 +6,9 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - Las armas rotas salen en gris. La lista esta en una linea: `RG_ROTAS` en `src/Reglas.js`.
 - Todos los jugadores corren la misma simulacion y comprueban cada accion.
 - Se puede entrar a una partida ya empezada.
+- La busqueda publica entra a la sala con mas gente; si no hay, abre una. Con 2 cuenta 10 segundos y con 8 empieza al toque.
+- En una sala privada, quien la crea elige el tiempo de turno y de partida: `RG_TT` y `RG_MT` en `src/Reglas.js`.
+- Al terminar, todos juegan a la vez hasta la partida siguiente, sin sumar puntos.
 
 ## Carpetas
 
