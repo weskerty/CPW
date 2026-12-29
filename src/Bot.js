@@ -1,0 +1,43 @@
+import RP from '../lib/rapier/rapier.mjs';
+import{RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_G}from'./Reglas.js';
+const{abs,cos,sin,atan2,PI,random:RD,round,hypot,max,min}=Math,GR=(65535<<16)|(1|2|16),PG=(65535<<16)|(1|2|4|16);
+export const BO_N=['Pingu Fuego','Aleta Loca','Pico Duro','Don Hielo','Nevado','Patin','Copito','Iglu'];
+const NB=['nuke','nuke','mbaz','mort','crac','frag','perf','molo','niev','gato','choc','pmor','glob'],NA=['pist','esco','fran','mini','saco','lase','riel'];
+export class Bot{
+  constructor(){this.k='';}
+  mando(M,i){
+    const S=M.S,T=S.tu,j=S.j[i],k=T.ron+'.'+i+'.'+j.md;if(this.k!==k){this.k=k;this.t=0;this.pl=null;this.m=0;this.an=70+RD()*90|0;this.w='';this.ap=0;}
+    if(j.b==null||T.f!=='turno')return[0,[]];
+    const t=this.t++,p=M.B(j).translation();let E=null,D=1e9;
+    S.j.forEach((o,n)=>{if(n===i||o.b==null)return;const q=M.B(o).translation(),d=hypot(q.x-p.x,q.y-p.y);if(d<D){D=d;E=q;}});
+    if(!E)return[0,[]];
+    if(t<this.an||T.d){
+      if(t%18===0){const s=(T.d?RD()<.5:D<260)?-Math.sign(E.x-p.x):Math.sign(E.x-p.x),h=M.W.castRay(new RP.Ray({x:p.x+s*46,y:p.y-20},{x:0,y:1}),190,false,undefined,GR),ok=h&&p.y-20+h.timeOfImpact<M.M.a-12&&p.x+s*60>30&&p.x+s*60<M.M.w-30;this.m=ok&&(T.d?t<this.an+200&&RD()<.6:1)?(s>0?2:1):0;if(this.m&&this.x!=null&&abs(this.x-p.x)<6)this.m|=4;this.x=p.x;}
+      return[this.m,[]];
+    }
+    if(!this.pl)this.pl={n:0,b:null,s:1e9,ws:this.elige(M,j,p,E)};
+    const P=this.pl;
+    if(P.ws.a){this.w=P.ws.w;this.ap=P.ws.a;if(P.e??(P.e=t+28),t<P.e)return[0,[]];return[0,[['f',this.w,this.ap,100,0,0]]];}
+    this.w=P.ws.w;
+    if(P.n<18){for(let q=0;q<2&&P.n<18;q++)this.prueba(M,i,p,P,P.n++);if(P.b)this.ap=P.b[0];return[0,[]];}
+    if(P.fin==null)P.fin=t+22;if(t<P.fin)return[0,[]];
+    const b=P.b||[E.x>p.x?-5000:-13000,60];return[0,[['f',this.w,round(b[0]+(RD()-.5)*420),max(8,min(100,round(b[1]+(RD()-.5)*5))),0,0]]];
+  }
+  elige(M,j,p,E){
+    const ok=w=>j.am[w]>0&&!RG_ROTAS.includes(w),dx=E.x-p.x,dy=E.y-p.y+3,d=hypot(dx,dy),a=round((atan2(dy,dx)+(RD()-.5)*.07)*18000/PI);
+    if(d<78&&RD()<.8)return{w:ok('esba')&&RD()<.5?'esba':'puno',a:a||1};
+    const h=M.W.castRay(new RP.Ray({x:p.x,y:p.y-3},{x:dx/d,y:dy/d}),d,true,undefined,GR);
+    if(!h&&RD()<.55){const l=NA.filter(w=>ok(w)&&(w!=='esco'||d<380));if(l.length)return{w:l[RD()*l.length|0],a:a||1};}
+    const l=NB.filter(ok);return{w:l[RD()*l.length|0]||'nuke'};
+  }
+  prueba(M,i,p,P,n){
+    const e=AR[this.w].e[0],g=RG_G*e.P.g/30,s=n%2?-1:1,A=(-.12-(n>>1)*.17)*1,an=s>0?A:-PI-A;
+    for(let w=22;w<=100;w+=6){
+      const v=e.v[0]+(e.v[1]-e.v[0])*w/100;let x=p.x+cos(an)*34,y=p.y-3+sin(an)*34,vx=cos(an)*v,vy=sin(an)*v,l=0;
+      for(let t=0;t<110;t++){vy+=g;const dx=vx/30,dy=vy/30,d=hypot(dx,dy);if(M.W.castRay(new RP.Ray({x,y},{x:dx/d,y:dy/d}),d,true,undefined,PG)){l=1;break;}x+=dx;y+=dy;if(y>M.M.a||x<-60||x>M.M.w+60)break;}
+      if(!l)continue;let c=0;
+      M.S.j.forEach((o,k)=>{if(o.b==null)return;const q=M.B(o).translation(),r=hypot(q.x-x,q.y-y);c+=k===i?(r<150?(150-r)*2.4:0):-max(0,170-r);});
+      c+=RD()*8;if(c<P.s){P.s=c;P.b=[round(an*18000/PI),w];}
+    }
+  }
+}

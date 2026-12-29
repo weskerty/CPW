@@ -1,0 +1,17 @@
+import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS}from'../src/Reglas.js';
+await MU_LISTO;const RE=JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url)));
+const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?[process.argv[4]]:Object.keys(RE.m);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
+for(const m of maps){
+  const J=Array.from({length:n},(_,i)=>({id:'p'+i,n:'P'+i})),A=new Mundo(RE,{m,r:99,j:J});let B=null,C=null,k=0,t0=performance.now(),mx=0,ev={},mal='',f=0;
+  B=new Mundo(RE,JSON.parse(A.foto()));
+  for(let i=0;i<T&&A.S.tu.f!=='final';i++){
+    const T=A.S.tu,E=[];if(i%40===0)k=[0,1,2,2,1,6,5][Math.floor(RN()*7)];
+    if(T.f==='turno'&&!T.d&&RN()<.012){const l=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&A.S.j[T.i].am[w]>0),w=l[Math.floor(RN()*l.length)];E.push(['f',w,Math.floor(18000+RN()*18000),Math.floor(30+RN()*70),Math.floor(RN()*A.M.w),100]);}
+    if(i===1500)E.push(['+',{id:'nuevo',n:'Nuevo'}]);if(i===3000)E.push(['-','p1']);
+    const a=performance.now();for(const e of A.paso(k,E))ev[e[0]]=(ev[e[0]]||0)+1;mx=Math.max(mx,performance.now()-a);
+    B.paso(k,E);if(C)C.paso(k,E);
+    if(i===2000){f=A.foto().length;C=new Mundo(RE,JSON.parse(A.foto()));}
+    if(i%60===0&&(A.huella()!==B.huella()||C&&A.huella()!==C.huella())){mal='DISTINTO en '+i+(A.huella()!==B.huella()?' B':' C');break;}
+  }
+  console.log(m,mal||'igual',A.S.t,'ms/paso',((performance.now()-t0)/A.S.t/3).toFixed(2),'max',mx.toFixed(0),'foto',f>>10,'KB',JSON.stringify(ev),A.S.j.map(j=>j.pu+'/'+j.md).join(' '));
+}
