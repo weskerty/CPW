@@ -123,7 +123,7 @@ export class Vista{
   }
   tinta(x,c){
     const k='t'+x+c;if(this.TI[k])return this.TI[k];const i=this.TI[x+'landmass_bg_tile'],v=document.createElement('canvas');v.width=i.width;v.height=i.height;const g=v.getContext('2d',{willReadFrequently:true});g.drawImage(i,0,0);
-    if(c.some(z=>z)){const d=g.getImageData(0,0,v.width,v.height),a=d.data;for(let n=0;n<a.length;n+=4)for(let q=0;q<3;q++)a[n+q]+=c[q];g.putImageData(d,0,0);}
+    if(c.some(z=>z)){const d=g.getImageData(0,0,v.width,v.height),a=d.data;for(let n=0;n<a.length;n+=4)for(let q=0;q<3;q++){const z=c[q];a[n+q]=z<0?a[n+q]*max(.22,(255+z)/255):a[n+q]+z;}g.putImageData(d,0,0);}
     return this.TI[k]=v;
   }
   arte(e,pz){

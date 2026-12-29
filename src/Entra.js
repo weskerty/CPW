@@ -9,7 +9,7 @@ const NM={head:'Cabeza',chest:'Cuerpo',feet:'Pies'};
 const so=new Sonido(),V=new Vista(),TO=matchMedia('(pointer:coarse)').matches;
 let RP_=[-1,-1,-1];try{RP_=JSON.parse(L.cpw_r)||RP_;}catch(e){}
 if(!L.cpw_n)L.cpw_n='Pingu'+(100+Math.random()*900|0);
-const nombre=()=>L.cpw_n,ropa=()=>RP_,azar=()=>['head','chest','feet'].map(k=>Math.random()<.25?-1:Math.random()*VS_R.ropa[k].length|0);
+const UR=new URLSearchParams(location.search),nombre=()=>UR.get('nombre')?.slice(0,14)||L.cpw_n,ropa=()=>RP_,azar=()=>['head','chest','feet'].map(k=>Math.random()<.25?-1:Math.random()*VS_R.ropa[k].length|0);
 const BR={},PG={ab:'',cod:'',pub:false,chat:[],tec:new Set(),mo:null,arr:null,z:new Map()};
 const GO=e=>{e.replaceChildren();return e;};
 const AVISA=t=>{const p=EL('p',{textContent:t});Q('#AV').append(p);setTimeout(()=>p.remove(),3600);while(Q('#AV').children.length>3)Q('#AV').firstChild.remove();};
@@ -51,7 +51,7 @@ const LISTA=()=>{
 const RELOJ=()=>{const T=PA.M.S.tu,s=T.f==='turno'||T.f==='final'?Math.ceil(T.q/60):'',e=Q('#HS'),x=String(s);if(e.textContent===x)return;e.textContent=x;const u=T.f==='turno'&&s<=5;e.className=u?'u':'';if(u&&s===5&&PA.miTurno&&!T.d)so.toca('reloj',.6);};
 const ARMA=w=>{const j=PA.M?.S.j[PA.mi];PA.man.w=w;Q('#WI').src='recursos/iconos/'+AR[w].i+'.webp';const m=j?.am[w]??AR[w].m;Q('#WM').textContent=m>=99?'∞':m;Q('#WN').textContent=AR[w].n;Q('#BP').hidden=!PA.miTurno;};
 const INVITA=async()=>{const u=location.origin+location.pathname+'?sala='+PG.cod;try{if(TO&&navigator.share)await navigator.share({title:'Crazy Penguin Wars',url:u});else{await navigator.clipboard.writeText(u);AVISA('Enlace copiado');}}catch(e){if(e.name!=='AbortError')AVISA(u);}};
-const PINTOR=(c,z,f)=>{const r=min(2,devicePixelRatio||1),w=c.clientWidth||+c.width,h=c.clientHeight||+c.height;c.width=w*r;c.height=h*r;const g=c.getContext('2d');const t0=performance.now();(function F(){if(!c.isConnected)return;const t=(performance.now()-t0)/1000;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.translate(w/2,h*.62);g.scale(z,z);f(g,t);requestAnimationFrame(F);})();};
+const PINTOR=(c,z,f)=>{const r=min(2,devicePixelRatio||1),w=c.clientWidth||+c.width,h=c.clientHeight||+c.height;c.width=w*r;c.height=h*r;const g=c.getContext('2d');const t0=performance.now();(function F(){if(!c.isConnected)return;const t=(performance.now()-t0)/1000;g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);g.translate(w/2,h*.56);g.scale(z,z);f(g,t);requestAnimationFrame(F);})();};
 const ANIMA=(c,z,o={})=>setTimeout(()=>PINTOR(c,z,(g,t)=>{const ks=['idle','idle02','idle','wave01','idle03'],k=o.k||ks[(t/3|0)%5];VS_PINTA(g,k,k==='wave01'?t%3:t,ropa());if(PG.em&&performance.now()-PG.et<2600){g.save();g.translate(4,-26);LA.fx.pinta(g,PG.em,min(59,(performance.now()-PG.et)*.024));g.restore();}else if(o.h){g.save();g.translate(0,-46);LA.pj.pinta(g,'chicken_out',floor(t*24)%28);g.restore();}}));
 const BT=(t,c,f)=>EL('button',{c:'bt '+c,textContent:t,onclick:()=>{so.abre();so.toca('click',.6);f();}});
 const CIERRA=()=>{if(PG.ab==='juego')PA.menu(false);PG.ab='';Q('#P').hidden=true;Q('#P').className='';GO(Q('#P'));};
@@ -86,7 +86,7 @@ const PAN={
   },
   opc(){
     const R=(t,v,f)=>EL('label',{},t,EL('input',{type:'range',min:0,max:1,step:.05,value:v,oninput(){f(+this.value);}})),A=EL('div',{c:'ay'});
-    for(const[k,t]of TO?[['◀ ▶','Caminar'],['▲','Saltar'],['Arrastrar','Apuntar, y soltar para disparar'],['Volver','Achicar el arrastre cancela'],['Dos dedos','Mover y acercar la camara']]:[['A D','Caminar, o flechas'],['W','Saltar, o espacio'],['Mouse','Apuntar, lejos es mas potencia'],['Clic','Disparar'],['Q','Armas'],['E','Emotes'],['Enter','Chat'],['V','Voz'],['Rueda','Acercar'],['Clic der.','Mover la camara']])A.append(EL('b',{textContent:k}),t);
+    for(const[k,t]of TO?[['◀ ▶','Caminar'],['▲','Saltar'],['Arrastrar','Apuntar, y soltar para disparar'],['Volver','Achicar el arrastre cancela'],['Dos dedos','Mover y acercar la camara']]:[['A D','Caminar, o flechas'],['W','Saltar, o espacio'],['Mouse','Apuntar, lejos es mas potencia'],['Clic','Disparar'],['R F','Subir o bajar la mira'],['T G','Mas o menos potencia'],['X','Disparar'],['Q','Armas'],['E','Emotes'],['Enter','Chat'],['V','Voz'],['Rueda','Acercar'],['Clic der.','Mover la camara']])A.append(EL('b',{textContent:k}),t);
     return PANEL('Opciones',R('Sonidos',so.v,v=>so.vol(v,so.m)),R('Musica',so.m,v=>so.vol(so.v,v)),EL('h3',{textContent:'Controles'}),A,EL('h3',{textContent:'Como se gana'}),EL('div',{textContent:'Suma puntos por dano y 25 por eliminar. Al terminar las rondas gana quien tiene mas. Si te eliminan, volves a aparecer.',css:'font-size:14px'}));
   },
   final(){
@@ -104,10 +104,12 @@ for(const k in ACC)Q('#'+k).onclick=e=>{e.currentTarget.blur();so.abre();so.toca
 Q('#CF').onsubmit=e=>{e.preventDefault();const x=Q('#CI').value.trim();Q('#CI').value='';if(x)PA.di(x);if(!TO||!x)CHAT(false);};
 Q('#P').onclick=e=>{if(e.target===Q('#P')&&PG.ab&&!['menu','sala'].includes(PG.ab)&&PG.vu!=='menu'){PG.vu?ABRE(PG.vu):CIERRA();}};
 const TEC={KeyA:1,ArrowLeft:1,KeyD:2,ArrowRight:2,KeyW:4,ArrowUp:4,Space:4};
+const TA={KeyR:[-1,0],KeyF:[1,0],KeyT:[0,1],KeyG:[0,-1]};
 const MASC=()=>{let m=0;PG.tec.forEach(k=>m|=k);PA.man.m=m;};
 addEventListener('keydown',e=>{
   if(e.target.tagName==='INPUT'){if(e.key==='Escape')CHAT(false);return;}if(!PA.M||Q('#H').hidden)return;
-  const m=TEC[e.code];if(m&&!PG.ab){PG.tec.add(m);MASC();e.preventDefault();return;}if(e.repeat)return;
+  const m=TEC[e.code];if(m&&!PG.ab){PG.tec.add(m);MASC();e.preventDefault();return;}
+  const ta=TA[e.code];if(ta&&!PG.ab){const n=PA.man,z=cos(n.a*PI/18000)<0?-1:1;PG.mo=null;PG.kb=1;n.a+=ta[0]*z*150;n.p=max(0,min(100,n.p+ta[1]*2));return;}if(e.repeat)return;if(e.code==='KeyX'&&!PG.ab)return FUEGO();
   if(e.key==='Escape')PG.ab?PG.ab!=='final'&&CIERRA():ABRE('juego');else if(e.key==='Enter'){e.preventDefault();CHAT(true);}
   else if(e.code==='KeyQ')PG.ab==='armas'?CIERRA():!PG.ab&&ABRE('armas');else if(e.code==='KeyE')PG.ab==='emotes'?CIERRA():!PG.ab&&ABRE('emotes');else if(e.code==='KeyV')VOZ();
 });
@@ -116,13 +118,13 @@ addEventListener('blur',()=>{PG.tec.clear();MASC();});
 for(const[b,m]of[['TA',1],['TD',2],['TJ',4]]){const e=Q('#'+b),f=x=>v=>{v.preventDefault();x?PG.tec.add(m):PG.tec.delete(m);MASC();};e.onpointerdown=f(1);e.onpointerup=e.onpointercancel=e.onpointerleave=f(0);}
 const YO=()=>{const j=PA.M?.S.j[PA.mi];if(!j||j.b==null)return null;const q=V.en(j,PA.k);return[q[0],q[1]-3];};
 const FIJA=(dx,dy,l)=>{PA.man.a=round(atan2(dy,dx)*18000/PI);PA.man.p=max(0,min(100,round(l)));};
-const RATON=(x,y)=>{PG.mo=[x,y];};
+const RATON=(x,y)=>{PG.mo=[x,y];PG.kb=0;};
 const APUNTA=()=>{
   const m=PA.man,A=AR[m.w];V.mira=null;if(!PA.miTurno||PA.M.S.tu.d||PG.ab){V.apunta(null);return;}
   const y=YO();if(!y){V.apunta(null);return;}
   if(!TO&&PG.mo){const[a,b]=V.mundoDe(...PG.mo);FIJA(a-y[0],b-y[1],(hypot(a-y[0],b-y[1])-34)/2.7);m.x=round(a);m.y=round(b);V.mira=[(PG.mo[0]-innerWidth/2)/V.cam.z*.42,(PG.mo[1]-innerHeight/2)/V.cam.z*.42];}
   else if(PG.arr){const{x,y:Y,X,Z}=PG.arr;if(A.t==='o'){const[a,b]=V.mundoDe(X,Z-60);m.x=round(a);m.y=round(b);FIJA(a-y[0],b-y[1],100);}else{const l=hypot(X-x,Z-Y);if(l<22){V.apunta(null);return;}FIJA(X-x,Z-Y,(l-22)/1.5);V.mira=[cos(m.a*PI/18000)*m.p*1.6,sin(m.a*PI/18000)*m.p*1.6];}}
-  else{V.apunta(null);return;}
+  else if(!PG.kb){V.apunta(null);return;}
   V.apunta({x:y[0],y:y[1],an:m.a*PI/18000,p:m.p,A,mx:m.x,my:m.y,no:A.t==='o'&&!!PA.M.puede(PA.mi,m.w,m.a,m.p,m.x,m.y)});
 };
 const FUEGO=()=>{const r=PA.dispara();if(r)AVISA('No se puede: '+r);};
@@ -158,6 +160,6 @@ const CICLO=t=>{
     await Promise.all([VS_CARGA(p=>{Q('#CB i').style.width=p*100+'%';}),so.ini(),document.fonts.load('600 20px Fredoka'),document.fonts.load('20px "Luckiest Guy"')]);
     await V.ini(J);Q('#C').style.opacity=0;setTimeout(()=>Q('#C').remove(),400);
     UI.voz();ABRE('menu');requestAnimationFrame(CICLO);
-    const c=new URLSearchParams(location.search).get('sala')?.toUpperCase();if(c&&/^[A-Z0-9]{4,8}$/.test(c))ENTRA(c);
+    const c=UR.get('sala')?.toUpperCase();if(c&&/^[A-Z0-9]{4,8}$/.test(c))ENTRA(c);
   }catch(e){Q('#CP').textContent=e.message||'Error Carga '+e;console.error(e);}
 })();

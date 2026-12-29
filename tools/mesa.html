@@ -1,0 +1,8 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><title>Mesa de prueba</title>
+<style>body{margin:0;display:flex;flex-wrap:wrap;height:100vh;background:#222}iframe{border:0;flex:1 1 45%;height:100%;min-width:300px}.d iframe{height:50%}button{position:fixed;left:50%;top:0;z-index:2}</style>
+<button id="M">Sumar jugador</button>
+<script>
+const q=new URLSearchParams(location.search),s=q.get('sala')||'PRUEBA7';let n=0;
+const S=()=>{const f=document.createElement('iframe');f.allow='microphone;autoplay;clipboard-write';f.title='Jugador '+(++n);f.src='../?sala='+s+'&nombre=Jugador'+n;document.body.append(f);document.body.className=n>2?'d':'';};
+document.querySelector('#M').onclick=S;for(let i=0;i<(q.get('n')||2);i++)S();
+</script></html>
