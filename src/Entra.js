@@ -168,7 +168,7 @@ const NAVEGA=(dx,dy)=>{
   if(f?.type==='range'&&dx){f.value=+f.value+dx*.05;f.dispatchEvent(new Event('input'));return;}
   let o=null,m=1e9;const p=f?C(f):PG.fo;
   if(!f)for(const e of l){const c=C(e),d=p?hypot(c[0]-p[0],c[1]-p[1]):e.classList.contains('v')?0:e.classList.contains('x')?2:1;if(d<m){m=d;o=e;}}
-  else if(dx||dy)for(const e of l){if(e===f)continue;const c=C(e),v=(c[0]-p[0])*dx+(c[1]-p[1])*dy,u=dx?max(0,abs(c[1]-p[1])-c[3]-p[3]+4):max(0,abs(c[0]-p[0])-c[2]-p[2]+4),d=v+u*4+(dx?abs(c[1]-p[1]):abs(c[0]-p[0]))*.3;if(v>6&&d<m){m=d;o=e;}}
+  else if(dx||dy)for(const e of l){if(e===f)continue;const c=C(e),v=(c[0]-p[0])*dx+(c[1]-p[1])*dy,u=dx?max(0,abs(c[1]-p[1])-c[3]-p[3]+4):max(0,abs(c[0]-p[0])-c[2]-p[2]+4),d=max(0,v-(dx?c[2]+p[2]:c[3]+p[3]))+u*4+(dx?abs(c[1]-p[1]):abs(c[0]-p[0]))*.3;if(v>6&&d<m){m=d;o=e;}}
   if(o){o.focus({preventScroll:true});o.scrollIntoView({block:'nearest'});PG.fo=C(o);if(dx||dy)so.toca('click',.3);}
 };
 const AYUDA=()=>{
