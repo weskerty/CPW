@@ -127,7 +127,7 @@ label{display:flex;gap:10px;align-items:center;margin-top:9px}label input[type=r
 #HJ:not(.ab){left:calc(8px + var(--sl));width:calc(50vw - 60px - var(--sl));display:flex;gap:3px}
 #HJ:not(.ab) li{flex:0 1 38px;min-width:0;height:36px;padding:0;border:2px solid var(--c);background:#0b3f79c0;overflow:hidden;display:block}
 #HJ:not(.ab) li.y{border-color:#fff}
-#HJ:not(.ab) li.t{outline:0;flex:1 0 62px;max-width:118px;background:linear-gradient(90deg,var(--c),#0b3f79cc)}
+#HJ:not(.ab) li.t{outline:0;flex:1 0 82px;max-width:128px;background:linear-gradient(90deg,var(--c),#0b3f79cc)}
 #HJ:not(.ab) canvas{width:26px;height:26px;display:block;margin:0 auto}
 #HJ:not(.ab) li.t canvas{margin:0}
 #HJ:not(.ab) b,#HJ:not(.ab) small{display:none}
