@@ -41,7 +41,7 @@ const UI={
     if(k==='tiro'||k==='toma')ARMA(PA.man.w);
   }
 };
-const PA=new Partida({V,UI,so,mapas:()=>VS_R.mapas,nombre,ropa,azar});
+const PA=new Partida({V,UI,so,local:UR.has('local'),mapas:()=>VS_R.mapas,nombre,ropa,azar});
 const VERCHAT=()=>{for(const p of Q('#CH').children)p.hidden=!!p.vi&&!Q('#CH').classList.contains('ab');};
 const LISTA=()=>{
   const M=PA.M;if(!M)return;const S=M.S,o=PA.orden(),k=o.map(i=>{const j=S.j[i];return i+j.n+j.pu+'.'+j.v+(S.tu.i===i);}).join();if(k===PG.hj)return;PG.hj=k;

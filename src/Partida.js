@@ -2,6 +2,7 @@ import{Mundo,MU_COMPRIME,MU_ABRE,MU_LISTO}from'./Mundo.js';
 import{RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_MAX}from'./Reglas.js';
 import{Bot,BO_N}from'./Bot.js';
 import{RD1,RD_C}from'../lib/Red.js';
+import{LO1}from'./Local.js';
 import{VZ1}from'../lib/Voz.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='cpw1';
 export const PA_COD=RD_C;
@@ -142,7 +143,7 @@ export class Partida{
   conBots(n){const l=[this.yo()];for(let i=0;i<n;i++)l.push({id:'bot'+i,n:BO_N[i],bot:1,ro:this.o.azar()});return this.arma(l);}
   async conecta(cod){
     this.sal_();const V=this.vz=VZ1({ctx:()=>this.o.so.c?{c:this.o.so.c,g:this.o.so.z}:null,on:()=>this.UI.voz(),lejos:1e6,cerca:1e6});
-    const R=this.red=RD1({j:JU,max:RG_MAX,ms:15000,entra:p=>{this.UI.gente();R.a(p,{k:'p',n:this.o.nombre(),r:this.o.ropa(),g:this.g,c:this.hum().length});},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod){this.UI.aviso('Sala llena');this.UI.salir();}else R.jugar();}});
+    const R=this.red=(this.o.local?LO1:RD1)({j:JU,max:RG_MAX,ms:15000,entra:p=>{this.UI.gente();R.a(p,{k:'p',n:this.o.nombre(),r:this.o.ropa(),g:this.g,c:this.hum().length});},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod){this.UI.aviso('Sala llena');this.UI.salir();}else R.jugar();}});
     try{cod?await R.entrar(cod,false):await R.jugar();}catch(e){this.UI.aviso('Error Conexion '+(e.message||e));}
     if(this.red!==R)return;this.id=R.yo;this.g=0;this.practica(cod?0:1);
   }
