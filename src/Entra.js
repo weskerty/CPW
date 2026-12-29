@@ -26,7 +26,7 @@ const UI={
   gente(){PG.hj='';},voz(){Q('#BV').className=PA.vz?.on?'on':'no';},
   sala(c,p){PG.cod=c;PG.pub=p;SALA();if(!p)history.replaceState(0,'',location.pathname+'?sala='+c);},
   salir(){SALIR();},
-  async vieja(){const n=[...PA.ot.values()].pop();await SW.r?.update().catch(()=>{});setTimeout(()=>{const y=PG.nv||SW.r?.installing||SW.r?.waiting;AVISA(y?'Tenes una version anterior: toca Actualizar para jugar con '+n:n+' tiene otra version del juego: tiene que actualizar');if(PG.ab==='busca'&&PG.bb){PG.bb.k='';SALA();}},800);},
+  async vieja(){const n=[...PA.ot.values()].pop();await SW.r?.update().catch(()=>{});setTimeout(()=>{const y=PG.nv||SW.r?.installing||SW.r?.waiting;AVISA(y?'Tenes una version anterior: toca actualizar para jugar con '+n:n+' tiene otra version del juego: tiene que actualizar');if(PG.ab==='busca'&&PG.bb){PG.bb.k='';SALA();}},800);},
   dijo(p,n,x){if(!x.trim())return;const i=PA.M?PA.M.S.j.findIndex(j=>j.id===p):-1,b=EL('b',{textContent:n+': ',css:'--c:'+(VS_CSS[i%8]||'#fff')}),e=EL('p',{},b,x);Q('#CH').append(e);while(Q('#CH').children.length>30)Q('#CH').firstChild.remove();VERCHAT();setTimeout(()=>{e.vi=1;VERCHAT();},9000);V.pg?.get(i)?.dice(x);if(p!==PA.id)so.toca('pinguino',.5);},
   gesto(p,k){if(!EM.includes(k))return;const i=PA.M?.S.j.findIndex(j=>j.id===p);V.pg?.get(i)?.emote(k);so.toca('e_'+k,.8);},
   gallina(p,x){x?V.hen.add(p):V.hen.delete(p);},
@@ -84,7 +84,7 @@ const FINAL=()=>{
   GO(e).append(EL('h2',{textContent:g?'Ganaste':'Gana '+(S.j[o[0]]?.n||'')}),EL('img',{src:'recursos/ui/'+(g?'gana':'pierde')+'.webp',alt:''}),EL('p',{textContent:'Todos contra todos, ya no suma puntos'}));e.className='';e.hidden=false;setTimeout(()=>e.className='ch',2600);
 };
 const SW={ya(){navigator.serviceWorker.oncontrollerchange=()=>location.reload();const w=SW.r.waiting;w?w.postMessage('ya'):location.reload();}};
-const NUEVA=()=>BT('Actualizar','a nv',()=>SW.ya());
+const NUEVA=()=>BT('Version nueva lista: actualizar','nv',()=>SW.ya());
 (async()=>{
   const S=navigator.serviceWorker;if(!S)return;const r=SW.r=await S.register('sw.js',{updateViaCache:'none'}).catch(()=>null);if(!r)return;
   const f=()=>{if(!r.waiting||!S.controller||PG.nv)return;PG.nv=1;if(PG.ab==='menu')ABRE('menu');else if(PG.ab==='busca'&&PG.bb){PG.bb.k='';SALA();}};
@@ -96,7 +96,7 @@ const PAN={
     const c=EL('canvas'),n=EL('input',{c:'in',value:nombre(),maxLength:14,placeholder:'Tu nombre',oninput(){L.cpw_n=this.value.replace(/[<>]/g,'').trim().slice(0,14)||'Pingu';}});
     const h=EL('h1');h.innerHTML='<span>Crazy</span> <span>Penguin</span> <span>Wars</span>';
     ANIMA(c,2.6);
-    return EL('div',{id:'MM'},h,c,EL('div',{},...(PG.nv?[EL('p',{c:'nu',textContent:'Version nueva lista'}),NUEVA()]:[]),n,BT('Jugar','v ju',()=>{so.toca('cola',.8);ENTRA();}),EL('div',{c:'fi'},BT('Con amigos','a',()=>ABRE('sala')),BT('Practicar','a',()=>{CIERRA();PA.sal_();PG.cod='';PG.pub=false;PA.practica(3);})),EL('div',{c:'fi'},BT('Ropa','',()=>ABRE('ropa','menu')),BT('Opciones','',()=>ABRE('opc','menu')))),EL('small',{innerHTML:'Proyecto de fans sin fines comerciales. Juego original de Digital Chocolate. <a href="https://github.com/weskerty/CPW" target="_blank" rel="noopener">Creditos y codigo</a>'}));
+    return EL('div',{id:'MM'},h,c,EL('div',{},...(PG.nv?[NUEVA()]:[]),n,BT('Jugar','v ju',()=>{so.toca('cola',.8);ENTRA();}),EL('div',{c:'fi'},BT('Con amigos','a',()=>ABRE('sala')),BT('Practicar','a',()=>{CIERRA();PA.sal_();PG.cod='';PG.pub=false;PA.practica(3);})),EL('div',{c:'fi'},BT('Ropa','',()=>ABRE('ropa','menu')),BT('Opciones','',()=>ABRE('opc','menu')))),EL('small',{innerHTML:'Proyecto de fans sin fines comerciales. Juego original de Digital Chocolate. <a href="https://github.com/weskerty/CPW" target="_blank" rel="noopener">Creditos y codigo</a>'}));
   },
   sala(){
     const i=EL('input',{c:'in',placeholder:'Codigo',maxLength:8,css:'text-transform:uppercase'}),f=()=>{const c=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4)return AVISA('Codigo incompleto');ENTRA(c);};PG.vu='menu';
@@ -163,7 +163,8 @@ const APUNTA=()=>{
 };
 const FUEGO=()=>{const r=PA.dispara();if(r)AVISA('No se puede: '+r);};
 const NAVEGA=(dx,dy)=>{
-  const l=[...Q('#P').querySelectorAll('button,input,a')].filter(e=>!e.disabled&&e.offsetParent),f=l.includes(document.activeElement)&&document.activeElement,C=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2,r.height/2];};
+  const l=[...Q('#P').querySelectorAll('button,input,a')].filter(e=>!e.disabled&&e.offsetParent),C=e=>{const r=e.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r.width/2,r.height/2];};
+  let f=l.includes(document.activeElement)&&document.activeElement;if(!f&&PG.fo&&(dx||dy))f=l.map(e=>{const c=C(e);return[hypot(c[0]-PG.fo[0],c[1]-PG.fo[1]),e];}).sort((a,b)=>a[0]-b[0])[0]?.[1];
   if(f?.type==='range'&&dx){f.value=+f.value+dx*.05;f.dispatchEvent(new Event('input'));return;}
   let o=null,m=1e9;const p=f?C(f):PG.fo;
   if(!f)for(const e of l){const c=C(e),d=p?hypot(c[0]-p[0],c[1]-p[1]):e.classList.contains('v')?0:e.classList.contains('x')?2:1;if(d<m){m=d;o=e;}}
@@ -179,7 +180,7 @@ const MANDO=dt=>{
   if(PG.ay&&performance.now()>PG.ay){PG.ay=0;AYUDA();}
   let k=0;if(PG.ab){PG.sa=1;
     if(P(0)||P(3))so.abre();if(g.dx||g.dy)NAVEGA(g.dx,g.dy);
-    if(P(0)){const f=document.activeElement;if(Q('#P').contains(f)&&f!==Q('#P')){PG.fo=null;const c=f.getBoundingClientRect();PG.fo=[c.left+c.width/2,c.top+c.height/2];const a=PG.ab;f.click();if(PG.ab!==a)PG.fo=null;if(PG.ab)NAVEGA(0,0);}else NAVEGA(0,0);}
+    if(P(0)){if(PG.fo&&!Q('#P').contains(document.activeElement))NAVEGA(0,0);const f=document.activeElement;if(Q('#P').contains(f)&&f!==Q('#P')){PG.fo=null;const c=f.getBoundingClientRect();PG.fo=[c.left+c.width/2,c.top+c.height/2];const a=PG.ab;f.click();if(PG.ab!==a)PG.fo=null;if(PG.ab)NAVEGA(0,0);}else NAVEGA(0,0);}
     else if(P(1)||P(9)&&PG.ab==='juego'){const e=Q('#P .x');PG.fo=null;if(e)e.click();else Q('#P .bt.r')?.focus();if(PG.ab)NAVEGA(0,0);}
   }else if(PA.M&&!Q('#H').hidden){
     k=(x<-.3?1:0)|(x>.3?2:0)|(B(0)&&!PG.sa?4:0);if(!B(0))PG.sa=0;const o=AR[m.w].t==='o';
