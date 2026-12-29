@@ -113,6 +113,7 @@ label{display:flex;gap:10px;align-items:center;margin-top:9px}label input[type=r
 #FI img{height:120px;margin:4px 0;display:block;margin-inline:auto;transition:height .5s}#FI.ch img{height:0}#FI.ch h2{font-size:24px}
 #FI p{display:inline-block;background:#0b2c55cc;border-radius:12px;padding:4px 14px;font-size:15px}
 #HJ small{font-weight:500;font-size:11px;opacity:.9}
+#MM h1{font-size:clamp(34px,min(9vw,8.2vh),78px)}
 #MM p.nu{text-align:center;font-weight:600;margin:0}
 #MA{position:absolute;left:50%;bottom:calc(112px + var(--sa));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:5px 12px;width:max-content;max-width:94vw;font-size:13px;background:#0b2c55d0;border-radius:12px;padding:6px 12px}
 #MA b,.ay b{white-space:nowrap}#MA b{background:#fff;color:var(--ti);text-shadow:none;border-radius:7px;padding:0 7px;margin-right:5px}
