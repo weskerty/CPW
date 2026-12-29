@@ -1,12 +1,12 @@
 import{Mundo,MU_COMPRIME,MU_ABRE,MU_LISTO}from'./Mundo.js';
 import{RG_ARMAS as AR,RG_MAX,RG_CF}from'./Reglas.js';
 import{Bot,BO_N}from'./Bot.js';
-import{RD1,RD_C}from'../lib/Red.js';
+import{RD1,RD_C,RD_PU}from'../lib/Red.js';
 import{LO1}from'./Local.js';
 import{VZ1}from'../lib/Voz.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='cpw3';
 export const PA_VR='dev';
-export const PA_COD=RD_C;
+export const PA_COD=RD_C,PA_PU=RD_PU;
 export class Partida{
   constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:[0,0],bf:new Map(),ot:new Map(),vr:o.vr||PA_VR});
     this.V.arma=(j,i)=>i===this.mi?this.man.w:this.M.S.tu.f==='final'?j.w||'nuke':this.ar.get(j.id)||(j.bot?this.bot.w:'')||'';this.V.aim=i=>i===this.mi?this.man.a:this.va(i);
@@ -146,7 +146,7 @@ export class Partida{
     const L=G.map(p=>[p,this.ps.get(p)]).filter(x=>x[1]);
     if(!this.g){
       const g=L.filter(x=>x[1].g).sort((a,b)=>b[1].c-a[1].c)[0];
-      if(g){this.UI.espera('Entrando a la partida');if(this.ti%6===0)R.todos({k:'q'});this.cu=0;return;}
+      if(g){this.UI.espera('La partida ya empezo: entrando');if(this.ti%6===0)R.todos({k:'q'});this.cu=0;return;}
       if(L.length){
         const b=this.jefe(),n=L.length,cu=this.cu;
         if(!R.publica)this.cu=0;
@@ -179,12 +179,13 @@ export class Partida{
     if(l.length<2)return;this.sig=1;this.arma(l).finally(()=>this.sig=0);
   }
   async conecta(cod,du){
-    this.sal_();this.tira();this.du=!!du;this.cf=[0,0];const V=this.vz=VZ1({ctx:()=>{this.o.so.abre();return{c:this.o.so.c,g:this.o.so.z};},on:()=>this.UI.voz(),lejos:1e6,cerca:1e6});
-    const R=this.red=(this.o.local?LO1:RD1)({j:JU,v:this.vr,max:RG_MAX,ms:15000,entra:p=>{this.soy();this.UI.gente();R.a(p,this.soyyo());},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod){this.UI.aviso('Sala llena');this.UI.salir();}else R.jugar();}});
-    try{cod?await R.entrar(cod,false):await R.jugar();}catch(e){this.UI.aviso('Error Conexion '+(e.message||e));}
+    this.sal_();this.tira();this.du=!!du;this.ln=!!cod&&RD_PU(cod);this.cf=[0,0];const V=this.vz=VZ1({ctx:()=>{this.o.so.abre();return{c:this.o.so.c,g:this.o.so.z};},on:()=>this.UI.voz(),lejos:1e6,cerca:1e6});
+    const R=this.red=(this.o.local?LO1:RD1)({j:JU,v:this.vr,max:RG_MAX,ms:15000,entra:p=>{this.soy();this.UI.gente();R.a(p,this.soyyo());},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod&&!this.ln){this.UI.aviso('Sala llena');this.UI.salir();}else this.otra('Sala llena');},aj:p=>this.ot.has(p),ca:()=>this.ln&&this.ot.size});
+    try{cod?await R.entrar(cod,this.ln):await R.jugar();if(this.ln&&this.red===R)setTimeout(()=>{if(this.red===R&&!R.gente.length)this.otra('No hay nadie en esa sala');},14000);}catch(e){this.UI.aviso('Error Conexion '+(e.message||e));}
     if(this.red===R)this.soy();
   }
   soy(){const y=this.red?.yo;if(!y||this.id===y)return;const j=this.M?.S.j.find(j=>j.id===this.id);if(j&&this.pra)j.id=y;this.id=y;}
+  otra(t){if(this.ln)this.UI.aviso(t+': buscando otra partida');this.ln=false;this.red?.jugar();}
   sal_(){this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.g=0;this.id='yo';this.pen=[];this.cu=0;}
   di(x){this.red?.todos({k:'c',x});this.UI.dijo(this.id,this.o.nombre(),x);}
   gesto(x){this.red?.todos({k:'m',x});this.UI.gesto(this.id,x);}
