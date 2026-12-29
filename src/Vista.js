@@ -162,7 +162,7 @@ export class Vista{
     for(const l of[S.j,S.o,S.c,S.p,S.e])for(const o of l)if(o.b!=null&&(l!==S.e||o.c))G(o,M.B(o));
   }
   en(o,k){const q=this.po.get(o);if(!q)return[0,0,0];let a=q[5]-q[2];if(abs(a)>PI)a=0;return[q[0]+(q[3]-q[0])*k,q[1]+(q[4]-q[1])*k,q[2]+a*k];}
-  z0(){const{width:w,height:h}=this.A.screen;return max(.42,min(1.7,max(h/780,w/1650)*(w<900?1.12:1)));}
+  z0(){const{width:w,height:h}=this.A.screen;return max(.42,min(1.7,max(h/780,w/1650)*(w<900?1.12:1),w/600));}
   P(l,k,x,y,vx,vy,o){
     if(this.ps.length>420)return;const s=new SP();if(!l.pon(s,k,0))return s.destroy();s.position.set(x,y);const p={s,l,k,vx,vy,g:0,t:0,v:.6,z:1,dz:0,r:0,a:1,n:l.n(k),...o,bz:s.scale.x};s.scale.set(p.bz*p.z);s.alpha=p.a;if(p.tint!=null)s.tint=p.tint;s.rotation=o?.ro||0;(o?.at?this.tex:this.fx).addChild(s);this.ps.push(p);return p;
   }
