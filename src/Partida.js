@@ -151,7 +151,7 @@ export class Partida{
         if(!R.publica)this.cu=0;
         else if(b!==this.id){const s=this.ps.get(b);this.cu=s.s?s.t+s.s:0;}
         else{this.cu=!cu?t+10000:n>this.cn?max(cu,t+5000):cu;if(n+1>=RG_MAX)this.cu=min(this.cu,t+1000);this.cn=n;if(this.cu!==cu)R.todos(this.soyyo());if(t>this.cu)this.empieza();}
-        this.UI.espera(this.cu?'Empieza en '+max(0,Math.ceil((this.cu-t)/1000)):b===this.id?'Toca Empezar cuando esten todos':'Espera a que '+this.nom(b)+' empiece');
+        this.UI.espera(this.cu?'Empieza en '+max(0,Math.ceil((this.cu-t)/1000)):R.publica?'Preparando la partida':b===this.id?'Toca Empezar cuando esten todos':'Espera a que '+this.nom(b)+' empiece');
       }else{this.cu=0;this.UI.espera(R.publica?'Buscando jugadores':'Esperando amigos');}
       return;
     }
