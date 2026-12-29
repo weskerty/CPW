@@ -148,6 +148,7 @@ const SUBE=e=>{
 J.addEventListener('pointerup',SUBE);J.addEventListener('pointercancel',SUBE);
 J.addEventListener('wheel',e=>{e.preventDefault();V.acerca(e.deltaY<0?1.1:.9);},{passive:false});
 addEventListener('pointerdown',()=>so.abre(),{capture:true});
+for(const k of['error','unhandledrejection'])addEventListener(k,e=>AVISA('Error '+(e.reason?.message||e.message||k)));
 let T0=performance.now();
 const CICLO=t=>{
   requestAnimationFrame(CICLO);const dt=min(.1,max(0,(t-T0)/1000));T0=t;if(!PA.M||Q('#H').hidden)return;
