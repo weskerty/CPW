@@ -38,7 +38,7 @@ class Pingu{
     this.m=new CO();this.co=VS_COL[i%8];
     this.tx=new TX({text:'',style:{fontFamily:'Fredoka',fontWeight:'600',fontSize:26,fill:0xffffff,stroke:{color:0x10233c,width:6,join:'round'}}});this.tx.anchor.set(.5,1);this.tx.scale.set(.5);this.tx.y=-50;
     this.ba=new GF();this.fl=new GF().poly([-9,0,9,0,0,11]).fill(this.co).stroke({color:0xffffff,width:2});this.fl.visible=false;
-    this.ga=new SP();this.ga.y=-46;this.ga.visible=false;this.em=new SP();this.em.y=-30;this.em.visible=false;
+    this.ga=new SP();this.ga.y=-30;this.ga.visible=false;this.em=new SP();this.em.y=-30;this.em.visible=false;
     this.vo=new TX({text:'🔊',style:{fontSize:26}});this.vo.anchor.set(.5,1);this.vo.scale.set(.5);this.vo.y=-66;this.vo.visible=false;
     this.m.addChild(this.ba,this.tx,this.fl,this.ga,this.em,this.vo);this.c.addChild(this.g);
     this.an='idle';this.t0=0;this.un=null;this.hp=-1;this.aim=0;V.pin.addChild(this.c);V.mar.addChild(this.m);

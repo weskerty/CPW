@@ -21,10 +21,10 @@ export class Bot{
     this.w=P.ws.w;
     if(P.n<18){for(let q=0;q<2&&P.n<18;q++)this.prueba(M,i,p,P,P.n++);if(P.b)this.ap=P.b[0];return[0,[]];}
     if(P.fin==null)P.fin=t+22;if(t<P.fin)return[0,[]];
-    const b=P.b||[E.x>p.x?-5000:-13000,60];return[0,[['f',this.w,round(b[0]+(RD()-.5)*420),max(8,min(100,round(b[1]+(RD()-.5)*5))),0,0]]];
+    const b=P.b||[E.x>p.x?-5000:-13000,60];return[0,[['f',this.w,round(b[0]+(RD()-.5)*760),max(8,min(100,round(b[1]+(RD()-.5)*9))),0,0]]];
   }
   elige(M,j,p,E){
-    const ok=w=>j.am[w]>0&&!RG_ROTAS.includes(w),dx=E.x-p.x,dy=E.y-p.y+3,d=hypot(dx,dy),a=round((atan2(dy,dx)+(RD()-.5)*.07)*18000/PI);
+    const ok=w=>j.am[w]>0&&!RG_ROTAS.includes(w),dx=E.x-p.x,dy=E.y-p.y+3,d=hypot(dx,dy),a=round((atan2(dy,dx)+(RD()-.5)*.15)*18000/PI);
     if(d<78&&RD()<.8)return{w:ok('esba')&&RD()<.5?'esba':'puno',a:a||1};
     const h=M.W.castRay(new RP.Ray({x:p.x,y:p.y-3},{x:dx/d,y:dy/d}),d,true,undefined,GR);
     if(!h&&RD()<.55){const l=NA.filter(w=>ok(w)&&(w!=='esco'||d<380));if(l.length)return{w:l[RD()*l.length|0],a:a||1};}
