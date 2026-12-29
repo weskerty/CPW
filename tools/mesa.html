@@ -3,6 +3,6 @@
 <button id="M">Sumar jugador</button>
 <script>
 const q=new URLSearchParams(location.search),s=q.get('sala')||'PRUEBA7';let n=0;
-const S=()=>{const f=document.createElement('iframe');f.allow='microphone;autoplay;clipboard-write';f.title='Jugador '+(++n);f.src='../?sala='+s+'&nombre=Jugador'+n+(q.has('local')?'&local=1':'');document.body.append(f);document.body.className=n>2?'d':'';};
+const S=()=>{const f=document.createElement('iframe');f.allow='microphone;autoplay;clipboard-write';f.title='Jugador '+(++n);f.src='../?sala='+s+'&nombre=Jugador'+n+(q.has('local')?'&local=1':'')+(q.has('tactil')?'&tactil=1':'');if(q.has('alto'))f.style.cssText='flex:none;width:844px;height:'+q.get('alto')+'px';document.body.append(f);document.body.className=n>2?'d':'';};
 document.querySelector('#M').onclick=S;for(let i=0;i<(q.get('n')||2);i++)S();
 </script></html>
