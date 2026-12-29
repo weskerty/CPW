@@ -72,7 +72,7 @@ class Pingu{
     if(!k){this.c.visible=false;return;}
     if(this.an!==k){this.an=k;this.ai=t;}
     c??=floor((t-(this.ai||0))*24);const n=LA.pj.n(k);c=this.un?min(n-1,c):k==='jump'||k==='fall'?min(n-1,c):c%n;
-    LA.pj.pon(this.cu,k,c);this.g.scale.x=j.dir;this.g.rotation=giro;
+    const am=D?V.aim(this.i)*PI/18000:0,di=D&&k===`idle${q}`?cos(am)<0?-1:1:j.dir;LA.pj.pon(this.cu,k,c);this.g.scale.x=di;this.g.rotation=giro;
     this.g.tint=j.st.hi?0x7fd0ff:j.st.ac?0xb6ff7a:j.st.fu?0xffb27a:0xffffff;
     const r=VS_R.rig[k];
     for(const h of this.h){
@@ -83,7 +83,7 @@ class Pingu{
       }
       h.c.visible=!!ok;if(!ok)continue;
       h.c.setFromMatrix(new MX(m[0],m[1],m[2],m[3],m[4],m[5]));h.c.zIndex=m[6];
-      if(h.k==='t'&&D&&!D.q.includes('object')){let a=V.aim(this.i)*PI/18000;if(j.dir<0)a=PI-a;h.c.rotation+=a;}
+      if(h.k==='t'&&D&&!D.q.includes('object'))h.c.rotation+=di<0?PI-am:am;
     }
   }
   fin(){this.c.destroy({children:true});this.m.destroy({children:true});}
