@@ -107,7 +107,7 @@ export class Vista{
     this.li=new GF();this.fx.addChild(this.li);this.ry=[];
     this.gu=new GF();this.mi=new SP();this.gui.addChild(this.gu);
     this.TI={};await Promise.all([...['wood','ice','stone','desert'].flatMap(m=>['landmass_bg_tile','landmass_tile','landmass_end_left','landmass_end_right','landmass_filler','particle_1','particle_2','particle_3','particle_4','particle_5','cielo'].map(k=>[m+k,`suelo/${m}/${k}.webp`])),['grislandmass_bg_tile','suelo/gris/landmass_terrain_generic.webp'],['agua','suelo/agua.webp'],['lava','suelo/lava.webp'],['barro','suelo/barro.webp'],['caja','ui/caja.webp'],['mira','ui/mira.webp']].map(([k,u])=>IM(u).then(i=>this.TI[k]=i)));
-    this.TI.aguac=(()=>{const v=document.createElement('canvas'),i=this.TI.agua;v.width=i.width-4;v.height=i.height+2;const g=v.getContext('2d');g.filter='grayscale(1) brightness(1.5)';g.drawImage(i,-2,1);return v;})();this.TT={};for(const k of['agua','lava','barro']){const i=this.TI[k],v=document.createElement('canvas');v.width=i.width-4;v.height=i.height+2;v.getContext('2d').drawImage(i,-2,1);this.TI[k]=v;}
+    this.TI.aguac=(()=>{const v=document.createElement('canvas'),i=this.TI.agua;v.width=i.width-4;v.height=i.height+2;const g=v.getContext('2d');g.filter='grayscale(1) brightness(1.5)';g.drawImage(i,-2,1);return v;})();for(let i=1;i<6;i++)this.TI['metalparticle_'+i]=FN.FN_CHISPA(i%2?'#8d97a3':'#5f6873',i);this.TT={};for(const k of['agua','lava','barro']){const i=this.TI[k],v=document.createElement('canvas');v.width=i.width-4;v.height=i.height+2;v.getContext('2d').drawImage(i,-2,1);this.TI[k]=v;}
   }
   tt(k){return this.TT[k]??=TE.from(this.TI[k]);}
   async mundo(M){
