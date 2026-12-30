@@ -2,7 +2,7 @@
 <style>body{margin:0;background:#1b2838;color:#fff;font:13px sans-serif}#J{position:fixed;left:-3000px;width:960px;height:560px}#G{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:6px;padding:6px}figure{margin:0}img{width:100%;display:block}</style>
 <div id="J"></div><div id="G"></div><p id="E">Cargando</p>
 <script type="module">
-import{Vista,VS_CARGA,VS_R}from'../src/Vista.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{MP_NOM}from'../src/Mapas.js';
+import{Vista,VS_CARGA,VS_R}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src/Mundo.js';import{MP_NOM}from'./src/Mapas.js';
 const q=new URLSearchParams(location.search),E=document.querySelector('#E'),V=new Vista();
 try{
   await Promise.all([VS_CARGA(),MU_LISTO,document.fonts.ready]);await V.ini(document.querySelector('#J'));
