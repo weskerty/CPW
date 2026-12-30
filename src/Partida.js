@@ -20,7 +20,7 @@ export class Partida{
   va(i){const j=this.M.S.j[i],t=this.M.S.tu.f==='final'?j?.a||0:j?.bot?this.bot.ap:this.ap.get(j?.id)||0,k='s'+i;let v=this[k]??t,d=((t-v+54000)%36000+36000)%36000-18000;return this[k]=v+d*.25;}
   orden(){return this.M.S.j.map((j,i)=>i).filter(i=>!this.M.S.j[i].out).sort((a,b)=>this.M.S.j[b].pu-this.M.S.j[a].pu||a-b);}
   yo(){return{id:this.id,n:this.o.nombre(),ro:this.o.ropa()};}
-  mapa(n){const R=this.o.mapas().m,l=Object.keys(R).filter(k=>n>4?R[k].w>=1600:n<3?R[k].w<=2000:1),q=l.filter(k=>!this.mapas.includes(k));const m=(q.length?q:l)[Math.random()*(q.length||l.length)|0];this.mapas.push(m);if(this.mapas.length>6)this.mapas.shift();return m;}
+  mapa(n){const R=this.o.mapas().m;if(!this.red&&R[this.o.mp])return this.o.mp;const l=Object.keys(R).filter(k=>n>4?R[k].w>=1600:n<3?R[k].w<=2000:1),q=l.filter(k=>!this.mapas.includes(k));const m=(q.length?q:l)[Math.random()*(q.length||l.length)|0];this.mapas.push(m);if(this.mapas.length>6)this.mapas.shift();return m;}
   async crea(js,mp,cf=this.cf){await MU_LISTO;this.monta(new Mundo(this.o.mapas(),{m:mp||this.mapa(js.length),r:Math.random()*4294967295,j:js,cf:cf.slice()}));}
   monta(M){const v=this.M;this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.fo=new Map();if(!this.pra)this.bien={t:M.S.t,h:M.huella(),f:M.foto()};this.mm=0;this.mq='';this.bf.clear();this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.mt=performance.now();this.UI.monta();if(this.g)this.UI.espera('');}
   practica(n){this.g=0;this.pra=1;const l=[this.yo()];for(let i=0;i<n;i++)l.push({id:'bot'+i,n:BO_N[(i+this.mapas.length)%8],bot:1,ro:this.o.azar()});return this.crea(l,0,[0,0]);}

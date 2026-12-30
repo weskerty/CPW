@@ -28,6 +28,16 @@ const CORTA=(ps,c)=>{
   }
   return r;
 };
+export const MU_FONDO=m=>{
+  const E=(e,k,t)=>k.AddPath(PT(e.p.map(x=>round(x*K))),t,true),r=[];
+  m.e.forEach((e,i)=>{
+    if(!e.f)return;const k=new CL.Clipper(),s=[],a=[],b=[];E(e,k,CL.PolyType.ptSubject);for(const o of m.e)if(!o.f)E(o,k,CL.PolyType.ptClip);
+    k.Execute(CL.ClipType.ctDifference,s,CL.PolyFillType.pftNonZero,CL.PolyFillType.pftNonZero);
+    const O=(p,d,o)=>{const c=new CL.ClipperOffset(3);c.AddPaths(p,CL.JoinType.jtMiter,CL.EndType.etClosedPolygon);c.Execute(o,d*K);};O(s,-9,a);O(a,9,b);
+    const p=CORTA(b.map(q=>[TP(q)]));if(p.length)r.push([i,p]);
+  });
+  return r;
+};
 const CAJA=ps=>{let a=1e9,b=1e9,c=-1e9,d=-1e9;for(const p of ps)for(let i=0;i<p[0].length;i+=2){const x=p[0][i],y=p[0][i+1];a=min(a,x);b=min(b,y);c=max(c,x);d=max(d,y);}return[a/K,b/K,c/K,d/K];};
 const TRIS=ps=>{
   const v=[],t=[];
@@ -100,7 +110,19 @@ export class Mundo{
       const x=70+this.RN()*(w-140),y=30+this.RN()*(a-110);if(!OK(x,y,0))continue;
       const h=RY(x,y),z=h?y+h.timeOfImpact-PR-14:0;if(h&&h.normal.y<(i<150?LL:-.8)&&OK(x,z,i<100?170:i<220?90:52))return[x,z];
     }
-    const q=s[floor(this.RN()*s.length)];return[q[0],q[1]-20];
+    const C=[];for(let x=70;x<w-60;x+=22)for(let y=40;y<a-60;y+=22){if(!OK(x,y,0))continue;const h=RY(x,y),z=h?y+h.timeOfImpact-PR-14:0;if(h&&h.normal.y<-.7&&OK(x,z,48))C.push([x,z]);}
+    if(C.length)return C[floor(this.RN()*C.length)];
+    for(let i=0;i<400;i++){
+      const x=90+this.RN()*(w-180),y=60+this.RN()*(a-200);if(![-40,0,40].every(d=>OK(x+d,y,50)&&OK(x+d,y+PR+12,0)))continue;
+      const X=round(x*K),Y=round((y+PR+4)*K),W=42*K,H=16*K;this.TE({o:-1,m:'ice',u:0,q:[],p:[[[X-W,Y,X+W,Y,X+W-H,Y+H,X-W+H,Y+H]]]});return[x,y];
+    }
+    return[w/2,-60];
+  }
+  SACA(i,p){
+    const g=GR(65535,GT|GO),I=(x,y,r)=>this.W.intersectionWithShape({x,y},0,new RP.Ball(r),undefined,g);if(!I(p.x,p.y,5))return;
+    const b=this.B(this.S.j[i]);let q=null;
+    for(let r=12;r<320&&!q;r+=8)for(let k=0;k<16&&!q;k++){const a=27000+(k+1>>1)*(k&1?2250:-2250),x=p.x+MU_COS(a)*r,y=p.y+MU_SEN(a)*r;if(!I(x,y,PR))q=[x,y];}
+    q??=this.LUGAR();b.setTranslation({x:q[0],y:q[1]},true);b.setLinvel({x:0,y:0},true);
   }
   NACE(i,n){
     const j=this.S.j[i],[x,y]=this.LUGAR(n);
@@ -342,7 +364,7 @@ export class Mundo{
         const b=this.B(j),v=b.linvel();if(!j.ag){this.EV.push(['agua',p.x,this.M.a,1]);if(j.gi){j.gi=0;b.lockRotations(true,true);}}
         delete s.fu;j.ag++;b.setLinvel({x:v.x*.94,y:v.y+(45-v.y)*.12},true);b.setGravityScale(0,true);
         if(j.ag>95)this.MUERE(i,'agua');
-      }else j.ag=0;
+      }else{j.ag=0;if((t+i)%10===0)this.SACA(i,p);}
       for(let n=S.c.length-1;n>=0;n--){
         const c=S.c[n],q=this.B(c).translation(),dx=q.x-p.x,dy=q.y-p.y;if(dx*dx+dy*dy>2200)continue;
         let d='';

@@ -1,4 +1,5 @@
 import*as PX from '../lib/pixi.mjs';
+import{MU_FONDO}from'./Mundo.js';
 import{RG_ARMAS as AR,RG_R as PR,RG_VIDA,RG_G}from'./Reglas.js';
 const{Container:CO,Sprite:SP,Graphics:GF,Text:TX,Texture:TE,TilingSprite:TS,Rectangle:RC,Matrix:MX}=PX,{min,max,abs,sin,cos,PI,hypot,floor,atan2}=Math,RN=(a,b)=>a+Math.random()*(b-a),K=8;
 export const VS_COL=[0x3fa9ff,0xff5a4f,0x5fd13c,0xffc528,0xb56bff,0xff8a2b,0x2fd9c6,0xff7ac8];
@@ -105,7 +106,7 @@ export class Vista{
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,tm=TEMA[m.t];this.tm=tm;
     this.ci.texture=this.tt(tm+'cielo');
-    m.e.forEach((e,i)=>{if(e.f){const s=new SP(this.arte(e,null));s.position.set(s.texture.x0,s.texture.y0);s.zIndex=i;this.ter.addChild(s);}});
+    for(const[i,p]of MU_FONDO(m)){const s=new SP(this.arte(m.e[i],{p,c:[0,0]}));s.position.set(s.texture.x0,s.texture.y0);s.tint=0x8a8a9c;this.tex.addChild(s);}
     const[l,,c]=LIQ[m.t];this.wa=new TS({texture:this.tt(l),width:m.w+6000,height:200});this.wa.position.set(-3000,m.a-34);this.wa.alpha=.93;
     this.wb=new TS({texture:this.tt(l),width:m.w+6000,height:36});this.wb.position.set(-3000,m.a-42);this.wb.alpha=.55;this.tex.addChild(this.wb);
     this.agu.addChild(this.wa,new GF().rect(-3000,m.a+164,m.w+6000,3000).fill(c));
@@ -135,7 +136,9 @@ export class Vista{
     R(O);g.fillStyle=g.createPattern(this.tinta(e.x,e.c||[0,0,0]),'repeat');g.fill();
     g.save();g.clip();g.lineJoin='round';
     if(!e.f){g.strokeStyle='rgba(20,8,20,.16)';g.lineWidth=46;g.stroke();g.lineWidth=24;g.stroke();}
-    if(e.o!==0){g.strokeStyle=BORDE[e.m]||'#444';g.lineWidth=e.f?5:9;g.stroke();}g.restore();
+    const L=(d,w)=>{if(d.o!==0){g.strokeStyle=BORDE[d.m]||'#444';g.lineWidth=w;g.stroke();}};L(e,e.f?5:9);
+    const l=this.M.M.e,n=l.indexOf(e);if(!e.f&&n>=0)for(const d of l.slice(n+1))if(d.f){g.save();R(d.p);g.clip();g.fillStyle=g.createPattern(this.tinta(d.x,d.c||[0,0,0]),'repeat');g.fill();L(d,5);g.restore();}
+    g.restore();
     if(e.g)this.pasto(g,O,e.g);
     if(pz?.c){const q=document.createElement('canvas');q.width=v.width;q.height=v.height;const h=q.getContext('2d');h.translate(-x0,-y0);h.beginPath();for(const p of P)for(const r of p){for(let i=0;i<r.length;i+=2)h[i?'lineTo':'moveTo'](r[i]/K+ox,r[i+1]/K+oy);h.closePath();}h.save();h.clip('evenodd');h.drawImage(v,x0,y0);h.strokeStyle='rgba(40,18,14,.55)';h.lineWidth=7;h.stroke();h.restore();const t=TE.from(q);t.x0=x0-ox;t.y0=y0-oy;t.cv=q;t.g=h;return t;}
     const t=new TE({source:new PX.CanvasSource({resource:v})});t.x0=x0;t.y0=y0;t.cv=v;t.g=g;return t;
