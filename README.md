@@ -6,7 +6,7 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - 70 armas y ayudas. Barriles, bidones, cofres, trampolines y ventiladores repartidos por los mapas. Para dejar una en gris sin borrarla, su clave va en `RG_ROTAS`, en `src/Reglas.js`.
 - Todos los jugadores corren la misma simulacion y comprueban cada accion.
 - Se puede entrar a una partida ya empezada.
-- La busqueda publica entra a la sala con mas gente; si no hay, abre una. Con 2 cuenta 10 segundos y con 8 empieza al toque.
+- La busqueda publica entra a la sala con mas gente; si no hay, abre una. Con 2 cuenta 10 segundos, una ruleta elige el mapa y el modo, y con 8 empieza al toque.
 - Editor de mapas: se dibuja con el dedo o el mouse, se prueba y se juega con amigos.
 - Mejores jugadas: tus 10 ultimas, para ver o bajar en video.
 - Aviso cuando la busqueda encuentra partida y no estas mirando.
