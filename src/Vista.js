@@ -123,7 +123,7 @@ export class Vista{
   Y(g){return this.vr?.['g:'+g]??g;}
   liq(m,T){
     this.wa=this.wb=null;const O=T.liq||[LIQ[m.t][0],{agua:'#8fd0e8',lava:'#ff8a2b',barro:'#4a4a4a'}[LIQ[m.t][0]],LIQ[m.t][1]];
-    if(this.real&&!this.baja&&this.A.renderer.context?.webGLVersion>1){const L=T.liq?FN.FN_RGB(T.cielo[2]).map(v=>v/255):null;this.wa=new Agua(O[0],O[1],typeof O[2]==='string'?O[2]:'#'+O[2].toString(16).padStart(6,'0'),L,m.w);this.wb=new Agua(O[0],O[1],O[2],L,m.w,1);this.wa.y=this.wb.y=m.a;this.tex.addChild(this.wb);this.agu.addChild(this.wa);return;}
+    if(this.real&&!this.baja){const L=T.liq?FN.FN_RGB(T.cielo[2]).map(v=>v/255):null;this.wa=new Agua(O[0],O[1],typeof O[2]==='string'?O[2]:'#'+O[2].toString(16).padStart(6,'0'),L,m.w);this.wb=new Agua(O[0],O[1],O[2],L,m.w,1);this.wa.y=this.wb.y=m.a;this.tex.addChild(this.wb);this.agu.addChild(this.wa);return;}
     const[l,ti,c]=T.liq?[T.liq[0]==='agua'?'aguac':T.liq[0],T.liq[1],T.liq[2]]:LIQ[m.t];this.wa=new TS({texture:this.tt(l),width:m.w+6000,height:200});this.wa.position.set(-3000,m.a-34);this.wa.alpha=.93;
     this.wb=new TS({texture:this.tt(l),width:m.w+6000,height:36});this.wb.position.set(-3000,m.a-42);this.wb.alpha=.55;if(T.liq)this.wa.tint=this.wb.tint=ti;this.tex.addChild(this.wb);
     this.agu.addChild(this.wa,new GF().rect(-3000,m.a+164,m.w+6000,3000).fill(c));

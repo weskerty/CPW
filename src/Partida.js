@@ -174,8 +174,8 @@ export class Partida{
     const mj=this.M.S.j[this.mi];if((!mj||mj.out)&&this.ti%6===0)R.todos({k:'q'});
     const q=this.quien();if(q!==this.qa){this.qa=q;this.mt=t;}
     if(q!==this.id){
-      const cola=H.map(j=>j.id).filter(p=>p!==q&&(p===this.id||G.includes(p))),n=cola.indexOf(this.id),au=!G.includes(q),es=t-max(this.lt||0,this.mt||0);
-      if(n>=0&&es>(au?1500:7000)+n*3000&&!this.sig){this.sig=1;this.mt=t;this.rec=null;this.M.EVEN(['-',q]);this.V.ev(this.M.EV);this.M.EV=[];this.UI.aviso(this.nom(q)+' salio');this.envia().finally(()=>this.sig=0);}
+      const lb=this.M.TL,cola=H.map(j=>j.id).filter(p=>p!==q&&(p===this.id||G.includes(p))),n=cola.indexOf(this.id),au=!G.includes(q),es=t-max(this.lt||0,this.mt||0);
+      if(n>=0&&es>(au?1500:lb?3500:7000)+n*(lb?1400:3000)&&!this.sig){this.sig=1;this.mt=t;this.rec=null;this.M.EVEN(['-',q]);this.V.ev(this.M.EV);this.M.EV=[];this.UI.aviso(this.nom(q)+' salio');this.envia().finally(()=>this.sig=0);}
     }
   }
   async arma(l,mp){this.g=1+(Math.random()*2147483000|0);this.pra=0;this.ep=1;await this.crea(l,mp);await this.envia(null,1);}

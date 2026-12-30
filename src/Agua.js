@@ -1,10 +1,8 @@
 import*as PX from '../lib/pixi.mjs';
-const VE=`#version 300 es
-in vec2 aPosition;in vec2 aUV;out vec2 vP;
+const VE=`in vec2 aPosition;in vec2 aUV;out vec2 vP;
 uniform mat3 uProjectionMatrix;uniform mat3 uWorldTransformMatrix;uniform mat3 uTransformMatrix;
 void main(){vP=aPosition;gl_Position=vec4((uProjectionMatrix*uWorldTransformMatrix*uTransformMatrix*vec3(aPosition,1.)).xy,0.,1.);}`;
-const FR=`#version 300 es
-precision highp float;
+const FR=`precision highp float;
 in vec2 vP;out vec4 finalColor;
 uniform float uT;uniform float uK;uniform float uF;uniform vec3 uA;uniform vec3 uB;uniform vec3 uC;
 float H(vec2 p){p=fract(p*vec2(.1031,.1127));p+=dot(p,p.yx+33.33);return fract((p.x+p.y)*p.x);}
