@@ -22,7 +22,7 @@ if(q==='sigue'){
     L.length=0;PUB=modo==='publica';const N=modo==='practica'?1:3;for(let i=0;i<N;i++)NU('ABC'[i],modo);
     if(N===1)await L[0].practica(3);else{await CORRE(3000);if(!PUB)L.find(P=>P.jefe()===P.id).empieza();await CORRE(12000);}
     const vi=L.map(()=>[]),G=L.map(()=>null);let mal='';
-    for(let v=0;v<900&&vi.some(l=>l.length<4)&&!mal;v++){await CORRE(4000,()=>L.forEach((P,i)=>{if(P.M&&P.M!==G[i]){if(!vi[i].length||P.ep!==vi[i].at(-1)[1]||N===1)vi[i].push([P.M.S.m,P.ep,P.M.S.j.map(j=>j.id).sort().join()]);G[i]=P.M;}}));if(L.some(P=>P.M?.S.tu.f==='final'&&(P.fi_=(P.fi_||0)+1)>8))mal='no sale del final';else L.forEach(P=>{if(P.M?.S.tu.f!=='final')P.fi_=0;});if(L.some(P=>P.fuera_))mal='expulsado';}
+    for(let v=0;v<900&&vi.some(l=>l.length<4)&&!mal;v++){await CORRE(4000,()=>L.forEach((P,i)=>{if(P.M&&P.M!==G[i]){if(P.M.S.m!==vi[i].at(-1)?.[0])vi[i].push([P.M.S.m,0,P.M.S.j.map(j=>j.id).sort().join()]);G[i]=P.M;}}));if(L.some(P=>P.M?.S.tu.f==='final'&&(P.fi_=(P.fi_||0)+1)>8))mal='no sale del final';else L.forEach(P=>{if(P.M?.S.tu.f!=='final')P.fi_=0;});if(L.some(P=>P.fuera_))mal='expulsado';}
     if(!mal&&vi.some(l=>l.length<4))mal='pocas partidas';
     if(!mal&&N>1&&new Set(vi.map(l=>JSON.stringify(l.slice(0,4)))).size>1)mal='salas distintas '+JSON.stringify(vi.map(l=>l.map(x=>x.slice(0,2))));
     if(!mal&&new Set(L.map(P=>P.red?.sala||'')).size>1)mal='sala distinta';

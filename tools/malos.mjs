@@ -5,6 +5,7 @@ const L=n=>fs.readFileSync(new URL('../'+n,import.meta.url),'utf8'),N8=n=>Array.
   for(const f of fs.readdirSync(new URL('../src/',import.meta.url)).filter(f=>f.endsWith('.js'))){const s=L('src/'+f);for(const r of[/innerHTML|outerHTML|insertAdjacentHTML|document\.write/,/\beval\(|new Function/,/import\(?\s*['"`]https?:/])if(r.test(s))MAL('codigo',f,r);}
   const c=/Content-Security-Policy" content="([^"]+)/.exec(L('index.html'))?.[1]||'';SI('falta politica',c&&!/'unsafe-(eval|inline)'|\*/.test(c));for(const u of L('lib/Salas.js').match(/SL_PV=\[(.*?)\]/)[1].match(/[a-z.]+\.[a-z]+/g))SI('politica sin '+u,c.includes('wss://'+u));if(/https?:\/\/(?!cheagana\.com\/cdn-cgi)/.test(L('lib/Salas.js')+L('lib/Red.js')))MAL('direccion externa en lib');console.log('pagina revisada');
 }
+for(const[m]of[...MP_LISTA(RE),...Array.from({length:30},(_,i)=>[MP_NOM(1+i%3,i*331+9)])]){const M=new Mundo(RE,{m,r:9,j:N8(8)});for(let i=0;i<3;i++){const o=JSON.parse(M.foto()),k=RV_FOTO(RE,o);if(k)MAL('inicio rechazado',m,k);else{const W=new Mundo(RE,o),w=RV_MUNDO(W);if(w)MAL('inicio rechazado',m,w);W.libre();}for(let t=0;t<100;t++)M.paso(0,null);}M.libre();}
 const FT=[];let n=0,mx=0;
 for(const[m]of[...MP_LISTA(RE),...Array.from({length:9},(_,i)=>[MP_NOM(1+i%3,i*991+5)])].filter((_,i)=>process.argv[2]==='todo'||i%6===0)){
   const M=new Mundo(RE,{m,r:n*77+3,j:N8(2+n%7),cf:n%3?[0,0,n%3,0,n%2*2,0,n>>1&1]:undefined}),b=new Bot(),bs=new Map();n++;

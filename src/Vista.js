@@ -261,7 +261,7 @@ export class Vista{
       else if(k==='rompe'){const q={wood:'wood',ice:'ice',stone:'stone'}[c]||'metal';this.trozos(a,b,q,9,280);so(q+'_r',a,b);}
       else if(k==='tele'){this.P(F,'teleport_spinner',a,b,0,0,{v:.7,z:.4,an:42});this.P(F,'teleport_spinner',c,d,0,0,{v:.8,z:.5,an:38});so('tele',c,d);}
       else if(k==='caja')so('caja',a,0,.7);
-      else if(k==='toma'){so(b,d,f);this.num(d,f-20,b==='vida'?'+60':b==='muni'?'+2':'+40',b==='vida'?0x8dff6a:0xffffff,.9);if(b==='muni')this.icono(d,f-46,AR[c].i);for(let i=0;i<8;i++)this.P(F,'star_'+(1+i%2),d,f,RN(-140,140),RN(-200,0),{g:380,z:.6,v:.7,r:RN(-6,6)});}
+      else if(k==='toma'){so(b,d,f);this.num(d,f-20,b==='vida'?'+60':'+2',b==='vida'?0x8dff6a:0xffffff,.9);if(b==='muni')this.icono(d,f-46,AR[c].i);for(let i=0;i<8;i++)this.P(F,'star_'+(1+i%2),d,f,RN(-140,140),RN(-200,0),{g:380,z:.6,v:.7,r:RN(-6,6)});}
       else if(k==='pega')so('pegote',a,b);
       else if(k==='muro')so('ice',a,b);
       else if(k==='cajax')this.bum(a,b,30,'golpe',0);
@@ -325,7 +325,7 @@ export class Vista{
       if(v.n!==n){v.n=n;const u=`recursos/objetos/${o.m}/${o.s}_${n}.webp`;PX.Assets.load(u).then(t=>{if(!v.destroyed&&v.n===n)v.texture=t;}).catch(()=>{});}
       v.position.set(q[0],q[1]);v.rotation=q[2];
     }
-    for(const o of S.c){const v=O(o,()=>{const c=new CO(),s=new SP(this.tt('caja'));s.anchor.set(.5);s.scale.set(.42);const u=new TX({text:o.k==='vida'?'+':o.k==='muni'?'A':'P',style:{fontFamily:'Luckiest Guy',fontSize:34,fill:o.k==='vida'?0x8dff6a:o.k==='muni'?0xffe14a:0xffffff,stroke:{color:0x3a1440,width:6}}});u.anchor.set(.5);u.scale.set(.5);c.addChild(s,u);this.caj.addChild(c);return c;}),q=this.en(o,k);v.position.set(q[0],q[1]);v.rotation=sin(t*2+o.id)*.12;v.scale.set(1+sin(t*4+o.id)*.05);}
+    for(const o of S.c){const v=O(o,()=>{const c=new CO(),s=new SP(this.tt('caja'));s.anchor.set(.5);s.scale.set(.42);const u=new TX({text:o.k==='vida'?'+':'A',style:{fontFamily:'Luckiest Guy',fontSize:34,fill:o.k==='vida'?0x8dff6a:0xffe14a,stroke:{color:0x3a1440,width:6}}});u.anchor.set(.5);u.scale.set(.5);c.addChild(s,u);this.caj.addChild(c);return c;}),q=this.en(o,k);v.position.set(q[0],q[1]);v.rotation=sin(t*2+o.id)*.12;v.scale.set(1+sin(t*4+o.id)*.05);}
     for(const p of S.p){
       const P=p.P,v=O(p,()=>{const s=new SP();this.pro.addChild(s);return s;}),q=this.en(p,k),vv=M.W.getRigidBody(p.b)?.linvel()||{x:0,y:0},z=min(1,p.t/40);
       if(P.s==='fuego'){LA.fx.pon(v,'flame_'+(1+p.id%4),floor(t*24+p.id*7)%50);v.scale.set((P.z?1.05:.8)*z);v.position.set(q[0],q[1]-8);}

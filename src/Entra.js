@@ -61,7 +61,7 @@ const UI={
     else if(k==='muere'){const u=e[5];AVISA(u>=0&&u!==a?S.j[u].n+' elimino a '+S.j[a].n:S.j[a].n+(e[4]==='agua'?' se hundio':e[4]==='fuera'?' salio volando':' se elimino solo'));}
     else if(k==='entra'){AVISA(S.j[a].n+' entro');so.toca('entra',.6);}
     else if(k==='sale')AVISA(S.j[a].n+' salio');
-    else if(k==='toma'&&a===PA.mi)AVISA(b==='muni'?'+2 '+AR[e[3]].n:b==='vida'?'+60 de vida':'+40 puntos');
+    else if(k==='toma'&&a===PA.mi)AVISA(b==='muni'?'+2 '+AR[e[3]].n:'+60 de vida');
     else if(k==='final')FINAL();
     if(['dano','muere','toma','entra','sale','nace','final'].includes(k))PG.hj='';
     if(a===PA.mi){if(k==='tiro')MD.golpe(FZ(b),90+FZ(b)*110);else if(k==='dano')MD.golpe(.25+b/70,120+min(b,80)*4);else if(k==='muere')MD.golpe(1,500,[180,70,220]);}

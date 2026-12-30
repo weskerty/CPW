@@ -95,7 +95,7 @@ export class Mundo{
   }
   TQ(e){const b=this.B(e);while(b.numColliders())this.W.removeCollider(b.collider(0),true);return b;}
   OB([x,y,a,s,m,u]){
-    const f=this.RE.f[m]?.[s];if(!f)return;
+    const f=this.RE.f[m]?.[s];if(!f||y>this.M.h+260||x<-400||x>this.M.w+400)return;
     const b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,y).setRotation(a).setSleeping(true)),A=d=>d&&this.W.createCollider(d.setDensity(f.d[0]/1000).setFriction(f.d[1]).setRestitution(f.d[2]).setCollisionGroups(GR(GO,TODO|GM)),b);
     if(f.r)A(RP.ColliderDesc.ball(f.r));else for(const p of f.p)A(RP.ColliderDesc.convexHull(new Float32Array(p)));
     this.S.o.push({id:this.S.n++,s,m,v:u||!DUR[m]?0:DUR[m],V:DUR[m]||0,b:b.handle});
@@ -313,7 +313,7 @@ export class Mundo{
   CAE(){
     const[x,Y]=this.LUGAR(),h=this.W.castRay(new RP.Ray({x,y:Y},{x:0,y:-1}),520,true,undefined,GR(65535,GT|GO)),b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,max(-80,Y-(h?max(0,h.timeOfImpact-24):520))).setLinearDamping(2.2).setAngularDamping(3));
     this.W.createCollider(RP.ColliderDesc.cuboid(15,15).setDensity(.03).setFriction(.8).setCollisionGroups(GR(GC,TODO|GM)),b);
-    const r=this.RN();this.S.c.push({id:this.S.n++,k:r<.4||r<.8&&this.S.cf[3]?'vida':r<.8?'muni':'punto',v:20,b:b.handle});this.EV.push(['caja',x]);
+    const r=this.RN();this.S.c.push({id:this.S.n++,k:r<.4||this.S.cf[3]?'vida':'muni',v:20,b:b.handle});this.EV.push(['caja',x]);
   }
   TURNO(){
     const S=this.S,T=S.tu,act=S.j.filter(j=>!j.out);
@@ -387,8 +387,7 @@ export class Mundo{
         const c=S.c[n],q=this.B(c).translation(),dx=q.x-p.x,dy=q.y-p.y;if(dx*dx+dy*dy>2200)continue;
         let d='';
         if(c.k==='vida')j.v=min(RG_VIDA+50,j.v+60);
-        else if(c.k==='muni'){const l=RG_LISTA.filter(w=>AR[w].m<99&&!RG_ROTAS.includes(w));d=l[floor(this.RN()*l.length)];j.am[d]+=2;}
-        else if(S.tu.f!=='final')j.pu+=40;
+        else{const l=RG_LISTA.filter(w=>AR[w].m<99&&!RG_ROTAS.includes(w));d=l[floor(this.RN()*l.length)];j.am[d]+=2;}
         this.EV.push(['toma',i,c.k,d,q.x,q.y]);this.W.removeRigidBody(this.B(c));S.c.splice(n,1);
       }
     });

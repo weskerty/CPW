@@ -35,7 +35,7 @@ export const RV_FOTO=(RE,o)=>{
     ||G('p',S.p,120,{id:Z,P:x=>PR.has(JSON.stringify(x)),u:J,t:I(-9,1e4),b:B,vx:V,vy:V,e:Z,D:O(x=>x===0||DD(x)),pe:O(x=>x===0||A(4,F(-1e6,1e300),4)(x)),dq:O(Z),ag:O(Z),dm:O(Z),ng:O(Z)},d=>d.D&&!d.P.D?'D':'')
     ||G('q',S.q,4e3,{e:x=>EF.has(JSON.stringify(x)),u:J,g:I(),p:I(0,100),x:O(V),y:O(V),k:I(0,99),t:I(-1,2e3),iv:O(x=>x===null||!MI(x,{x:V,y:V})),o:O(A(2,V,2))})
     ||G('o',S.o,90,{id:Z,s:x=>typeof x==='string',m:x=>typeof x==='string',v:V,V,b:B,ag:O(Z)},d=>TI(RE.f,d.m)&&TI(RE.f[d.m],d.s)?'':'s')
-    ||G('c',S.c,20,{id:Z,k:U('vida','muni','punto'),v:V,b:B,ag:O(Z)})
+    ||G('c',S.c,20,{id:Z,k:U('vida','muni'),v:V,b:B,ag:O(Z)})
     ||G('e',S.e,400,{o:I(-1,M.e.length-1),p:PS,q:x=>L(x)&&x.length<3e3&&x.every(PO),m:U('wood','ice','stone','desert','gris'),u:U(0,1),b:B,c:O(A(2,V,2)),p0:O(x=>PS([x])),ap:O(U(0,1)),ag:O(Z)},d=>d.c&&!d.p0?'p0':'');
   if(k)return k;if(new Set(S.j.map(j=>j.id)).size!==S.j.length)return'id';
   for(const p of S.p)p.P=PR.get(JSON.stringify(p.P));for(const q of S.q)q.e=EF.get(JSON.stringify(q.e));return'';
