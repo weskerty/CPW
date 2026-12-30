@@ -171,3 +171,4 @@ input[type=checkbox]{width:26px;height:26px;accent-color:var(--ve)}
 .jg img{width:42px;height:42px;object-fit:contain}.jg span{min-width:0}.jg b,.jg small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.jg small{font-size:12px;opacity:.9}.jg>div:not(.fi) .bt{width:auto;margin:0;font-size:14px;padding:9px 11px}.jg p{text-align:center;font-size:15px;margin:14px 0}
 #BW::after{content:'';position:absolute;inset:0;border-radius:inherit;background:#0a1a30b0;transform-origin:bottom;transform:scaleY(var(--r,0));pointer-events:none}
 @media(max-height:700px){.bu:has(.ru)>p:last-of-type{display:none}}
+@media(max-height:520px){.bu:has(.ru)>h2,.bu:has(.ru)>.nv{display:none}}
