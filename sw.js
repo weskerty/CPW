@@ -20,7 +20,7 @@ addEventListener('message',e=>{
   if(e.data==='ya')skipWaiting();
   if(e.data==='basta')AL.abort();
   if(e.data?.av)e.waitUntil(registration.showNotification(String(e.data.av).slice(0,40),{body:String(e.data.x||'').slice(0,90),icon:B+'recursos/pwa/icono-192.png',badge:B+'recursos/pwa/icono-192.png',tag:'cpw-partida',renotify:true,vibrate:[120,60,120],data:e.source?.id}));
-  if(e.data==='todo')e.waitUntil((async()=>{if(AL.signal.aborted)AL=new AbortController();const c=await caches.open(N),q=await TI(c);await VA(Object.keys(L).filter(p=>!q.has(p)),3,p=>BA(c,p).catch(()=>{}));})());
+  if(e.data==='todo')e.waitUntil((async()=>{if(AL.signal.aborted)AL=new AbortController();const c=await caches.open(N),q=await TI(c);await VA(Object.keys(L).filter(p=>!q.has(p)&&!p.startsWith('recursos/fondos/')),3,p=>BA(c,p).catch(()=>{}));})());
 });
 addEventListener('notificationclick',e=>{
   if(e.notification.tag!=='cpw-partida')return;e.notification.close();
