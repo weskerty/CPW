@@ -1,7 +1,7 @@
 *{scrollbar-width:thin;scrollbar-color:#ffffff99 #0000}
 @font-face{font-family:'Fredoka';src:url(../fuentes/Fredoka.ttf);font-weight:300 700;font-display:block}
 @font-face{font-family:'Luckiest Guy';src:url(../fuentes/LuckiestGuy.ttf);font-display:block}
-:root{--az:#1487dc;--ao:#0a4f94;--ac:#6fd0ff;--ve:#6cc429;--na:#ff9a1f;--ro:#f2473c;--ti:#10233c;--sa:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--bw:44px}
+:root{color-scheme:only light;--az:#1487dc;--ao:#0a4f94;--ac:#6fd0ff;--ve:#6cc429;--na:#ff9a1f;--ro:#f2473c;--ti:#10233c;--sa:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--bw:44px}
 *{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
 [hidden]{display:none!important}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none;background:var(--ao);color:#fff;font:500 16px/1.25 Fredoka,system-ui,sans-serif;user-select:none;-webkit-user-select:none;touch-action:none}
