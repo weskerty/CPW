@@ -11,5 +11,5 @@
   {"caja":[700,400,100,16],"g":0,"x":"chapa","solo":1},
   {"caja":[742,280,16,120],"g":0,"x":"chapa","solo":1}
  ],
- "o": [["cube_medium","wood",300,662], ["cube_medium","wood",420,854], ["cube_large","wood",240,378], ["ball_medium","metal",750,532]]
+ "o": [["caja_m","wood",300,662], ["caja_m","wood",420,854], ["caja_g","wood",240,378], ["bola_m","metal",750,532]]
 }

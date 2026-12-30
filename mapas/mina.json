@@ -10,5 +10,5 @@
   {"caja":[430,570,16,290],"x":"tablas","m":"wood","g":0},
   {"puente":[380,700,560,700,14]}
  ],
- "o": [["cube_medium","wood",120,470], ["cube_medium","stone",680,510], ["ball_medium","stone",900,532], ["cube_large","wood",300,790]]
+ "o": [["caja_m","wood",120,470], ["caja_m","stone",680,510], ["bola_m","stone",900,532], ["caja_g","wood",300,790]]
 }

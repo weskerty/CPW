@@ -6,5 +6,5 @@
   {"isla":[850,700,200,90],"solo":1},
   {"isla":[340,330,180,70]}
  ],
- "o": [["cube_medium","stone",60,448], ["cube_large","wood",470,778], ["ball_medium","stone",950,672]]
+ "o": [["caja_m","stone",60,448], ["caja_g","wood",470,778], ["bola_m","stone",950,672]]
 }

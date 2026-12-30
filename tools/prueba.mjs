@@ -6,7 +6,7 @@ if(!process.argv[4]&&process.argv[3]!=='0')console.log(execFileSync(process.exec
 if(process.argv[2]==='sigue')process.exit();
 import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS,RG_UNA}from'../src/Reglas.js';import{MP_NOM}from'../src/Mapas.js';
 await MU_LISTO;
-const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?process.argv[4].split(','):[...Object.keys(RE.m),...Array.from({length:12},(_,i)=>MP_NOM(1+i%3,i*7919+3))];let mm=-1;const UN=RG_UNA.map(w=>RG_LISTA.indexOf(w)+1);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
+const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?process.argv[4].split(','):[...Object.keys(RE.m),...Object.keys(RE.d),...Array.from({length:12},(_,i)=>MP_NOM(1+i%3,i*7919+3))];let mm=-1;const UN=RG_UNA.map(w=>RG_LISTA.indexOf(w)+1);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
 for(const m of maps){
   const J=Array.from({length:n},(_,i)=>({id:'p'+i,n:'P'+i})),cf=++mm%3?[0,0,mm%3,mm%4?0:UN[mm%UN.length],mm>>1&1?2:0,0,mm&1]:undefined,A=new Mundo(RE,{m,r:99,j:J,cf});let B=null,C=null,k=0,t0=performance.now(),mx=0,ev={},mal='',f=0;
   B=new Mundo(RE,JSON.parse(A.foto()));

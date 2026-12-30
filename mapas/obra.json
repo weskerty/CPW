@@ -13,5 +13,5 @@
   {"caja":[800,518,100,16],"x":"chapa","g":0},
   {"puente":[620,770,900,770,14],"x":"tablas","m":"wood"}
  ],
- "o": [["cube_large","metal",300,848], ["cube_medium","wood",600,602], ["cube_medium","wood",300,472], ["plank_medium","wood",560,740]]
+ "o": [["caja_g","metal",300,848], ["caja_m","wood",600,602], ["caja_m","wood",300,472], ["tabla_m","wood",560,740]]
 }

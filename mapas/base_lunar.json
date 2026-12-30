@@ -8,5 +8,5 @@
   {"isla":[470,420,170,70]},
   {"isla":[850,300,200,80],"solo":1}
  ],
- "o": [["cube_medium","metal",620,714], ["cube_medium","metal",620,661], ["ball_medium","metal",950,480]]
+ "o": [["caja_m","metal",620,714], ["caja_m","metal",620,661], ["bola_m","metal",950,480]]
 }

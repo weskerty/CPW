@@ -10,5 +10,5 @@
   {"isla":[150,520,240,90]},
   {"isla":[470,360,150,60]}
  ],
- "o": [["cube_medium","stone",300,492], ["cube_large","wood",90,725], ["cube_medium","stone",590,814]]
+ "o": [["caja_m","stone",300,492], ["caja_g","wood",90,725], ["caja_m","stone",590,814]]
 }

@@ -1,13 +1,14 @@
+import{PI_L as L}from'./Piel.js';
 const{min,max}=Math,PRE=['reloj','apura','final','cambio','inicio','entra'];
 export class Sonido{
-  constructor(){this.v=+(localStorage.cpw_v??.7);this.m=+(localStorage.cpw_m??.35);this.b={};this.u={};this.n={};this.l={};}
+  constructor(){this.v=+(L.v??.7);this.m=+(L.m??.35);this.b={};this.u={};this.n={};this.l={};}
   async ini(){this.n=await fetch('recursos/sonidos.json').then(r=>r.json());}
   nodo(v){const g=this.c.createGain();g.gain.value=v;g.connect(this.c.destination);return g;}
   abre(){
     if(!this.c){this.c=new(window.AudioContext||webkitAudioContext)();this.g=this.nodo(this.v);this.z=this.nodo(1);this.h=this.nodo(this.m);PRE.forEach(k=>this.buf(k+0));}
     if(this.c.state!=='running')this.c.resume();for(const k in this.l){const p=this.l[k];if(!p.a)this.pon(k);else if(p.a.paused)p.a.play().catch(()=>{});}
   }
-  vol(v,m){this.v=v;this.m=m;localStorage.cpw_v=v;localStorage.cpw_m=m;if(this.c){this.g.gain.value=v;this.h.gain.cancelScheduledValues(0);this.h.gain.value=m;}}
+  vol(v,m){this.v=v;this.m=m;L.v=v;L.m=m;if(this.c){this.g.gain.value=v;this.h.gain.cancelScheduledValues(0);this.h.gain.value=m;}}
   buf(k){return this.b[k]??=fetch(`recursos/sonidos/${k}.mp3`).then(r=>r.arrayBuffer()).then(a=>this.c.decodeAudioData(a)).catch(()=>this.b[k]=null);}
   async carga(l){for(const k of l)for(let i=0;i<(this.c&&this.n[k]||0);i++)await this.buf(k+i);}
   async toca(k,v=1,pan=0,of,du){

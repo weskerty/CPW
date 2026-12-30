@@ -12,5 +12,5 @@
   {"puente":[430,744,530,644,16]},
   {"isla":[330,380,170,60]}
  ],
- "o": [["cube_medium","stone",25,492], ["cube_medium","stone",217,512], ["cube_medium","metal",850,372]]
+ "o": [["caja_m","stone",25,492], ["caja_m","stone",217,512], ["caja_m","metal",850,372]]
 }

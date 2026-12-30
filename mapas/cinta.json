@@ -8,5 +8,5 @@
   {"caja":[760,180,180,20],"solo":1},
   {"puente":[380,560,600,560,18]}
  ],
- "o": [["cube_medium","metal",30,532], ["cube_medium","metal",850,832], ["cube_medium","metal",850,152], ["cube_medium","wood",490,532]]
+ "o": [["caja_m","metal",30,532], ["caja_m","metal",850,832], ["caja_m","metal",850,152], ["caja_m","wood",490,532]]
 }

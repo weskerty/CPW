@@ -8,5 +8,5 @@
   {"puente":[1090,436,1210,436,14],"solo":1},
   {"isla":[1050,700,200,60],"solo":1,"x":"ladrillo"}
  ],
- "o": [["cube_medium","metal",190,518], ["cube_medium","wood",550,750], ["cube_large","metal",950,378]]
+ "o": [["caja_m","metal",190,518], ["caja_m","wood",550,750], ["caja_g","metal",950,378]]
 }

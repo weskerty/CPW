@@ -1,4 +1,4 @@
-import fs from'node:fs';import{RE}from'./recursos.mjs';import{MP_DE}from'../src/Mapas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';
+import fs from'node:fs';import{RE}from'./recursos.mjs';import{MP_DE}from'../src/Mapas.js';import{RG_F}from'../src/Reglas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';
 await MU_LISTO;let mal=0;const SI=process.argv[2];
 const T=new Set(fs.readdirSync(new URL('../recursos/texturas/',import.meta.url)).map(f=>f.replace('.webp',''))),SU=['wood','ice','stone','desert','gris'];
 for(const k of Object.keys(RE.d)){
@@ -8,7 +8,7 @@ for(const k of Object.keys(RE.d)){
   if(!E.length)try{
     const m=MP_DE(RE,k);V(m.s.length>=8,'solo '+m.s.length+' lugares para aparecer: hacen falta 8 pisos planos y separados');V(m.e.length<=140,'demasiadas formas');V(m.o.length<=40,'demasiados objetos');
     for(const e of m.e){V(e.p.every(Number.isFinite),'forma con numeros malos');V(T.has(e.x)||SU.includes(e.x),'textura '+e.x);V(!e.g||T.has(e.g)||SU.includes(e.g),'borde '+e.g);V(SU.slice(0,4).includes(e.m),'material '+e.m);}
-    for(const[,,,f,t]of m.o)V(RE.f[t]?.[f],'objeto '+t+' '+f);
+    for(const[,,,f,t]of m.o)V(RG_F[t]?.[f],'objeto '+t+' '+f);
     if(!E.length){
       const A=new Mundo(RE,{m:k,r:5,j:Array.from({length:8},(_,i)=>({id:'p'+i,n:'P'+i}))}),p0=A.S.j.map(j=>({...A.B(j).translation()})),o0=A.S.o.map(o=>({...A.B(o).translation()}));for(const o of A.S.o)A.B(o).wakeUp();for(let i=0;i<150;i++)A.paso(0,[]);
       A.S.j.forEach((j,i)=>{const p=j.b!=null&&A.B(j).translation();V(p&&Math.hypot(p.x-p0[i].x,p.y-p0[i].y)<90,'el lugar '+i+' ('+p0[i].x+','+p0[i].y+') no es estable');});

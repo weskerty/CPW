@@ -11,5 +11,5 @@
   {"caja":[262,434,16,200],"x":"chapa"},
   {"puente":[860,540,1140,540,16],"solo":1}
  ],
- "o": [["cube_medium","metal",400,872], ["cube_medium","metal",480,612], ["ball_medium","metal",1000,512]]
+ "o": [["caja_m","metal",400,872], ["caja_m","metal",480,612], ["bola_m","metal",1000,512]]
 }

@@ -1,4 +1,5 @@
 import{MU_CL as CL}from'./Mundo.js';
+import{RG_F}from'./Reglas.js';
 import{MP_ARMA,MP_AZAR,MP_VALE,MP_NACE}from'./Mapas.js';
 const{abs,max,min,round,hypot,floor}=Math,E=4,NZ=CL.PolyFillType.pftNonZero,TA=[[1250,950],[1700,1080],[2300,1250]];
 const OP=(a,b,t)=>{const k=new CL.Clipper(),r=[];k.AddPaths(a,CL.PolyType.ptSubject,true);k.AddPaths(b,CL.PolyType.ptClip,true);k.Execute(t,r,NZ,NZ);return CL.Clipper.CleanPolygons(r,3).filter(p=>p.length>2);};
@@ -7,10 +8,10 @@ const TRAZO=(l,r)=>{const c=new CL.ClipperOffset(2,2),o=[],p=l.map(([x,y])=>({X:
 const EXP=l=>{const k=new CL.Clipper(),t=new CL.PolyTree();k.AddPaths(l,CL.PolyType.ptSubject,true);k.Execute(CL.ClipType.ctUnion,t,NZ,NZ);return CL.JS.PolyTreeToExPolygons(t);};
 const PL=p=>p.flatMap(q=>[round(q.X/E),round(q.Y/E)]);
 const CAM=p=>{const r=[];for(let i=0;i<p.length;i+=2)r.push({X:p[i]*E,Y:p[i+1]*E});return CL.Clipper.Orientation(r)?r:r.reverse();};
-const ALTO=(RE,[f,t])=>{const q=RE.f[t][f];return q.r||max(...q.p.flatMap(p=>p.filter((_,i)=>i%2)));};
-const ANCHO=(RE,[f,t])=>{const q=RE.f[t][f];return q.r||max(...q.p.flatMap(p=>p.filter((_,i)=>!(i%2))));};
+const ALTO=([f,t])=>{const q=RG_F[t][f];return q.r||max(...q.p.flatMap(p=>p.filter((_,i)=>i%2)));};
+const ANCHO=([f,t])=>{const q=RG_F[t][f];return q.r||max(...q.p.flatMap(p=>p.filter((_,i)=>!(i%2))));};
 export const ED_ABRE=({EL,AVISA,RE,so,d,prueba,cierra,guarda,mios,borra})=>{
-  const M={},IM=new Map(),HI=[];let he=0,ta=44,rec=0,of='cube_medium',om=0,esp=0,z=1,cx=0,cy=0,tr=null,sp=[],sq=0,ay=1,id='',cam=0;
+  const M={},IM=new Map(),HI=[];let he=0,ta=44,rec=0,of='caja_m',om=0,esp=0,z=1,cx=0,cy=0,tr=null,sp=[],sq=0,ay=1,id='',cam=0;
   const T=()=>RE.t[M.t],c=EL('canvas',{c:'ec'}),g=c.getContext('2d'),nf=EL('div',{c:'en'}),ba=EL('div',{c:'eb'}),ex=EL('div',{c:'ex'}),nm=EL('input',{maxLength:24,placeholder:'Nombre del mapa',oninput(){M.n=this.value.normalize('NFD').replace(/[^ -;=?-~]/g,'').slice(0,24)||'Mi mapa';cam=1;}});
   const TX=k=>{let i=IM.get(k);if(!i){i=new Image();i.src=k.includes('/')?k:'recursos/texturas/'+k+'.webp';i.onload=PIDE;IM.set(k,i);}return i.complete&&i.naturalWidth?i:null;};
   let pe=0;const PIDE=()=>{if(!pe){pe=1;requestAnimationFrame(()=>{pe=0;PINTA();});}};
@@ -34,7 +35,7 @@ export const ED_ABRE=({EL,AVISA,RE,so,d,prueba,cierra,guarda,mios,borra})=>{
     g.setTransform(1,0,0,1,0,0);g.fillStyle='#0b2747';g.fillRect(0,0,W,H);g.setTransform(z*D,0,0,z*D,W/2-cx*z*D,H/2-cy*z*D);
     const S=T().cielo,f=g.createLinearGradient(0,0,0,M.h);S.forEach((k,i)=>f.addColorStop(i/(S.length-1),k));g.fillStyle=f;g.fillRect(0,0,M.w,M.h);g.save();g.beginPath();g.rect(-60,-200,M.w+120,M.h+260);g.clip();
     const X=T().x;for(const k of[3,0,1,2]){if(!M.C[k].length)continue;const p=RUTA(M.C[k]),i=TX(X[k===3?0:k]);g.fillStyle=i?g.createPattern(i,'repeat'):'#876';g.fill(p,'nonzero');if(k===3){g.fillStyle='#0a0c1899';g.fill(p,'nonzero');}g.lineWidth=k===3?2:4;g.strokeStyle='#1a1410';g.stroke(p);}
-    for(const[f,t,x,y]of M.o){const i=TX(`recursos/objetos/${t}/${f}_1.webp`);if(i)g.drawImage(i,x-ANCHO(RE,[f,t]),y-ALTO(RE,[f,t]),2*ANCHO(RE,[f,t]),2*ALTO(RE,[f,t]));}
+    for(const[f,t,x,y]of M.o){const i=TX(`recursos/objetos/${t}/${f}_1.webp`);if(i)g.drawImage(i,x-ANCHO([f,t]),y-ALTO([f,t]),2*ANCHO([f,t]),2*ALTO([f,t]));}
     g.restore();g.fillStyle=T().liq[1]+'aa';g.fillRect(-60,M.a,M.w+120,M.h-M.a);g.strokeStyle='#fff9';g.lineWidth=2/z;g.strokeRect(0,0,M.w,M.h);
     g.fillStyle='#ffe14acc';g.strokeStyle='#10233c';for(const[x,y]of sp){g.beginPath();g.ellipse(x,y+4,13,28,0,0,7);g.fill();g.stroke();}
     if(esp){g.setLineDash([12/z,10/z]);g.strokeStyle='#fffc';g.beginPath();g.moveTo(M.w/2,0);g.lineTo(M.w/2,M.h);g.stroke();g.setLineDash([]);}
@@ -48,11 +49,11 @@ export const ED_ABRE=({EL,AVISA,RE,so,d,prueba,cierra,guarda,mios,borra})=>{
     so.toca(he===4?'click':'ropa',.4);LUG();
   };
   const SUELTA=(x,y)=>{
-    const t=OMS()[om],o=[of,t],h=ALTO(RE,o),w=ANCHO(RE,o),P=M.C.slice(0,3).flat(),D=(X,Y)=>P.reduce((n,p)=>{const i=CL.Clipper.PointInPolygon({X:round(X*E),Y:round(Y*E)},p);return i?n+(CL.Clipper.Orientation(p)?1:-1):n;},0)>0;
-    if(M.o.length>=40)return AVISA('Hasta 40 objetos');let Y=y;while(Y<M.a&&![-.85,-.4,0,.4,.85].some(q=>D(x+q*w,Y)))Y+=3;for(const[f,k,X,q]of M.o)if(abs(X-x)<(w+ANCHO(RE,[f,k]))*.8){const b=q-ALTO(RE,[f,k]);if(b>y-h&&b<Y)Y=b;}
+    const t=OMS()[om],o=[of,t],h=ALTO(o),w=ANCHO(o),P=M.C.slice(0,3).flat(),D=(X,Y)=>P.reduce((n,p)=>{const i=CL.Clipper.PointInPolygon({X:round(X*E),Y:round(Y*E)},p);return i?n+(CL.Clipper.Orientation(p)?1:-1):n;},0)>0;
+    if(M.o.length>=40)return AVISA('Hasta 40 objetos');let Y=y;while(Y<M.a&&![-.85,-.4,0,.4,.85].some(q=>D(x+q*w,Y)))Y+=3;for(const[f,k,X,q]of M.o)if(abs(X-x)<(w+ANCHO([f,k]))*.8){const b=q-ALTO([f,k]);if(b>y-h&&b<Y)Y=b;}
     if(Y>=M.a)return AVISA('Ahi no hay donde apoyarlo');FOTO();M.o=[...M.o,[of,t,round(x),round(Y-h-1)],...(esp&&abs(M.w-2*x)>w*2.1?[[of,t,round(M.w-x),round(Y-h-1)]]:[])];so.toca('ropa',.5);LUG();
   };
-  const OMS=()=>['wood','stone','ice','metal','raro'],OFS=()=>om===4?Object.keys(RE.f.raro):['cube_medium','cube_large','cube_small','ball_medium','rectangle_medium','plank_medium','triangle_medium'];
+  const OMS=()=>['wood','stone','ice','metal','raro'],OFS=()=>om===4?Object.keys(RG_F.raro):['caja_m','caja_g','caja_c','bola_m','bloque_m','tabla_m','cuna_m'];
   const XY=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left-r.width/2)/z+cx,(e.clientY-r.top-r.height/2)/z+cy];};
   const DE=new Map();
   c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);DE.set(e.pointerId,[e.clientX,e.clientY]);ex.hidden=true;if(DE.size>1){tr={m:1};PIDE();return;}if(e.button||he===6){tr={m:1};return;}tr=he===5?{o:1,x:e.clientX,y:e.clientY}:{l:[XY(e)]};PIDE();};

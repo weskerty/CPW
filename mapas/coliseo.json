@@ -11,5 +11,5 @@
   {"caja":[985,740,30,130],"solo":1,"g":0},
   {"caja":[950,724,100,18],"solo":1,"g":0}
  ],
- "o": [["cube_medium","stone",420,714], ["cube_medium","stone",150,604], ["ball_medium","stone",1000,696]]
+ "o": [["caja_m","stone",420,714], ["caja_m","stone",150,604], ["bola_m","stone",1000,696]]
 }

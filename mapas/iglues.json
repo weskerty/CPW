@@ -7,5 +7,5 @@
   {"isla":[790,330,220,90],"solo":1},
   {"puente":[830,560,970,560,18],"x":"hielo","m":"ice","solo":1}
  ],
- "o": [["cube_large","ice",470,664], ["cube_medium","ice",900,668]]
+ "o": [["caja_g","ice",470,664], ["caja_m","ice",900,668]]
 }

@@ -1,7 +1,7 @@
 import RP from '../lib/rapier/rapier.mjs';
 import CL from '../lib/clipper.mjs';
 import EC from '../lib/earcut.js';
-import {RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_MAX,RG_VIDA,RG_G,RG_R as PR,RG_TURNO,RG_RONDAS,RG_GR,RG_AG,RG_C0,RG_MT,RG_LI,RG_ES,RG_ROBO,RG_ORD,RG_MOCHILA,RG_FU,RG_RARO,RG_FORMAS} from './Reglas.js';
+import {RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_MAX,RG_VIDA,RG_G,RG_R as PR,RG_TURNO,RG_RONDAS,RG_GR,RG_AG,RG_C0,RG_MT,RG_LI,RG_ES,RG_ROBO,RG_ORD,RG_MOCHILA,RG_FU,RG_RARO,RG_FORMAS,RG_F} from './Reglas.js';
 import{MP_DE}from'./Mapas.js';
 const{abs,max,min,sqrt,floor,round,imul}=Math,PI2=6.283185307179586,K=8;
 const GT=1,GO=2,GP=4,GM=8,GC=16,GR=(a,b)=>(a<<16)|b,TODO=GT|GO|GP|GC;
@@ -107,7 +107,7 @@ export class Mundo{
     this.W.step();
   }
   OB([x,y,a,s,m,u],i){
-    const f=this.RE.f[m]?.[s];if(!f||y>this.M.h+260||x<-400||x>this.M.w+400)return;
+    const f=RG_F[m]?.[s];if(!f||y>this.M.h+260||x<-400||x>this.M.w+400)return;
     const b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,y).setRotation(a).setSleeping(true)),A=d=>d&&this.W.createCollider(d.setDensity(f.d[0]/1000).setFriction(f.d[1]).setRestitution(f.d[2]).setCollisionGroups(GR(GO,TODO|GM)),b);
     if(f.r)A(RP.ColliderDesc.ball(f.r));else for(const p of f.p)A(RP.ColliderDesc.convexHull(new Float32Array(p)));
     const D=m==='raro'?RG_RARO[s].v:DUR[m]||0;this.S.o.push({id:this.S.n++,s,m,v:u?0:D,V:D,b:b.handle,i});
@@ -124,7 +124,7 @@ export class Mundo{
   LUGAR(n){
     const{w,s}=this.M,a=this.S.a,L=this.S.j.filter(j=>j.b!=null).map(j=>this.B(j).translation()),g=GR(65535,GT|GO|GC),bola=new RP.Ball(PR+3);
     const OK=(x,y,d)=>x>60&&x<w-60&&y<a-50&&!this.W.intersectionWithShape({x,y},0,bola,undefined,g)&&L.every(p=>{const u=p.x-x,v=p.y-y;return u*u+v*v>d*d;});
-    const RY=(x,y)=>this.W.castRayAndGetNormal(new RP.Ray({x,y},{x:0,y:1}),a+400-y,false,undefined,GR(65535,GT)),LL=this.M.t==='winter'||this.M.hie?-.94:-.82;
+    const RY=(x,y)=>this.W.castRayAndGetNormal(new RP.Ray({x,y},{x:0,y:1}),a+400-y,false,undefined,GR(65535,GT)),LL=this.M.hie?-.94:-.82;
     if(n!=null&&n<s.length&&OK(s[n][0],s[n][1],60)){const h=RY(...s[n]);if(h&&h.normal.y<LL&&s[n][1]+h.timeOfImpact<a-20)return s[n];}
     for(let i=0;i<300;i++){
       const x=70+this.RN()*(w-140),y=30+this.RN()*(a-110);if(!OK(x,y,0))continue;

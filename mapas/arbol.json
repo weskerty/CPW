@@ -10,5 +10,5 @@
   {"circulo":[690,240,90],"x":"hojas","m":"wood","g":0},
   {"circulo":[380,520,60],"x":"hojas","m":"wood","g":0}
  ],
- "o": [["cube_medium","wood",250,926], ["cube_medium","wood",560,362], ["cube_large","wood",620,908]]
+ "o": [["caja_m","wood",250,926], ["caja_m","wood",560,362], ["caja_g","wood",620,908]]
 }

@@ -1,5 +1,5 @@
 importScripts('lista.js');
-const L=self.LS,N='CPW',T='CPW-nueva',B=new URL('./',location).href,ES=/\.(html|css|js|mjs|json|ttf)$|^recursos\/(laminas|suelo|ui)\//;
+const L=self.LS,B=new URL('./',location).href,N=new URL(B).pathname.split('/')[1]||'juego',T=N+'-nueva',TG='partida'+new URL(B).pathname,ES=/\.(html|css|js|mjs|json|ttf)$|^recursos\/(laminas|suelo|ui)\//;
 let AL=new AbortController();
 const HA=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b),0,8)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const LI=async c=>(await(await c.match(B+'lista'))?.json())||{};
@@ -19,11 +19,11 @@ addEventListener('activate',e=>e.waitUntil((async()=>{
 addEventListener('message',e=>{
   if(e.data==='ya')skipWaiting();
   if(e.data==='basta')AL.abort();
-  if(e.data?.av)e.waitUntil(registration.showNotification(String(e.data.av).slice(0,40),{body:String(e.data.x||'').slice(0,90),icon:B+'recursos/pwa/icono-192.png',badge:B+'recursos/pwa/icono-192.png',tag:'cpw-partida',renotify:true,vibrate:[120,60,120],data:e.source?.id}));
+  if(e.data?.av)e.waitUntil(registration.showNotification(String(e.data.av).slice(0,40),{body:String(e.data.x||'').slice(0,90),icon:B+'recursos/pwa/icono-192.png',badge:B+'recursos/pwa/icono-192.png',tag:TG,renotify:true,vibrate:[120,60,120],data:e.source?.id}));
   if(e.data==='todo')e.waitUntil((async()=>{if(AL.signal.aborted)AL=new AbortController();const c=await caches.open(N),q=await TI(c);await VA(Object.keys(L).filter(p=>!q.has(p)&&!p.startsWith('recursos/fondos/')),3,p=>BA(c,p).catch(()=>{}));})());
 });
 addEventListener('notificationclick',e=>{
-  if(e.notification.tag!=='cpw-partida')return;e.notification.close();
+  if(e.notification.tag!==TG)return;e.notification.close();
   e.waitUntil((async()=>{const l=(await clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>c.url.startsWith(B)),c=l.find(c=>c.id===e.notification.data)||l[0];return c?c.focus():clients.openWindow(B);})());
 });
 const PA=async(q,r)=>{const m=/bytes=(\d+)-(\d*)/.exec(q.headers.get('range')||'');if(!m)return r;const b=await r.blob(),s=+m[1],f=Math.min(m[2]?+m[2]:b.size-1,b.size-1);return new Response(b.slice(s,f+1,b.type),{status:206,headers:{'Content-Type':b.type||'audio/mpeg','Content-Range':`bytes ${s}-${f}/${b.size}`,'Content-Length':f+1-s,'Accept-Ranges':'bytes'}});};

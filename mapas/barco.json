@@ -13,5 +13,5 @@
   {"suelo":[1520,960,1580,820,1660,740,1780,680,1930,700],"r":5},
   {"isla":[1460,460,190,80]}
  ],
- "o": [["cube_medium","wood",760,754], ["cube_medium","wood",760,701], ["cube_medium","metal",1090,754], ["ball_small","metal",1030,766], ["ball_small","metal",1000,766], ["cube_medium","wood",90,652]]
+ "o": [["caja_m","wood",760,754], ["caja_m","wood",760,701], ["caja_m","metal",1090,754], ["bola_c","metal",1030,766], ["bola_c","metal",1000,766], ["caja_m","wood",90,652]]
 }

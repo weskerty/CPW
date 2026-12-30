@@ -1,9 +1,10 @@
+import{PI_L as L}from'./Piel.js';
 const{abs,min,max,sign,hypot}=Math,NB={x:['A','B','X','Y','LB','RB','LT','RT','Vista','Menu','L3','R3'],p:['✕','○','□','△','L1','R1','L2','R2','Share','Options','L3','R3'],n:['B','A','Y','X','L','R','ZL','ZR','-','+','L3','R3']};
 const ZM=v=>abs(v||0)<.18?0:sign(v)*(abs(v)-.18)/.82;
 export class Mando{
-  constructor(pon){this.pon=pon;this.a=[];this.b=[];this.on=false;this.t=0;this.n=NB.x;this.si=localStorage.cpw_z!=='0';}
+  constructor(pon){this.pon=pon;this.a=[];this.b=[];this.on=false;this.t=0;this.n=NB.x;this.si=L.z!=='0';}
   get puede(){return!!navigator.vibrate||!!this.p?.vibrationActuator;}
-  vibra(x){this.si=x;localStorage.cpw_z=x?1:0;if(x)this.golpe(.8,200);}
+  vibra(x){this.si=x;L.z=x?1:0;if(x)this.golpe(.8,200);}
   golpe(f,ms,pa){
     if(!this.si||document.hidden)return;f=min(1,max(.05,f));const v=this.on&&this.p?.vibrationActuator;
     if(v)v.playEffect?.('dual-rumble',{startDelay:0,duration:ms,strongMagnitude:f,weakMagnitude:min(1,f*.6+.2)}).catch(()=>{});

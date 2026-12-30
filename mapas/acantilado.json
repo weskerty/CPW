@@ -7,5 +7,5 @@
   {"isla":[1880,680,180,80]},
   {"puente":[850,742,1170,975,14]}
  ],
- "o": [["cube_medium","wood",150,280], ["cube_large","wood",780,684], ["cube_medium","wood",1590,858], ["cube_medium","stone",1180,530]]
+ "o": [["caja_m","wood",150,280], ["caja_g","wood",780,684], ["caja_m","wood",1590,858], ["caja_m","stone",1180,530]]
 }
