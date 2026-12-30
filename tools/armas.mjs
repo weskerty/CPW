@@ -1,5 +1,5 @@
 import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_ARMAS as AR,RG_LISTA,RG_ROTAS}from'../src/Reglas.js';await MU_LISTO;
-const RE=JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),D=JSON.parse(fs.readFileSync(new URL('../recursos/laminas/ar.json',import.meta.url))).s,m=process.argv[2]||'forest_01_easy';
+const RE={...JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),t:JSON.parse(fs.readFileSync(new URL('../recursos/temas.json',import.meta.url)))},D=JSON.parse(fs.readFileSync(new URL('../recursos/laminas/ar.json',import.meta.url))).s,m=process.argv[2]||'forest_01_easy';
 for(const w of RG_LISTA){
   const M=new Mundo(RE,{m:RE.m[m]?m:Object.keys(RE.m)[0],r:7,j:[{id:'a',n:'a'},{id:'b',n:'b'}]});while(M.S.tu.f!=='turno')M.paso(0,[]);
   const i=M.S.tu.i,p=M.B(M.S.j[i]).translation(),g=p.x<M.M.w/2?-6000:-12000,t0=M.S.t,no=M.puede(i,w,g,70,(M.M.w/2)|0,20);let l=M.paso(0,[['f',w,g,70,(M.M.w/2)|0,20]]),x=[],pj=new Set(),vy=null,far=0,v0=null;

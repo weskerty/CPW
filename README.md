@@ -38,6 +38,7 @@ La direccion del juego con `#CODIGO` al final abre esa sala, en cualquier domini
 - Crazy Penguin Wars, de Digital Chocolate.
 - [Crazy-Penguin-Wars](https://github.com/Crazy-Penguin-Wars), que conservo el cliente y el servidor originales.
 - [pantela002/crazy-prenguin-wars](https://github.com/pantela002/crazy-prenguin-wars), el remake del que salen los recursos ordenados.
+- Texturas de `recursos/texturas`: [Poly Haven](https://polyhaven.com), CC0. La lista esta en su `LICENCIA.md`.
 - Red, salas y voz: [GrandAnadie](https://github.com/weskerty/GrandAnadie).
 - [PixiJS](https://pixijs.com), [Rapier](https://rapier.rs), Clipper, noble.
 

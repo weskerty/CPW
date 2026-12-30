@@ -1,12 +1,12 @@
 import{execFileSync}from'node:child_process';
 for(const f of['Bot','Mando','Mundo','Partida','Sonido','Vista'])for(const c of fs.readFileSync(new URL(`../src/${f}.js`,import.meta.url),'utf8').split(/^export class /m).slice(1)){const v=new Set();for(const m of c.split(/^}/m)[0].matchAll(/^  (?:async |static )?((?:get |set )?[A-Za-z_]\w*)\s*\(/gm)){if(v.has(m[1]))throw new Error('Error Metodo repetido '+f+' '+m[1]);v.add(m[1]);}}
-if(!process.argv[4])console.log(execFileSync(process.execPath,[new URL('./salas.mjs',import.meta.url).pathname,'sigue'],{encoding:'utf8'}).trim());
+if(!process.argv[4]&&process.argv[3]!=='0')console.log(execFileSync(process.execPath,[new URL('./salas.mjs',import.meta.url).pathname,'sigue'],{encoding:'utf8'}).trim());
 if(process.argv[2]==='sigue')process.exit();
-import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS}from'../src/Reglas.js';
-await MU_LISTO;const RE=JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url)));
-const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?[process.argv[4]]:Object.keys(RE.m);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
+import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS,RG_UNA}from'../src/Reglas.js';import{MP_NOM}from'../src/Mapas.js';
+await MU_LISTO;const RE={...JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),t:JSON.parse(fs.readFileSync(new URL('../recursos/temas.json',import.meta.url)))};
+const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?process.argv[4].split(','):[...Object.keys(RE.m),...Array.from({length:12},(_,i)=>MP_NOM(1+i%3,i*7919+3))];let mm=-1;const UN=RG_UNA.map(w=>RG_LISTA.indexOf(w)+1);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
 for(const m of maps){
-  const J=Array.from({length:n},(_,i)=>({id:'p'+i,n:'P'+i})),A=new Mundo(RE,{m,r:99,j:J});let B=null,C=null,k=0,t0=performance.now(),mx=0,ev={},mal='',f=0;
+  const J=Array.from({length:n},(_,i)=>({id:'p'+i,n:'P'+i})),cf=++mm%3?[0,0,mm%3,mm%4?0:UN[mm%UN.length],mm>>1&1?2:0,0,mm&1]:undefined,A=new Mundo(RE,{m,r:99,j:J,cf});let B=null,C=null,k=0,t0=performance.now(),mx=0,ev={},mal='',f=0;
   B=new Mundo(RE,JSON.parse(A.foto()));
   for(let i=0;i<T&&A.S.tu.f!=='final';i++){
     const T=A.S.tu,E=[];if(i%40===0)k=[0,1,2,2,1,6,5][Math.floor(RN()*7)];
@@ -17,5 +17,5 @@ for(const m of maps){
     if(i===2000){f=A.foto().length;C=new Mundo(RE,JSON.parse(A.foto()));}
     if(i%60===0&&(A.huella()!==B.huella()||C&&A.huella()!==C.huella())){mal='DISTINTO en '+i+(A.huella()!==B.huella()?' B':' C');break;}
   }
-  console.log(m,mal||'igual',A.S.t,'ms/paso',((performance.now()-t0)/A.S.t/3).toFixed(2),'max',mx.toFixed(0),'foto',f>>10,'KB',JSON.stringify(ev),A.S.j.map(j=>j.pu+'/'+j.md).join(' '));
+  console.log(m,mal||'igual',A.S.cf.join(''),A.S.t,'ms/paso',((performance.now()-t0)/A.S.t/3).toFixed(2),'max',mx.toFixed(0),'foto',f>>10,'KB',JSON.stringify(ev),A.S.j.map(j=>j.pu+'/'+j.md).join(' '));
 }

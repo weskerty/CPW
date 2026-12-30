@@ -2,7 +2,8 @@ export const RG_ROTAS=['doom','mega','vaci','orbi'];
 export const RG_MAX=8,RG_VIDA=150,RG_G=600,RG_R=22;
 export const RG_TURNO=20;
 export const RG_RONDAS=n=>[6,6,6,5,4,4,3,3,3][n];
-export const RG_TT=[10,15,0,30,45,60],RG_MT=[0,3,5,8,12,20],RG_CF=c=>Array.isArray(c)&&c.length===2&&RG_TT.includes(c[0])&&RG_MT.includes(c[1]);
+export const RG_TT=[10,15,0,30,45,60],RG_MT=[0,3,5,8,12,20],RG_GR=[1,.5,.28],RG_AG=[0,20,45],RG_C0=[0,0,0,0,0,0,0];
+export const RG_CF=c=>Array.isArray(c)&&c.length===7&&RG_TT.includes(c[0])&&RG_MT.includes(c[1])&&[0,1,2].includes(c[2])&&(c[3]===0||RG_UNA.includes(RG_LISTA[c[3]-1]))&&[0,1,2].includes(c[4])&&[0,1,2,3].includes(c[5])&&[0,1].includes(c[6]);
 const bum=(d,r,i,a,b,o)=>({x:[d,r,i,a,b],...o});
 const mis=(s,a,o)=>({s,r:6,d:.05,b:0,g:1,k:'t',t:900,a,...o});
 const gra=(s,t,a,o)=>({s,r:7,d:.05,b:.5,g:1,k:'r',t,a,...o});
@@ -14,7 +15,7 @@ nuke:{n:'Bazuca',i:'bazooka',s:'bazooka',q:'large_weapon',t:'p',m:99,so:'cohete'
 puno:{n:'Pinazo',i:'punch',s:'punch',q:'punch',t:'a',m:99,so:'puno',e:[{X:bum(25,40,560,0,0,{am:1,fx:'golpe',so:'puno_g'}),l:42}]},
 grana:{n:'Granada',i:'frag_grenade',s:'grenade',q:'small_object',t:'p',m:6,so:'lanza',e:[{v:V,P:gra('ammo_frag_grenade',240,[bum(60,175,400,62,82)])}]},
 pist:{n:'Pistola',i:'pistol',s:'pistol',q:'small_weapon',t:'a',m:6,so:'pistola',e:[{R:900,X:bum(40,24,300,3,6,{fx:'bala',so:'pega'})}]},
-roca:{n:'Roca',i:'rock',s:'rock',q:'large_object',t:'p',m:4,so:'piedra',e:[{v:[100,780],P:{s:'ammo_rock',r:20,d:.12,b:.2,g:1,k:'r',t:420,a:[],dm:.09}}]},
+roca:{n:'Roca',i:'rock',s:'rock',q:'large_object',t:'p',m:4,so:'piedra',e:[{v:[100,780],P:{s:'ammo_rock',r:20,d:.12,b:.2,g:1,k:'r',t:420,a:[],dm:.1,golpe:bum(10,70,240,18,26,{fx:'tierra',so:'piedra'})}}]},
 mbaz:{n:'Mini bazuca',i:'minigun_bazooka',s:'minigun_bazooka',q:'large_weapon',t:'p',m:3,so:'cohetitos',e:[{c:4,d:18,v:V,f:5,P:mis('ammo_minigun_bazooka',[bum(18,80,190,30,40)],{r:4,tr:'humo'})}]},
 esco:{n:'Escopeta',i:'shotgun',s:'shotgun',q:'large_weapon',t:'a',m:4,so:'escopeta',e:[{c:9,f:16,R:520,X:bum(8,26,85,4,9,{fx:'bala',so:'perdigon'})}]},
 fran:{n:'Rifle de precision',i:'sniper_rifle',s:'sniper_rifle',q:'large_weapon',t:'a',m:3,so:'franco',e:[{R:2600,X:bum(55,26,260,4,7,{fx:'bala',so:'pega'})}]},
@@ -63,3 +64,4 @@ vaci:{n:'Generador de vacio',i:'void_generator',s:'void_generator',q:'large_weap
 orbi:{n:'Laser orbital',i:'orbital_laser',s:'orbital_plasma_attack',q:'small_weapon',t:'o',m:1,so:'laser',e:[{c:40,d:2,O:1,X:bum(60,60,200,48,58,{fx:'plasma',so:'nada'})}]}
 };
 export const RG_LISTA=Object.keys(RG_ARMAS);
+export const RG_UNA=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&!['tele','gtel','muro'].includes(w));
