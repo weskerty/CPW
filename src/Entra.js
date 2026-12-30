@@ -71,7 +71,7 @@ const INVITA=()=>{
 };
 const MUDOS=()=>{
   const l=(PA.red?.gente||[]).filter(p=>PA.ps.has(p.id));if(!l.length)return[];
-  return[EL('h3',{textContent:'Jugadores'}),EL('p',{textContent:'Toca un nombre para silenciar su voz, chat y emotes. Solo cambia para vos.',css:'font-size:13px;text-align:center;margin:0 0 6px'}),EL('div',{c:'ju'},...l.map(p=>{
+  return[EL('h3',{textContent:'Jugadores'}),EL('p',{textContent:'Toca un nombre para silenciar su voz, chat y emotes. Solo cambia para vos.',css:'font-size:13px;text-align:center;margin:0 0 6px'}),EL('div',{c:'mj'},...l.map(p=>{
     const b=EL('button',{onclick(){so.toca('click',.6);PA.calla(p.id);D();}}),D=()=>{const m=PA.mu.has(p.id);b.className=m?'m':'';b.textContent=(m?'🔇 ':'🔊 ')+PA.nom(p.id);b.setAttribute('aria-pressed',m);};D();return b;
   }))];
 };
