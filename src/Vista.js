@@ -129,7 +129,7 @@ export class Vista{
     this.agu.addChild(this.wa,new GF().rect(-3000,m.a+164,m.w+6000,3000).fill(c));
   }
   async paisaje(M,m,T){
-    const f=this.real&&T.fo?.[(this.hs>>>5)%T.fo.length];
+    const f=this.real&&T.fo?.[(Math.imul(this.hs,395)>>>16)%T.fo.length];
     if(f){
       const k='foto',i=await IM(`fondos/${f}${this.baja?'_b':''}.webp`).catch(()=>null);if(this.M!==M)return;
       if(i){this.ft='';this.fo.removeChildren().forEach(c=>c.destroy({children:true}));if(this.TI[k])TE.from(this.TI[k]).destroy(true);this.TI[k]=i;if(T.estrellas)this.capas(m,{...T,fondo:T.fondo.slice(0,1)});else this.ci.visible=false;
