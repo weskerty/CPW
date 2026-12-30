@@ -1,4 +1,5 @@
 import*as PX from '../lib/pixi.mjs';
+import'../lib/pixi-csp.mjs';
 import{MU_FONDO}from'./Mundo.js';
 import*as FN from'./Fondo.js';
 import{RG_ARMAS as AR,RG_R as PR,RG_VIDA}from'./Reglas.js';
@@ -94,6 +95,7 @@ class Pingu{
 export class Vista{
   constructor(){this.t=0;this.hen=new Set();this.habla=()=>false;this.cam={x:0,y:0,z:1,u:1,ox:0,oy:0,suelta:0};this.sa=0;this.ps=[];this.so=()=>{};this.arma=()=>'nuke';this.aim=()=>0;this.puesto=()=>1;this.yo=-1;}
   async ini(el){
+    PX.Assets.setPreferences({preferWorkers:false});
     const a=this.A=new PX.Application();await a.init({resizeTo:el,antialias:true,autoDensity:true,resolution:min(2,devicePixelRatio||1),background:'#8fc8ff',preference:'webgl',autoStart:false,sharedTicker:false});el.prepend(a.canvas);
     this.ci=new SP();this.fo=new CO();this.mu=new CO();a.stage.addChild(this.ci,this.fo,this.mu);
     for(const k of['tex','ter','obj','caj','pin','pro','fx','agu','cli','mar','gui'])this.mu.addChild(this[k]=new CO());this.ter.sortableChildren=true;

@@ -1,8 +1,10 @@
 import{Vista}from'./Vista.js';
 import{Mundo}from'./Mundo.js';
+import{RV_MUNDO}from'./Revisa.js';
 const{min,max}=Math;let V=null;
-export const RP_ABRE=async({EL,AVISA,RE,so,SO,r,n,cierra})=>{
-  const c=EL('div',{c:'rc'}),B=(t,c,f)=>EL('button',{c:'bt '+c,textContent:t,onclick:()=>{so.toca('click',.6);f();}}),b=EL('div',{c:'rb'}),e=EL('div',{id:'RP'},c,EL('h3',{textContent:`Mejor tiro: ${r.n} con ${n}`}),b);document.body.append(e);
+export const RP_ABRE=async({EL,AVISA,BAJA,RE,so,SO,r,n,cierra})=>{
+  const X=new Mundo(RE,JSON.parse(r.f)),no=RV_MUNDO(X),de=X.S.j[r.i].n;if(no)throw new Error('datos rechazados');for(const x of r.l)X.paso(x[0],x[1]);if(X.huella()!==r.h)AVISA('El juego cambio desde esta jugada: puede verse distinta');X.libre();
+  const c=EL('div',{c:'rc'}),B=(t,c,f)=>EL('button',{c:'bt '+c,textContent:t,onclick:()=>{so.toca('click',.6);f();}}),b=EL('div',{c:'rb'}),e=EL('div',{id:'RP'},c,EL('h3',{textContent:de+' con '+n}),b);document.body.append(e);
   if(!V){V=new Vista();await V.ini(c);}else{c.append(V.A.canvas);V.A.resizeTo=c;}V.A.resize();
   let M=null,i=0,ac=0,t0=0,fin=0,vi=null,ra=0,ci=0;V.aim=()=>r.l[min(i,r.l.length-1)][2];V.arma=()=>r.l[min(i,r.l.length-1)][3];V.so=(k,x,y,v)=>SO(k,x,y,v,V);
   const PON=async()=>{const v=M;M=new Mundo(RE,JSON.parse(r.f));for(i=0;i<r.t-90;i++)M.paso(r.l[i][0],r.l[i][1]);await V.mundo(M);v?.libre();V.fijo=null;ac=fin=0;t0=0;};
@@ -15,8 +17,8 @@ export const RP_ABRE=async({EL,AVISA,RE,so,SO,r,n,cierra})=>{
     const T=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'].find(x=>window.MediaRecorder?.isTypeSupported(x));if(!T||!V.A.canvas.captureStream)return AVISA('Este navegador no graba video');
     BARRA(EL('span',{textContent:'Grabando'}));await PON();const s=V.A.canvas.captureStream(30),d=so.c?.createMediaStreamDestination();if(d){so.g.connect(d);s.addTrack(d.stream.getAudioTracks()[0]);}
     const g=new MediaRecorder(s,{mimeType:T,videoBitsPerSecond:4e6}),l=[];g.ondataavailable=e=>e.data.size&&l.push(e.data);
-    g.onstop=()=>{if(d)so.g.disconnect(d);s.getTracks().forEach(t=>t.stop());vi=null;if(ci)return;const x=T.includes('mp4')?'mp4':'webm',f=new File([new Blob(l,{type:T.split(';')[0]})],'mejor-tiro.'+x,{type:T.split(';')[0]});
-      const h=[B('Bajar video','v',()=>{const a=EL('a',{href:URL.createObjectURL(f),download:f.name});a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000);})];if(navigator.canShare?.({files:[f]}))h.unshift(B('Compartir video','v',()=>navigator.share({files:[f]}).catch(()=>{})));BARRA(...h);AVISA('Video listo');PON();};
+    g.onstop=()=>{if(d)so.g.disconnect(d);s.getTracks().forEach(t=>t.stop());vi=null;if(ci)return;const x=T.includes('mp4')?'mp4':'webm',f=new File([new Blob(l,{type:T.split(';')[0]})],'jugada.'+x,{type:T.split(';')[0]});
+      const h=[B('Bajar video','v',()=>BAJA(f.name,f))];if(navigator.canShare?.({files:[f]}))h.unshift(B('Compartir video','v',()=>navigator.share({files:[f]}).catch(()=>{})));BARRA(...h);AVISA('Video listo');PON();};
     vi=()=>g.stop();g.start();
   };
   BARRA(B('Guardar video','a',()=>GRABA().catch(e=>AVISA('Error Video '+(e.message||e)))));

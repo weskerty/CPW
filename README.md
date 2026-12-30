@@ -8,7 +8,8 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - Se puede entrar a una partida ya empezada.
 - La busqueda publica entra a la sala con mas gente; si no hay, abre una. Con 2 cuenta 10 segundos y con 8 empieza al toque.
 - Editor de mapas: se dibuja con el dedo o el mouse, se prueba y se juega con amigos.
-- Repeticion del mejor tiro de cada partida, para guardar en video.
+- Mejores jugadas: tus 10 ultimas, para ver, bajar o guardar en video.
+- Aviso cuando la busqueda encuentra partida y no estas mirando.
 - Mas de 190 prendas: gorras, sombreros, lentes, remeras, capas y calzado.
 - 53 mapas y mapas al azar en 11 ambientes, iguales para todos los de la sala.
 - En una sala privada, quien la crea elige tiempos, mapas, equipos, gravedad baja, una sola arma o que suba el agua.

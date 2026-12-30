@@ -49,7 +49,10 @@ const TRIS=ps=>{
 const FRI={wood:.7,ice:.06,stone:.8,desert:.7,gris:.7},DUR={wood:50,ice:12,stone:100};
 const B64=b=>{let s='';for(let i=0;i<b.length;i+=8192)s+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(s);},D64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 export const MU_COMPRIME=async s=>B64(new Uint8Array(await new Response(new Blob([s]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer()));
-export const MU_ABRE=async s=>new Response(new Blob([D64(s)]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).text();
+export const MU_ABRE=async(s,m=4e6)=>{
+  const r=new Blob([D64(s)]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),d=new TextDecoder();let o='',n=0;
+  for(;;){const{done,value}=await r.read();if(done)return o+d.decode();if((n+=value.length)>m){r.cancel().catch(()=>{});throw new Error('Error Datos muy grandes');}o+=d.decode(value,{stream:true});}
+};
 
 export class Mundo{
   constructor(RE,o){

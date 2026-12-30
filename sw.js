@@ -19,7 +19,12 @@ addEventListener('activate',e=>e.waitUntil((async()=>{
 addEventListener('message',e=>{
   if(e.data==='ya')skipWaiting();
   if(e.data==='basta')AL.abort();
+  if(e.data?.av)e.waitUntil(registration.showNotification(String(e.data.av).slice(0,40),{body:String(e.data.x||'').slice(0,90),icon:B+'recursos/pwa/icono-192.png',badge:B+'recursos/pwa/icono-192.png',tag:'cpw-partida',renotify:true,vibrate:[120,60,120],data:e.source?.id}));
   if(e.data==='todo')e.waitUntil((async()=>{if(AL.signal.aborted)AL=new AbortController();const c=await caches.open(N),q=await TI(c);await VA(Object.keys(L).filter(p=>!q.has(p)),3,p=>BA(c,p).catch(()=>{}));})());
+});
+addEventListener('notificationclick',e=>{
+  if(e.notification.tag!=='cpw-partida')return;e.notification.close();
+  e.waitUntil((async()=>{const l=(await clients.matchAll({type:'window',includeUncontrolled:true})).filter(c=>c.url.startsWith(B)),c=l.find(c=>c.id===e.notification.data)||l[0];return c?c.focus():clients.openWindow(B);})());
 });
 const PA=async(q,r)=>{const m=/bytes=(\d+)-(\d*)/.exec(q.headers.get('range')||'');if(!m)return r;const b=await r.blob(),s=+m[1],f=Math.min(m[2]?+m[2]:b.size-1,b.size-1);return new Response(b.slice(s,f+1,b.type),{status:206,headers:{'Content-Type':b.type||'audio/mpeg','Content-Range':`bytes ${s}-${f}/${b.size}`,'Content-Length':f+1-s,'Accept-Ranges':'bytes'}});};
 const SI=async(e,p)=>{

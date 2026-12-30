@@ -3,7 +3,7 @@ export const RG_MAX=8,RG_VIDA=150,RG_G=600,RG_R=22;
 export const RG_TURNO=20;
 export const RG_RONDAS=n=>[6,6,6,5,4,4,3,3,3][n];
 export const RG_TT=[10,15,0,30,45,60],RG_MT=[0,3,5,8,12,20],RG_GR=[1,.5,.28],RG_AG=[0,20,45],RG_C0=[0,0,0,0,0,0,0];
-export const RG_CF=c=>Array.isArray(c)&&c.length===7&&RG_TT.includes(c[0])&&RG_MT.includes(c[1])&&[0,1,2].includes(c[2])&&(c[3]===0||RG_UNA.includes(RG_LISTA[c[3]-1]))&&[0,1,2].includes(c[4])&&[0,1,2,3,4].includes(c[5])&&[0,1].includes(c[6]);
+export const RG_CF=c=>Array.isArray(c)&&c.length===7&&c.every(Number.isInteger)&&RG_TT.includes(c[0])&&RG_MT.includes(c[1])&&[0,1,2].includes(c[2])&&(c[3]===0||RG_UNA.includes(RG_LISTA[c[3]-1]))&&[0,1,2].includes(c[4])&&[0,1,2,3,4].includes(c[5])&&[0,1].includes(c[6]);
 const bum=(d,r,i,a,b,o)=>({x:[d,r,i,a,b],...o});
 const mis=(s,a,o)=>({s,r:6,d:.05,b:0,g:1,k:'t',t:900,a,...o});
 const gra=(s,t,a,o)=>({s,r:7,d:.05,b:.5,g:1,k:'r',t,a,...o});

@@ -2,9 +2,11 @@ import{Mundo,MU_COMPRIME,MU_ABRE,MU_LISTO}from'./Mundo.js';
 import{RG_ARMAS as AR,RG_MAX,RG_CF,RG_C0}from'./Reglas.js';
 import{MP_DE,MP_NOM,MP_LISTA}from'./Mapas.js';
 import{Bot,BO_N}from'./Bot.js';
+import{RV_I,RV_EV,RV_TRAMO,RV_FOTO,RV_MUNDO}from'./Revisa.js';
 import{RD1,RD_C,RD_PU}from'../lib/Red.js';
 import{LO1}from'./Local.js';
 import{VZ1}from'../lib/Voz.js';
+import{PU_CADA}from'../lib/Pulso.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='cpw3';
 export const PA_VR='dev';
 export const PA_COD=RD_C,PA_PU=RD_PU;
@@ -12,7 +14,7 @@ export class Partida{
   constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:RG_C0,bf:new Map(),ot:new Map(),mu:new Set(),vr:o.vr||PA_VR});
     this.V.arma=(j,i)=>i===this.mi?this.man.w:this.M.S.tu.f==='final'?j.w||'nuke':this.ar.get(j.id)||(j.bot?this.bot.w:'')||'';this.V.aim=i=>i===this.mi?this.man.a:this.va(i);
     this.V.puesto=i=>{const l=this.orden();return i==null?l[0]:l.indexOf(i);};this.V.habla=p=>this.vz?this.vz.habla(p===this.id?'':p):false;
-    setInterval(()=>this.late(),500);setInterval(()=>{if(document.hidden)this.avanza((performance.now()-this.ult)/1000,1);},200);
+    PU_CADA(()=>this.late(),500);PU_CADA(()=>{if(document.hidden)this.avanza((performance.now()-this.ult)/1000,1);},200);
   }
   get mi(){return this.M?this.M.S.j.findIndex(j=>j.id===this.id):-1;}
   get miTurno(){const M=this.M;return!!M&&M.S.tu.f==='turno'&&M.S.tu.i===this.mi&&this.mi>=0;}
@@ -23,7 +25,7 @@ export class Partida{
   yo(){return{id:this.id,n:this.o.nombre(),ro:this.o.ropa()};}
   mapa(n){const c=this.pra?0:this.cf[5];if(!this.red&&MP_DE(this.o.mapas(),this.o.mp||''))return this.o.mp;if(c===4){const l=this.jefe()===this.id?this.o.mios():[],u=this.M?.S.m||'',q=l.filter(x=>x!==u&&!this.mapas.includes(x));if(l.length){const m=(q.length?q:l)[0];this.mapas=[...(q.length?this.mapas:[]),m];return m;}if(u.startsWith('mio-'))return u;}if(c===1||c===4||!c&&Math.random()<.34)return MP_NOM(n<3?Math.random()<.6?1:2:n<6?2:3);const l=MP_LISTA(this.o.mapas()).filter(([,w,z])=>(n>4?w>=1600:n<3?w<=2000:1)&&(c<2||c===2+z)).map(x=>x[0]),q=l.filter(k=>!this.mapas.includes(k));if(!l.length)return MP_NOM(2);const m=(q.length?q:l)[Math.random()*(q.length||l.length)|0];this.mapas.push(m);if(this.mapas.length>6)this.mapas.shift();return m;}
   async crea(js,mp,cf=this.cf){await MU_LISTO;this.monta(new Mundo(this.o.mapas(),{m:mp||this.mapa(js.length),r:Math.random()*4294967295,j:js,cf:cf.slice()}));}
-  monta(M){this.rec=null;this.mt_=null;const v=this.M;this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.fo=new Map();if(!this.pra)this.bien={t:M.S.t,h:M.huella(),f:M.foto()};this.mm=0;this.mq='';this.bf.clear();this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.mt=performance.now();this.UI.monta();if(this.g)this.UI.espera('');}
+  monta(M){this.rec=null;const v=this.M;if(M.S.t<60||this.pg!==this.g){this.pg=this.g;this.pk=Date.now().toString(36);this.me=null;}this.M=M;this.ac=0;this.ob=[];this.ev=[];this.sal=null;this.bu.clear();this.hs.clear();this.fo=new Map();if(!this.pra)this.bien={t:M.S.t,h:M.huella(),f:M.foto()};this.mm=0;this.mq='';this.bf.clear();this.V.yo=this.mi;this.V.mundo(M);v?.libre();this.mt=performance.now();this.UI.monta();if(this.g)this.UI.espera('');}
   practica(n){this.g=0;this.pra=1;const l=[this.yo()];for(let i=0;i<n;i++)l.push({id:'bot'+i,n:BO_N[(i+this.mapas.length)%8],bot:1,ro:this.o.azar()});return this.crea(l,0,RG_C0);}
   tira(){const v=this.M;this.M=null;v?.libre();}
   hum(){return this.M?this.M.S.j.filter(j=>!j.bot&&!j.out):[];}
@@ -73,10 +75,10 @@ export class Partida{
   }
   graba(e,i){
     const M=this.M,r=this.rec,k=e[0];
-    if(k==='tiro'&&r)r.i=i;else if(k==='dano'&&r&&r.i===i&&e[1]!==i&&!(M.S.cf[6]&&M.S.j[e[1]].eq===M.S.j[i]?.eq))r.d+=e[2];else if(k==='muere'&&r&&e[5]===r.i&&e[1]!==r.i)r.d+=40;
+    if(k==='tiro'&&r)r.i=i;else if(k==='dano'&&r&&r.i===i&&e[1]!==i&&!(M.S.cf[6]&&M.S.j[e[1]].eq===M.S.j[i]?.eq)){r.d+=e[2];r.da+=e[2];}else if(k==='muere'&&r&&r.i>=0&&e[5]===r.i&&e[1]!==r.i){r.d+=40;r.el++;}
     else if(k==='sigue'||k==='final'){
-      if(r&&r.d>(this.mt_?.d||0)){const t=r.l.findIndex(x=>x[1]?.some(v=>v[0]==='f')),j=M.S.j[r.i];if(t>=0&&j)this.mt_={...r,t,n:j.n,w:r.l[t][1].find(v=>v[0]==='f')[1]};}
-      this.rec=k==='final'?null:{f:this.fo.get(M.S.t)||M.foto(),l:[],d:0,i:-1};if(k==='final')this.me=this.mt_||this.me;
+      if(r&&r.i===this.mi&&r.d>(this.me?.d||0)){const t=r.l.findIndex(x=>x[1]?.some(v=>v[0]==='f'));if(t>=0){this.me={...r,t,k:this.pk,h:M.huella(),w:r.l[t][1].find(v=>v[0]==='f')[1]};this.o.jugada?.(this.me);}}
+      this.rec=k==='final'?null:{f:this.fo.get(M.S.t)||M.foto(),l:[],d:0,da:0,el:0,i:-1};
     }
   }
   async otra(){
@@ -89,22 +91,21 @@ export class Partida{
     for(let i=0;i<n;i++){const d={k:'f',w:this.vr,e,g,s,i,n,x:z.slice(i*TZ,i*TZ+TZ)};p?this.red.a(p,d):this.red.todos(d);if(i%8===7)await new Promise(r=>setTimeout(r,30));}
   }
   async recibe(p,d){
-    if(!(d.n>0&&d.n<200)||typeof d.x!=='string'||d.x.length>TZ)return;const k=p+d.s,t=this.tr.get(k)||{c:[],h:0};if(t.c[d.i]==null){t.c[d.i]=d.x;t.h++;}this.tr.set(k,t);
-    if(t.h<d.n)return;this.tr.delete(k);if(this.tr.size>20)this.tr.clear();
+    if(!RV_I(1,120)(d.n)||!RV_I(0,d.n-1)(d.i)||!RV_I(1,1e6)(d.e)||!RV_I(1,2147483647)(d.g)||typeof d.s!=='string'||d.s.length>12||typeof d.x!=='string'||d.x.length>TZ)return;const k=p+d.s,t=this.tr.get(k)||{c:[],h:0,n:d.n};if(t.n!==d.n)return;if(t.c[d.i]==null){t.c[d.i]=d.x;t.h++;}this.tr.set(k,t);
+    if(t.h<d.n){if(this.tr.size>20)this.tr.delete(this.tr.keys().next().value);return;}this.tr.delete(k);
     if(this.g===d.g&&(d.e<this.ep||d.e===this.ep&&!this.pide))return;if(this.g&&this.g!==d.g&&!this.cede)return;
     try{
-      const o=JSON.parse(await MU_ABRE(t.c.join('')));await MU_LISTO;if(!MP_DE(this.o.mapas(),String(o.S.m))||o.S.j.length>40)return;
-      const bu=this.bu,igual=this.g===d.g&&this.ep===d.e;const cf=o.S.cf;if(!RG_CF(cf)||this.red?.publica&&cf.some(x=>x)||this.g===d.g&&this.M&&o.S.t>30&&''+cf!==''+this.M.S.cf){this.UI.aviso('Partida alterada');this.UI.salir();return;}if(!this.du)this.cf=cf.slice();
-      this.g=d.g;this.ep=d.e;this.pra=0;this.pide=0;this.cede=0;{const N=new Mundo(this.o.mapas(),o),u=this.duda;this.duda=null;if(u&&N.huella()!==u.h){this.UI.aviso('Partida alterada');this.UI.salir();return;}this.monta(N);}this.UI.espera('');
+      const o=JSON.parse(await MU_ABRE(t.c.join('')));await MU_LISTO;const no=RV_FOTO(this.o.mapas(),o);if(no)throw new Error('datos rechazados '+no);
+      const bu=this.bu,igual=this.g===d.g&&this.ep===d.e;const cf=o.S.cf;if(!RG_CF(cf)||this.red?.publica&&cf.some(x=>x)||this.g===d.g&&this.M&&o.S.t>30&&''+cf!==''+this.M.S.cf){this.UI.aviso('Partida alterada');this.UI.salir();return;}
+      {const N=new Mundo(this.o.mapas(),o),u=this.duda,no=RV_MUNDO(N);if(no){N.W&&N.libre();throw new Error('datos rechazados '+no);}this.duda=null;if(u&&N.huella()!==u.h){this.UI.aviso('Partida alterada');this.UI.salir();return;}this.g=d.g;this.ep=d.e;this.pra=0;this.pide=0;this.cede=0;if(!this.du)this.cf=cf.slice();this.monta(N);}this.UI.espera('');
       if(igual)for(const[q,m]of bu){for(const n of m.keys())if(n<=o.S.t)m.delete(n);this.bu.set(q,m);}
       for(const[q,x]of(this.pen||[]).splice(0))if(x.e===this.ep)this.tramo(q,x);
     }catch(e){this.UI.aviso('Error Partida '+(e.message||e));}
   }
   tramo(p,d){
     if(d.e>this.ep||!this.g){(this.pen??=[]).push([p,d]);if(this.pen.length>600)this.pen.splice(0,200);return;}
-    if(d.e!==this.ep||!Array.isArray(d.i)||!Array.isArray(d.v)||!Number.isInteger(d.n))return;
-    let b=this.bu.get(p);if(!b)this.bu.set(p,b=new Map());let n=d.n,k=0;const w=AR[d.w]?d.w:'nuke',a=d.a|0;
-    for(const[m,c]of d.i)for(let q=0;q<min(200,c|0);q++,k++,n++)if(n>this.M.S.t&&n<this.M.S.t+20000)b.set(n,[m&7,(d.v.find(v=>v[0]===k)||[0,null])[1],a,w]);
+    if(d.e!==this.ep)return;
+    let b=this.bu.get(p);if(!b)this.bu.set(p,b=new Map());d.l.forEach((m,k)=>{const n=d.n+k;if(n>this.M.S.t&&n<this.M.S.t+20000)b.set(n,[m,(d.v.find(v=>v[0]===k)||[0,null])[1],d.a,d.w]);});
     this.lt=performance.now();
   }
   compara(){if(this.pra||!this.red)return;const t=this.M.S.t,h=this.M.huella();this.fo.set(t,this.M.foto());if(this.fo.size>3)this.fo.delete(this.fo.keys().next().value);this.anota(this.id,t,h);this.red.todos({k:'h',e:this.ep,t,h});}
@@ -124,18 +125,18 @@ export class Partida{
   nom(p){return this.M?.S.j.find(j=>j.id===p)?.n||this.ps.get(p)?.n||'Jugador';}
   dato(p,d){
     if(!d||typeof d!=='object')return;if((d.k==='p'||d.k==='f')&&d.w!==this.vr){if(!this.ot.has(p)){this.ps.delete(p);this.ot.set(p,String(d.n||'Jugador').replace(/[<>]/g,'').slice(0,14));this.UI.vieja();}return;}if(d.k==='p')this.ot.delete(p);if(this.ot.has(p))return;const s=this.ps.get(p);
-    if(d.k==='p'){const n=String(d.n||'').replace(/[<>]/g,'').slice(0,14)||'Pingu';this.ps.set(p,{n,r:Array.isArray(d.r)?d.r.slice(0,4).map(x=>x|0):[-1,-1,-1,-1],g:d.g|0,c:d.c|0,o:RG_CF(d.o)?d.o:RG_C0,x:!!d.x,s:min(60000,max(0,d.s|0)),t:performance.now(),d:s?.d||performance.now(),l:s?.l||0});if(!s)this.UI.gente();}
+    if(d.k==='p'){const n=String(d.n||'').replace(/[<>]/g,'').slice(0,14)||'Pingu';this.ps.set(p,{n,r:[0,1,2,3].map(i=>RV_I(0,999)(d.r?.[i])?d.r[i]:-1),g:d.g|0,c:d.c|0,o:RG_CF(d.o)?d.o:RG_C0,x:!!d.x,s:min(60000,max(0,d.s|0)),t:performance.now(),l:s?.l||0,r_:s?.r_,w:s?.w});if(!s)this.UI.gente();}
     else if(d.k==='q'){if(this.g&&this.quien()===this.id&&s)this.mete(p);}
-    else if(d.k==='t')this.tramo(p,d);
+    else if(d.k==='t'){const x=RV_TRAMO(d);if(x)this.tramo(p,x);}
     else if(d.k==='f')this.recibe(p,d);
     else if(d.k==='z'){
       if(!this.g||d.e!==this.ep||this.quien()!==this.id||this.M.S.tu.f!=='final'||!Array.isArray(d.v))return;
-      const i=this.M.S.j.findIndex(j=>j.id===p);if(i>=0)for(const v of d.v.slice(0,4))if(this.ob.length<40&&Array.isArray(v)&&(v[0]==='z'||v[0]==='F'))this.ob.push([v[0],i,...v.slice(1,6)]);
+      const i=this.M.S.j.findIndex(j=>j.id===p);if(i>=0)for(const v of RV_EV(d.v.slice(0,4).map(v=>Array.isArray(v)&&(v[0]==='z'||v[0]==='F')?[v[0],i,...v.slice(1,6)]:0))||[])if(this.ob.length<40)this.ob.push(v);
     }
-    else if(d.k==='h'){if(d.e===this.ep&&this.g)this.anota(p,d.t,d.h);}
-    else if(d.k==='r'){if(this.g&&d.e===this.ep)p===this.quien()?this.envia():this.envia(p,0);}
-    else if(d.k==='c'||d.k==='m'){if(this.mu.has(p))return;const t=performance.now();if(s&&t-s.l<350)return;if(s)s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else this.UI.gesto(p,String(d.x||''));}
-    else if(d.k==='g')this.UI.gallina(p,!!d.x);
+    else if(d.k==='h'){if(d.e===this.ep&&this.g&&RV_I(0,1e7)(d.t)&&RV_I(0,4294967295)(d.h))this.anota(p,d.t,d.h);}
+    else if(d.k==='r'){const t=performance.now();if(!s||t-(s.r_||-1e9)<1500)return;s.r_=t;if(this.g&&d.e===this.ep)p===this.quien()?this.envia():this.envia(p,0);}
+    else if(d.k==='c'||d.k==='m'){if(!s||this.mu.has(p))return;const t=performance.now();if(t-s.l<350)return;s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else this.UI.gesto(p,String(d.x||''));}
+    else if(d.k==='g'&&s)this.UI.gallina(p,!!d.x);
   }
   mete(p){
     const S=this.M.S,s=this.ps.get(p),j=S.j.find(j=>j.id===p);if(s.w>performance.now())return;s.w=performance.now()+4000;
@@ -161,8 +162,8 @@ export class Partida{
         if(!R.publica)this.cu=0;
         else if(b!==this.id){const s=this.ps.get(b);this.cu=s.s?s.t+s.s:0;}
         else{this.cu=!cu?t+10000:n>this.cn?max(cu,t+5000):cu;if(n+1>=RG_MAX)this.cu=min(this.cu,t+1000);this.cn=n;if(this.cu!==cu)R.todos(this.soyyo());if(t>this.cu)this.empieza();}
-        this.UI.espera(this.cu?'Empieza en '+max(0,Math.ceil((this.cu-t)/1000)):R.publica?'Preparando la partida':b===this.id?'Toca Empezar cuando esten todos':'Espera a que '+this.nom(b)+' empiece');
-      }else{this.cu=0;this.UI.espera(R.publica?'Buscando jugadores':this.ot.size?'Hay otra version del juego en la sala':'Esperando amigos');}
+        if(R.publica)this.UI.halla(this.cu?n+1:0);this.UI.espera(this.cu?'Empieza en '+max(0,Math.ceil((this.cu-t)/1000)):R.publica?'Preparando la partida':b===this.id?'Toca Empezar cuando esten todos':'Espera a que '+this.nom(b)+' empiece');
+      }else{this.cu=0;this.UI.halla(0);this.UI.espera(R.publica?'Buscando jugadores':this.ot.size?'Hay otra version del juego en la sala':'Esperando amigos');}
       return;
     }
     const mejor=L.find(([,s])=>s.g&&s.g!==this.g&&(s.c>this.hum().length||s.c===this.hum().length&&s.g<this.g));

@@ -9,8 +9,8 @@ const CH=new Map();
 globalThis.BroadcastChannel=class{constructor(n){this.n=n;(CH.get(n)||CH.set(n,new Set()).get(n)).add(this);}postMessage(m){const s=JSON.stringify(m);for(const c of CH.get(this.n))if(c!==this)setTimeout(()=>c.onmessage?.({data:JSON.parse(s)}),5+Math.random()*40);}close(){CH.get(this.n).delete(this);}};
 const L=[],ERR=[];process.on('unhandledRejection',e=>ERR.push(e.stack));
 const q=process.argv[2];let PUB=q==='busca';const NU=(n,modo)=>{
-  const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},gente(){},voz(){},sala(){},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},gallina(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
-  const P=new Partida({V,UI,so:{},mapas:()=>RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;
+  const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},halla(n){if(n&&!P.ha)av.push('hallada '+n);P.ha=n;},gente(){},voz(){},sala(){},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},gallina(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
+  const P=new Partida({V,UI,so:{},mapas:()=>RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],jugada:r=>P.ul=r,local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;
 };
 const JUEGA=P=>{if(!P.miTurno&&!P.libre)return;const S=P.M.S;P.man.m=Math.random()<.02?Math.random()*8|0:P.man.m;if(P.apto&&Math.random()<.02){const l=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&S.j[P.mi].am[w]>0);Object.assign(P.man,{w:l[Math.random()*l.length|0],a:-(Math.random()*18000|0),p:40+Math.random()*60|0,x:Math.random()*P.M.M.w|0,y:200});P.dispara();}};
 const CORRE=async(ms,fn)=>{const F=T+ms;while(T<F){T+=16;for(;;){let k=-1;for(let i=0;i<CO.length;i++)if(CO[i].t<=T&&(k<0||CO[i].t<CO[k].t))k=i;if(k<0)break;const c=CO[k];if(c.d)c.t+=c.d;else CO.splice(k,1);c.f();}for(const P of L)if(P.viva&&P.M){JUEGA(P);P.avanza(.016);}fn?.();if(T%64===0)await new Promise(r=>real(r,0));}};
@@ -26,7 +26,7 @@ if(q==='sigue'){
     if(!mal&&vi.some(l=>l.length<4))mal='pocas partidas';
     if(!mal&&N>1&&new Set(vi.map(l=>JSON.stringify(l.slice(0,4)))).size>1)mal='salas distintas '+JSON.stringify(vi.map(l=>l.map(x=>x.slice(0,2))));
     if(!mal&&new Set(L.map(P=>P.red?.sala||'')).size>1)mal='sala distinta';
-    let me=0;if(!mal)for(const P of L){const r=P.me;if(!r)continue;const M=new Mundo(RE,JSON.parse(r.f));let d=0,q=0;for(const[m,e]of r.l)for(const x of M.paso(m,e)){if(x[0]==='tiro')q=1;if(!q)continue;if(x[0]==='dano'&&x[1]!==r.i&&!(M.S.cf[6]&&M.S.j[x[1]].eq===M.S.j[r.i].eq))d+=x[2];if(x[0]==='muere'&&x[5]===r.i&&x[1]!==r.i)d+=40;}me=r.d;if(Math.abs(d-r.d)>1e-6)mal='repeticion distinta '+d+' '+r.d;}
+    let me=0;if(!mal)for(const P of L){const r=P.ul;if(!r)continue;const M=new Mundo(RE,JSON.parse(r.f));let d=0,q=0;for(const[m,e]of r.l)for(const x of M.paso(m,e)){if(x[0]==='tiro')q=1;if(!q)continue;if(x[0]==='dano'&&x[1]!==r.i&&!(M.S.cf[6]&&M.S.j[x[1]].eq===M.S.j[r.i].eq))d+=x[2];if(x[0]==='muere'&&x[5]===r.i&&x[1]!==r.i)d+=40;}me=r.d;if(M.S.j[r.i].id!==P.id&&M.S.j[r.i].bot)mal='tiro ajeno';if(Math.abs(d-r.d)>1e-6||M.huella()!==r.h)mal='repeticion distinta '+d+' '+r.d;}
     console.log('sigue',modo,mal?'MAL '+mal:'bien',(T/1000|0)+'s','mejor tiro '+me.toFixed(0),vi[0].map(x=>x[0]).join(' > '));if(mal||ERR.length){console.log(ERR[0]||'');process.exit(1);}
     for(const P of L){P.viva=0;P.sal_();}await CORRE(5000);
   }

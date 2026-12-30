@@ -28,11 +28,12 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Mapas.js` | Arma los mapas nuevos y los mapas al azar |
 | `src/Bot.js` | Los pinguinos de la practica |
 | `src/Editor.js` | El editor de mapas. Se baja solo cuando se abre |
-| `src/Repite.js` | La repeticion del mejor tiro y su video. Se baja solo cuando se abre |
+| `src/Repite.js` | Muestra una jugada guardada y graba su video. Se baja solo cuando se abre |
+| `src/Revisa.js` | Revisa todo lo que llega de otros jugadores o de un archivo |
 | `src/Vista.js` | Dibujo con PixiJS: terreno, pinguinos, efectos, camara |
 | `src/Fondo.js` | Cielos y paisajes de los temas nuevos, dibujados por codigo |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
-| `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), Rapier, PixiJS, Clipper |
+| `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
 | `recursos/mapas.json` | Los 25 mapas del juego original y las medidas de los objetos |
 | `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
@@ -65,6 +66,7 @@ node tools/prueba.mjs 8 2600    juega con 8 en cada mapa, tres copias a la vez, 
 node tools/salas.mjs entra      entra gente a mitad de partida; tambien: final, trampa, cae, version, tiempos
 node tools/dentro.mjs 5000 1    busca pinguinos que queden dentro del terreno
 node tools/nacer.mjs            reaparicion en mapas muy rotos
+node tools/malos.mjs            datos malos de otros jugadores y archivos rotos
 ```
 
 Si tocaste `Mundo.js`, `Reglas.js` o `Mapas.js`, corre como minimo `sigue` y `prueba.mjs 8 2600`: cada linea tiene que decir `igual`.
@@ -80,7 +82,7 @@ Si ya lo habias abierto, el juego guarda la version anterior: toca "Version nuev
 
 ## Publicar
 
-Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre la prueba `sigue`, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
+Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre las pruebas `sigue` y `malos`, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
 
 La version de reglas sale de un hash de los archivos que lista `tools/lista.mjs`. Dos versiones distintas no se mezclan en la busqueda publica. Si agregas un archivo que afecta la simulacion, sumalo a esa lista. Un cambio de dibujo no separa salas.
 
@@ -187,6 +189,31 @@ Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `n` nombre, `i` icono, `
 
 Los mapas hechos en el juego se guardan en el navegador (`localStorage`, clave `cpw_mm`). Viajan a los demas dentro del nombre del mapa: `mio-` y despues el JSON. `MP_VALE` en `src/Mapas.js` revisa todo lo que llega de otro jugador y descarta lo que no reconoce; si sumas un campo al formato, controlalo ahi. En una sala privada se eligen con Mapas: Propios, y usa los de quien creo la sala.
 
-## Repeticion del mejor tiro
+## Mejores jugadas
 
-`Partida.graba` guarda una foto de la partida al empezar cada turno y las jugadas que siguen. Se queda con el turno que mas dano hizo. `Repite.js` vuelve a simular esas jugadas en otra copia de `Mundo`, asi que sale exacta sin grabar video durante la partida. `node tools/prueba.mjs sigue` controla que la repeticion de el mismo dano.
+`Partida.graba` guarda una foto de la partida al empezar cada turno y las jugadas que siguen. De cada partida queda el turno propio con mas dano, y `Entra.js` lo guarda comprimido en el navegador (`localStorage`, clave `cpw_mj`), hasta 10. No es video: `Repite.js` vuelve a simular esas jugadas en otra copia de `Mundo`. El video se graba solo si el jugador lo pide.
+
+Si cambia la fisica o un arma, una jugada vieja puede dar otra cosa. Por eso se guarda la huella final: al abrirla se simula entera y, si no coincide, avisa. Si ya no se puede leer, tambien avisa. `node tools/prueba.mjs sigue` controla que la repeticion de la misma huella.
+
+El archivo que se baja es JSON, `{"cpw":1,"l":[...]}`. Puede venir de cualquiera, asi que pasa por `JLEE` y `RV_JUGADA`.
+
+## Aviso de partida encontrada
+
+`UI.halla` avisa cuando arranca la cuenta en la busqueda publica, una vez por partida y solo si la pagina no se esta viendo. La notificacion la muestra `sw.js`, y al tocarla enfoca la pestana del juego. Ese archivo comparte dominio con otros proyectos: filtra siempre por la ruta del juego.
+
+Chrome frena los temporizadores de una pestana oculta hasta uno por minuto. Todo lo que tenga que seguir corriendo (sala, turnos, conexion) usa `PU_CADA` de `lib/Pulso.js`, que cuenta en un hilo aparte, y no `setInterval`. `tools/oculta.html` compara los dos con la pestana tapada varios minutos.
+
+## Seguridad
+
+No hay servidor: todo lo que llega por la red, de un archivo o de un enlace lo pudo escribir cualquiera. Reglas:
+
+- Nada recibido se usa sin revisar. `src/Revisa.js` tiene las listas cerradas: `RV_FOTO` y `RV_MUNDO` para una partida entera, `RV_TRAMO` y `RV_EV` para las jugadas, `RV_JUGADA` para un archivo de jugadas, y `MP_VALE` para los mapas.
+- Se acepta solo lo conocido: tipo, rango y largo de cada dato. Un campo que no esta en la lista se rechaza. Las armas y proyectiles se comparan con `RG_ARMAS` y se usa la copia propia.
+- Si agregas un campo a `this.S`, sumalo en `RV_FOTO`. Si agregas un tipo de orden, sumalo en `RV_EV`. Si agregas un mensaje entre jugadores, revisalo en `Partida.dato`.
+- Para buscar una clave que vino de afuera usa `Object.hasOwn`, no `objeto[clave]` solo.
+- Lo que se descomprime tiene tope de tamano (`MU_ABRE`).
+- El texto se muestra con `textContent` o como texto de PixiJS. Nunca `innerHTML`, `eval` ni `new Function`.
+- Ningun codigo se baja de otro sitio. Las librerias van en `lib/`.
+- `index.html` tiene una politica de contenido cerrada. Si sumas un relay en `SL_PV` (`lib/Salas.js`), sumalo tambien ahi. No agregues `unsafe-eval` ni `unsafe-inline`: PixiJS anda sin eso gracias a `lib/pixi-csp.mjs`, que sale del mismo paquete y version que `lib/pixi.mjs`.
+
+`node tools/malos.mjs` prueba todo esto con partidas alteradas, mensajes basura y archivos rotos, y falla si algo entra o si una partida buena se rechaza. Con `todo` recorre todos los mapas. Corre en cada publicacion.
