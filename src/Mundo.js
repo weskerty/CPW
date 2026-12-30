@@ -304,7 +304,7 @@ export class Mundo{
     if(T.f==='ini'){if(--T.q<=0)this.SIG();return;}
     if(T.f==='cambio'){
       const j=S.j[T.i];if(j.out)return this.SIG();
-      if(--T.q<=0){if(j.b==null)this.NACE(T.i);T.f='turno';T.q=S.cf[0]?S.cf[0]*60:RG_TURNO(min(8,act.length));T.h=0;this.EV.push(['turno',T.i]);}
+      if(--T.q<=0){if(j.b==null)this.NACE(T.i);T.f='turno';T.q=(S.cf[0]||RG_TURNO)*60;T.h=0;this.EV.push(['turno',T.i]);}
       return;
     }
     if(T.f==='turno'){

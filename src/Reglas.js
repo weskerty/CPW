@@ -1,8 +1,8 @@
 export const RG_ROTAS=['doom','mega','vaci','orbi'];
 export const RG_MAX=8,RG_VIDA=150,RG_G=600,RG_R=22;
-export const RG_TURNO=n=>[20,20,20,18,16,14,12,10,10][n]*60;
+export const RG_TURNO=20;
 export const RG_RONDAS=n=>[6,6,6,5,4,4,3,3,3][n];
-export const RG_TT=[0,10,15,20,30,45,60],RG_MT=[0,3,5,8,12,20],RG_CF=c=>Array.isArray(c)&&c.length===2&&RG_TT.includes(c[0])&&RG_MT.includes(c[1]);
+export const RG_TT=[10,15,0,30,45,60],RG_MT=[0,3,5,8,12,20],RG_CF=c=>Array.isArray(c)&&c.length===2&&RG_TT.includes(c[0])&&RG_MT.includes(c[1]);
 const bum=(d,r,i,a,b,o)=>({x:[d,r,i,a,b],...o});
 const mis=(s,a,o)=>({s,r:6,d:.05,b:0,g:1,k:'t',t:900,a,...o});
 const gra=(s,t,a,o)=>({s,r:7,d:.05,b:.5,g:1,k:'r',t,a,...o});
