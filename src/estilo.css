@@ -87,9 +87,11 @@ h1 span:nth-child(2){color:#ffd23f}
 .gd button.r,.gd button.n{filter:grayscale(1);opacity:.55;background:#8b8f96;border-color:#555;cursor:not-allowed}
 .gd button.r::after{content:'ROTA';position:absolute;bottom:4px;left:0;right:0;font:400 13px 'Luckiest Guy';-webkit-text-stroke:3px #333;paint-order:stroke}
 .gd.e{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
+.pe{gap:6px;margin:4px 0 8px}.pe .bt{font-size:15px;padding:8px 4px;min-width:0}.gr{max-height:44vh;overflow:auto;padding:4px;scrollbar-width:thin}
 .gd.e button{background:linear-gradient(#e9f8ff,#a9dcfb);border-color:#0a4684}
 #WD{text-align:center;min-height:22px;margin-top:9px;font-weight:600}
 .ga{display:block;width:100%;border-radius:14px;margin-bottom:10px}
+.em{position:sticky;bottom:-14px;z-index:3;padding:2px 0 8px;background:linear-gradient(#1c80d000,#1a7ccf 30%)}
 .mp{display:block;width:140px;height:160px;margin:-8px auto -14px}
 .po{list-style:none;padding:0;display:grid;gap:5px}
 .po li{display:flex;gap:10px;align-items:center;background:#0b3f79aa;border-left:8px solid var(--c);border-radius:10px;padding:6px 12px}

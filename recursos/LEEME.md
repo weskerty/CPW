@@ -5,3 +5,5 @@ Los dibujos, sonidos, musica y mapas de esta carpeta vienen de Crazy Penguin War
 Si sos titular de los derechos y queres que se retiren, abri un issue en este repositorio.
 
 Para cambiarlos alcanza con reemplazar esta carpeta: `laminas/` (hojas de dibujos con su JSON), `sonidos/` con `sonidos.json`, `mapas.json`, `rig.json`, `ropa.json`, `objetos/`, `suelo/`, `iconos/`, `emotes/` y `ui/`. `tools/recursos.py` la genera.
+
+No vienen del juego original y son libres: `laminas/ro*` (ropa dibujada para este proyecto con `tools/ropa.py`, MIT), `texturas/` (Poly Haven, CC0), `temas.json` y `nuevos.json` (MIT).

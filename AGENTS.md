@@ -160,6 +160,14 @@ Se suma una entrada en `recursos/temas.json`:
 
 Una textura nueva: imagen cuadrada que se repita sin cortes, 384x384, en `recursos/texturas/nombre.webp`, y su linea en `LICENCIA.md`.
 
+## Agregar ropa
+La ropa nueva se dibuja en `tools/ropa.py`, en SVG dentro del mismo archivo, y sale a `recursos/laminas/ro-0.webp` y `ro.json`. La original esta en `laminas/pj`.
+- Cuatro lugares: `H` cabeza, `Y` cuerpo, `W` pies (izquierdo y derecho, `pie(dibujo)` hace los dos) y `X` cara.
+- El origen 0,0 es el punto de apoyo del lugar. En la cabeza queda entre los ojos: la cabeza va de -7 a 7 a lo ancho, la coronilla en -7 y el pico hasta 11,5. En el cuerpo el torso va de -14 a 14 y de -7 a 28. En los pies, de -8 a 9 y de -9 a 4. El pinguino mira a la derecha.
+- `T(d,color)` pinta un trazo con sombra y borde, `P` una linea, `F` un relleno, `E` una elipse, `ST` una estrella. `cu(color,dibujo)` hace una prenda de cuerpo entero con el hueco del ala; con `COR` sale corta.
+- Un nombre que empieza con `capa_` se dibuja detras del cuerpo.
+- `python3 -m pip install cairosvg pillow` y despues `python3 tools/ropa.py`. Agrega siempre al final: la ropa guardada de cada jugador es un numero de orden en `recursos/ropa.json`.
+
 ## Armas
 
 Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `n` nombre, `i` icono, `s` dibujo, `q` como la agarra, `t` tipo (`p` con potencia, `a` directo, `o` elige lugar), `m` municion, `so` sonido y `e` lo que hace. Dentro de `e`: `P` proyectil, `R` rayo de ese alcance, `X` golpe, `c` cantidad, `d` pausa entre tiros, `f` apertura en grados, `v` velocidad minima y maxima.

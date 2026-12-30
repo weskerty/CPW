@@ -116,7 +116,7 @@ export class Partida{
   nom(p){return this.M?.S.j.find(j=>j.id===p)?.n||this.ps.get(p)?.n||'Jugador';}
   dato(p,d){
     if(!d||typeof d!=='object')return;if((d.k==='p'||d.k==='f')&&d.w!==this.vr){if(!this.ot.has(p)){this.ps.delete(p);this.ot.set(p,String(d.n||'Jugador').replace(/[<>]/g,'').slice(0,14));this.UI.vieja();}return;}if(d.k==='p')this.ot.delete(p);if(this.ot.has(p))return;const s=this.ps.get(p);
-    if(d.k==='p'){const n=String(d.n||'').replace(/[<>]/g,'').slice(0,14)||'Pingu';this.ps.set(p,{n,r:Array.isArray(d.r)?d.r.slice(0,3).map(x=>x|0):[-1,-1,-1],g:d.g|0,c:d.c|0,o:RG_CF(d.o)?d.o:RG_C0,x:!!d.x,s:min(60000,max(0,d.s|0)),t:performance.now(),d:s?.d||performance.now(),l:s?.l||0});if(!s)this.UI.gente();}
+    if(d.k==='p'){const n=String(d.n||'').replace(/[<>]/g,'').slice(0,14)||'Pingu';this.ps.set(p,{n,r:Array.isArray(d.r)?d.r.slice(0,4).map(x=>x|0):[-1,-1,-1,-1],g:d.g|0,c:d.c|0,o:RG_CF(d.o)?d.o:RG_C0,x:!!d.x,s:min(60000,max(0,d.s|0)),t:performance.now(),d:s?.d||performance.now(),l:s?.l||0});if(!s)this.UI.gente();}
     else if(d.k==='q'){if(this.g&&this.quien()===this.id&&s)this.mete(p);}
     else if(d.k==='t')this.tramo(p,d);
     else if(d.k==='f')this.recibe(p,d);

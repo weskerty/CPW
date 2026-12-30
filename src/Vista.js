@@ -17,22 +17,22 @@ export class Lamina{
   pon(sp,k,c){const s=this.s[k];if(!s)return sp.visible=false;const i=s.q[min(s.q.length-1,max(0,c|0))];if(i<0)return sp.visible=false;sp.visible=true;if(sp.kf===i&&sp.kl===this)return true;sp.kf=i;sp.kl=this;const f=this.f[i];sp.texture=this.tex(i);sp.anchor.set(f[5]/f[3],f[6]/f[4]);sp.scale.set(1/f[7]);return true;}
   pinta(g,k,c){const s=this.s[k];if(!s)return;const i=s.q[min(s.q.length-1,max(0,c|0))];if(i<0)return;const[p,x,y,w,h,a,b,z]=this.f[i];g.drawImage(this.im[p],x,y,w,h,-a/z,-b/z,w/z,h/z);}
 }
-export const LA={pj:new Lamina(),ar:new Lamina(),fx:new Lamina()};
+export const LA={pj:new Lamina(),ro:new Lamina(),ar:new Lamina(),fx:new Lamina()};
 export const VS_R={};
 export async function VS_CARGA(av){
-  let h=0;const T=15,U=()=>av?.(++h/T);
+  let h=0;const T=17,U=()=>av?.(++h/T);
   const J=(k,u)=>VS_JS(u).then(d=>{VS_R[k]=d;U();});
-  await Promise.all([J('rig','rig.json'),J('ropa','ropa.json'),J('mapas','mapas.json'),J('temas','temas.json'),J('nuevos','nuevos.json'),LA.pj.carga('pj',U),LA.ar.carga('ar',U),LA.fx.carga('fx',U)]);
+  await Promise.all([J('rig','rig.json'),J('ropa','ropa.json'),J('mapas','mapas.json'),J('temas','temas.json'),J('nuevos','nuevos.json'),LA.pj.carga('pj',U),LA.ro.carga('ro',U),LA.ar.carga('ar',U),LA.fx.carga('fx',U)]);
   VS_R.mapas.t=VS_R.temas;VS_R.mapas.d=VS_R.nuevos;
 }
-const RO=(ro,k,i)=>{const n=VS_R.ropa[['head','chest','feet'][k]][ro?.[k]];return n?k===2?n+(i?'_r':'_l'):n:null;};
+export const VS_RK=['head','chest','feet','cara'],VS_LR=s=>LA.ro.s[s]?LA.ro:LA.pj;
+const RO=(ro,k,i)=>{const n=VS_R.ropa[VS_RK[k]][ro?.[k]];return n?k===2?n+(i?'_r':'_l'):n:null;};
 const RA=(r,k,c)=>{const v=r?.[k];return v?v.length>1?v[min(v.length-1,c|0)]:v[0]:0;};
-const HU=[['h',0],['b',1],['l',2,0],['r',2,1]];
+const HU=[['h',0],['b',1],['l',2,0],['r',2,1],['h',3]],RZ=(m,a,s)=>s.startsWith('capa_')?-100:m[6]+(a===3?.5:0);
 export function VS_PINTA(g,an,t,ro,ar,af){
-  const n=LA.pj.n(an),c=floor(t*24)%n,r=VS_R.rig[an];LA.pj.pinta(g,an,c);
-  const L=[];for(const[k,i,l]of HU){const m=RA(r,k,c),s=RO(ro,i,l);if(m&&s)L.push([m,()=>LA.pj.pinta(g,s,0)]);}
-  const m=RA(r,'t',c);if(m&&ar)L.push([m,()=>LA.ar.pinta(g,ar,LA.ar.s[ar].l?.aim??0)]);
-  L.sort((a,b)=>a[0][6]-b[0][6]).forEach(([m,f])=>{g.save();g.transform(m[0],m[1],m[2],m[3],m[4],m[5]);f();g.restore();});
+  const n=LA.pj.n(an),c=floor(t*24)%n,r=VS_R.rig[an],L=[[[1,0,0,1,0,0],()=>LA.pj.pinta(g,an,c),-99]];for(const[k,i,l]of HU){const m=RA(r,k,c),s=RO(ro,i,l);if(m&&s)L.push([m,()=>VS_LR(s).pinta(g,s,0),RZ(m,i,s)]);}
+  const m=RA(r,'t',c);if(m&&ar)L.push([m,()=>LA.ar.pinta(g,ar,LA.ar.s[ar].l?.aim??0),m[6]]);
+  L.sort((a,b)=>a[2]-b[2]).forEach(([m,f])=>{g.save();g.transform(m[0],m[1],m[2],m[3],m[4],m[5]);f();g.restore();});
 }
 class Pingu{
   constructor(V,i){
@@ -61,7 +61,7 @@ class Pingu{
     this.vo.visible=vi&&V.habla(j.id);
     this.m.visible=!j.out;this.m.position.set(x,y);if(!vi&&!this.un){this.c.visible=false;this.ba.visible=this.tx.visible=this.fl.visible=false;return;}
     this.ba.visible=this.tx.visible=vi;this.c.visible=true;this.c.position.set(x,y);
-    if(this.nn!==j.n){this.nn=j.n;this.tx.text=j.n;}
+    if(this.nn!==j.n){this.nn=j.n;this.tx.text=j.n;this.tx.style.fill=V.M?.S.cf[6]?this.co:0xffffff;}
     if(this.hp!==j.v){this.hp=j.v;const p=min(1,j.v/RG_VIDA);this.ba.clear().roundRect(-23,-48,46,8,4).fill(0x10233c).roundRect(-21.5,-46.5,43*max(.02,p),5,2.5).fill(p>.6?0x62d63a:p>.3?0xffc528:0xff4a3f);}
     this.fl.visible=vi&&!h&&T.i===this.i&&T.f!=='final';this.fl.y=-84+sin(t*6)*4;
     const A=V.arma(j,this.i),D=yo&&vi&&A?AR[A]:null,b=vi?V.M.B(j):null,v=b?b.linvel():{x:0,y:0},q=D?'_'+D.q:'';
@@ -79,13 +79,13 @@ class Pingu{
     this.g.tint=j.st.hi?0x7fd0ff:j.st.ac?0xb6ff7a:j.st.fu?0xffb27a:0xffffff;
     const r=VS_R.rig[k];
     for(const h of this.h){
-      const m=RA(r,h.k,c);let ok=false;
+      const m=RA(r,h.k,c);let ok=false,z=m?.[6];
       if(m){
         if(h.k==='t'){if(D){const l=LA.ar.s[D.s].l,fi=this.un?.startsWith('fire'),z=l?fi?min(l.out,l.fire+floor((t-this.t0)*24)):l.aim:0;ok=LA.ar.pon(h.s,D.s,z)&&!(fi&&D.q.includes('object'));}}
-        else{const s=RO(j.ro,h.a,h.l);ok=s&&LA.pj.pon(h.s,s,0);}
+        else{const s=RO(j.ro,h.a,h.l);ok=s&&VS_LR(s).pon(h.s,s,0);if(ok)z=RZ(m,h.a,s);}
       }
       h.c.visible=!!ok;if(!ok)continue;
-      h.c.setFromMatrix(new MX(m[0],m[1],m[2],m[3],m[4],m[5]));h.c.zIndex=m[6];
+      h.c.setFromMatrix(new MX(m[0],m[1],m[2],m[3],m[4],m[5]));h.c.zIndex=z;
       if(h.k==='t'&&D&&!D.q.includes('object'))h.c.rotation+=di<0?PI-am:am;
     }
   }

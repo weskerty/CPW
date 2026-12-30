@@ -1,16 +1,16 @@
 import{RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_VIDA,RG_TURNO,RG_TT,RG_MT,RG_MAX,RG_UNA}from'./Reglas.js';
-import{Vista,VS_CARGA,VS_R,VS_PINTA,VS_CSS,LA}from'./Vista.js';
+import{Vista,VS_CARGA,VS_R,VS_PINTA,VS_CSS,VS_RK,VS_LR,LA}from'./Vista.js';
 import{Partida,PA_COD,PA_PU,PA_VR}from'./Partida.js';
 import{Sonido}from'./Sonido.js';
 import{Mando}from'./Mando.js';
 const Q=s=>document.querySelector(s),L=localStorage,{abs,min,max,atan2,hypot,PI,round,floor,cos,sin}=Math;
 const EL=(t,o,...h)=>{const e=document.createElement(t);for(const k in o||{})k==='css'?e.style.cssText=o[k]:k==='c'?e.className=o[k]:k in e?e[k]=o[k]:e.setAttribute(k,o[k]);e.append(...h);return e;};
 const EM=['laugh','angry','cry','dizzy','facepalm','nice','ouch','phew','scream','srsly','taunt','trollface','waiting','woot','wow','wtf'];
-const NM={head:'Cabeza',chest:'Cuerpo',feet:'Pies'};
+const NM={head:'Cabeza',chest:'Cuerpo',feet:'Pies',cara:'Cara'};
 const so=new Sonido(),V=new Vista(),UR=new URLSearchParams(location.search),TO=matchMedia('(pointer:coarse)').matches||UR.has('tactil');
-let RP_=[-1,-1,-1];try{RP_=JSON.parse(L.cpw_r)||RP_;}catch(e){}
+let RP_=[-1,-1,-1,-1];try{RP_=RP_.map((x,i)=>(JSON.parse(L.cpw_r)||[])[i]??x);}catch(e){}
 if(!L.cpw_n)L.cpw_n='Pingu'+(100+Math.random()*900|0);
-const nombre=()=>UR.get('nombre')?.slice(0,14)||L.cpw_n,ropa=()=>RP_,azar=()=>['head','chest','feet'].map(k=>Math.random()<.25?-1:Math.random()*VS_R.ropa[k].length|0);
+const nombre=()=>UR.get('nombre')?.slice(0,14)||L.cpw_n,ropa=()=>RP_,azar=()=>VS_RK.map((k,i)=>Math.random()<(i===3?.6:.25)?-1:Math.random()*VS_R.ropa[k].length|0);
 const GV=['Normal','Baja','Muy baja'],BR={},PG={ab:'',cod:'',pub:false,chat:[],tec:new Set(),mo:null,arr:null,z:new Map()};
 const GO=e=>{e.replaceChildren();return e;};
 const AVISA=t=>{const p=EL('p',{textContent:t});Q('#AV').append(p);setTimeout(()=>p.remove(),3600);while(Q('#AV').children.length>3)Q('#AV').firstChild.remove();};
@@ -116,11 +116,11 @@ const PAN={
   },
   sala(){
     const i=EL('input',{c:'in',placeholder:'Codigo',maxLength:8,css:'text-transform:uppercase'}),f=()=>{const c=i.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(c.length<4)return AVISA('Codigo incompleto');ENTRA(c);};PG.vu='menu';
-    return PANEL('Jugar con amigos',BT('Crear sala privada','v',()=>ENTRA(PA_COD(),1)),EL('p',{textContent:'Adentro elegis el tiempo de turno y de partida.',css:'font-size:14px;text-align:center;margin-top:6px'}),EL('h3',{textContent:'Tengo un codigo'}),EL('div',{c:'fi'},i,EL('button',{c:'bt a',css:'margin:0;flex:0 0 110px',textContent:'Entrar',onclick:f})));
+    return PANEL('Jugar con amigos',BT('Crear sala privada','v',()=>ENTRA(PA_COD(),1)),EL('p',{textContent:'Adentro elegis tiempos, mapas, equipos y modos especiales.',css:'font-size:14px;text-align:center;margin-top:6px'}),EL('h3',{textContent:'Tengo un codigo'}),EL('div',{c:'fi'},i,EL('button',{c:'bt a',css:'margin:0;flex:0 0 110px',textContent:'Entrar',onclick:f})));
   },
   busca(){
     const b=PG.bb={v:NUEVA(),h:EL('h2'),t:EL('h4'),g:EL('div',{c:'ge'}),r:EL('p'),e:BT('Empezar','v',()=>PA.empieza()),o:BT('Con bots','a',()=>PA.empieza(1))};PG.tm=EL('div');setTimeout(SALA);
-    return EL('div',{c:'pa bu'},b.h,b.t,b.v,b.r,b.g,...(PG.pub?[EL('p',{textContent:'Toca un cuadro libre para invitar a un amigo a esta sala. Con 2 arranca la cuenta de 10 segundos y con 8 empieza al toque.'})]:[PG.tm,b.e,EL('div',{c:'fi'},b.o,BT('Invitar','a',INVITA))]),EL('div',{c:'fi'},BT('Ropa','',()=>ABRE('ropa','busca')),BT('Cancelar','r',SALIR)));
+    return EL('div',{c:'pa bu'},b.h,b.t,b.v,b.r,b.g,...(PG.pub?[EL('p',{textContent:'Toca un cuadro libre para invitar a un amigo a esta sala. Con 2 arranca la cuenta de 10 segundos y con 8 empieza al toque.'})]:[PG.tm,EL('div',{c:'em'},b.e),EL('div',{c:'fi'},b.o,BT('Invitar','a',INVITA))]),EL('div',{c:'fi'},BT('Ropa','',()=>ABRE('ropa','busca')),BT('Cancelar','r',SALIR)));
   },
   armas(){
     const j=PA.M?.S.j[PA.mi],d=EL('div',{id:'WD',textContent:AR[PA.man.w].n}),t={p:'Potencia con la distancia',a:'Apunta directo',o:'Elegi el lugar'};
@@ -135,8 +135,9 @@ const PAN={
   },
   ropa(){
     const c=EL('canvas',{c:'mp'}),b=EL('div');ANIMA(c,1.6);
-    const D=()=>GO(b).append(...['head','chest','feet'].flatMap((k,q)=>[EL('h3',{textContent:NM[k]}),EL('div',{c:'gd e'},...[-1,...VS_R.ropa[k].keys()].map(i=>{const v=EL('canvas',{width:88,height:88}),n=VS_R.ropa[k][i],g=v.getContext('2d');if(n){const s=q===2?n+'_l':n,f=LA.pj.f[LA.pj.s[s].q[0]],z=min(2.4,78/max(f[3],f[4]));g.drawImage(LA.pj.im[f[0]],f[1],f[2],f[3],f[4],44-f[3]*z/2,44-f[4]*z/2,f[3]*z,f[4]*z);}else{g.font='40px sans-serif';g.textAlign='center';g.fillStyle='#0a4684';g.fillText('✕',44,58);}
-      return EL('button',{c:RP_[q]===i?'s':'',onclick:()=>{RP_=RP_.slice();RP_[q]=i;L.cpw_r=JSON.stringify(RP_);so.toca('ropa',.7);D();}},v);}))]));D();
+    let q=0;const D=()=>{const k=VS_RK[q];GO(b).append(EL('div',{c:'fi pe'},...VS_RK.map((k,i)=>BT(NM[k],i===q?'v':'a',()=>{q=i;D();b.scrollIntoView({block:'nearest'});}))),EL('div',{c:'gd e gr'},...[-1,...VS_R.ropa[k].keys()].map(i=>{const v=EL('canvas',{width:88,height:88}),n=VS_R.ropa[k][i],g=v.getContext('2d');
+      if(n){const s=q===2?n+'_l':n,l=VS_LR(s),f=l.f[l.s[s].q[0]],z=min(2.4,78/max(f[3],f[4]));g.drawImage(l.im[f[0]],f[1],f[2],f[3],f[4],44-f[3]*z/2,44-f[4]*z/2,f[3]*z,f[4]*z);}else{g.font='40px sans-serif';g.textAlign='center';g.fillStyle='#0a4684';g.fillText('✕',44,58);}
+      return EL('button',{c:RP_[q]===i?'s':'',title:n?.replace(/^(n._|capa_)/,'').replace(/_(head|chest|feet)$/,'').replaceAll('_',' ')||'nada',onclick:()=>{RP_=RP_.slice();RP_[q]=i;L.cpw_r=JSON.stringify(RP_);so.toca('ropa',.7);const y=b.querySelector('.gd').scrollTop;D();b.querySelector('.gd').scrollTop=y;}},v);})));};D();
     return PANEL('Ropa',c,b,EL('div',{c:'fi'},BT('Al azar','a',()=>{RP_=azar();L.cpw_r=JSON.stringify(RP_);D();}),BT('Listo','v',()=>PG.vu?ABRE(PG.vu):CIERRA())));
   },
   opc(){
