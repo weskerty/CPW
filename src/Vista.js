@@ -20,10 +20,10 @@ export class Lamina{
 export const LA={pj:new Lamina(),ar:new Lamina(),fx:new Lamina()};
 export const VS_R={};
 export async function VS_CARGA(av){
-  let h=0;const T=14,U=()=>av?.(++h/T);
+  let h=0;const T=15,U=()=>av?.(++h/T);
   const J=(k,u)=>VS_JS(u).then(d=>{VS_R[k]=d;U();});
-  await Promise.all([J('rig','rig.json'),J('ropa','ropa.json'),J('mapas','mapas.json'),J('temas','temas.json'),LA.pj.carga('pj',U),LA.ar.carga('ar',U),LA.fx.carga('fx',U)]);
-  VS_R.mapas.t=VS_R.temas;
+  await Promise.all([J('rig','rig.json'),J('ropa','ropa.json'),J('mapas','mapas.json'),J('temas','temas.json'),J('nuevos','nuevos.json'),LA.pj.carga('pj',U),LA.ar.carga('ar',U),LA.fx.carga('fx',U)]);
+  VS_R.mapas.t=VS_R.temas;VS_R.mapas.d=VS_R.nuevos;
 }
 const RO=(ro,k,i)=>{const n=VS_R.ropa[['head','chest','feet'][k]][ro?.[k]];return n?k===2?n+(i?'_r':'_l'):n:null;};
 const RA=(r,k,c)=>{const v=r?.[k];return v?v.length>1?v[min(v.length-1,c|0)]:v[0]:0;};

@@ -26,9 +26,9 @@ export const FN_CAPA=(k,col,bru,n)=>{
   const[c,g]=LIENZO(W,H),r=AZ(1000+n*977+k.length*131),f=(FIG[k]||FIG.montes)(r),Y=x=>H-f(((x%W)+W)%W)*H*.86,A=RGB(col),B=RGB(bru),d=g.createLinearGradient(0,H*.1,0,H);
   d.addColorStop(0,CS(A.map(v=>v*1.12+10)));d.addColorStop(.55,CS(A));d.addColorStop(1,CS(A.map((v,i)=>v+(B[i]-v)*.35)));g.fillStyle=d;
   const CADA=(x,w,p)=>{for(const o of[-W,0,W])if(x+o+w>0&&x+o-w<W){g.save();g.translate(x+o,0);p();g.restore();}};
-  g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=3)g.lineTo(x,Y(x));g.lineTo(W,H);g.fill();
+  g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+3;x+=3)g.lineTo(x,Y(x));g.lineTo(W,H);g.fill();
   if(['montes','picos','volcanes','mesetas','dunas','crateres','castillos','piramides'].includes(k)){
-    g.save();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=3)g.lineTo(x,Y(x));g.lineTo(W,H);g.clip();
+    g.save();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+3;x+=3)g.lineTo(x,Y(x));g.lineTo(W,H);g.clip();
     const q=CRESTA(r,16,.4);for(let i=0;i<14;i++){g.beginPath();for(let x=0;x<=W;x+=6)g[x?'lineTo':'moveTo'](x,Y(x+(k==='mesetas'?0:i*(i%2?9:-7)))+18+i*(k==='mesetas'?22:30)+q(x*2+i*90)*(k==='dunas'?3:9));g.strokeStyle=i%2?CS(A.map(v=>v*.72),.22):CS(A.map(v=>v*1.3+20),.2);g.lineWidth=k==='mesetas'?9:7;g.stroke();}
     for(let x=0;x<W;x+=3){const s=Y(x+5)-Y(x-5);if(k!=='dunas'&&abs(s)>1.2){g.fillStyle=s<0?'rgba(255,245,225,.13)':'rgba(10,5,25,.16)';g.fillRect(x,Y(x),3,min(170,30+abs(s)*22));}}
     if(k==='picos'&&A[2]>A[0])for(let x=0;x<W;x+=3){const h=H-Y(x);if(h>H*.42){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(x,Y(x),3,(h-H*.42)*.55+sin(x*.21)*7+sin(x*.053)*9);}}

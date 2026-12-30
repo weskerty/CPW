@@ -1,9 +1,9 @@
-import{execFileSync}from'node:child_process';
+import{RE}from'./recursos.mjs';import{execFileSync}from'node:child_process';
 for(const f of['Bot','Mando','Mundo','Partida','Sonido','Vista'])for(const c of fs.readFileSync(new URL(`../src/${f}.js`,import.meta.url),'utf8').split(/^export class /m).slice(1)){const v=new Set();for(const m of c.split(/^}/m)[0].matchAll(/^  (?:async |static )?((?:get |set )?[A-Za-z_]\w*)\s*\(/gm)){if(v.has(m[1]))throw new Error('Error Metodo repetido '+f+' '+m[1]);v.add(m[1]);}}
 if(!process.argv[4]&&process.argv[3]!=='0')console.log(execFileSync(process.execPath,[new URL('./salas.mjs',import.meta.url).pathname,'sigue'],{encoding:'utf8'}).trim());
 if(process.argv[2]==='sigue')process.exit();
 import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS,RG_UNA}from'../src/Reglas.js';import{MP_NOM}from'../src/Mapas.js';
-await MU_LISTO;const RE={...JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),t:JSON.parse(fs.readFileSync(new URL('../recursos/temas.json',import.meta.url)))};
+await MU_LISTO;
 const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?process.argv[4].split(','):[...Object.keys(RE.m),...Array.from({length:12},(_,i)=>MP_NOM(1+i%3,i*7919+3))];let mm=-1;const UN=RG_UNA.map(w=>RG_LISTA.indexOf(w)+1);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
 for(const m of maps){
   const J=Array.from({length:n},(_,i)=>({id:'p'+i,n:'P'+i})),cf=++mm%3?[0,0,mm%3,mm%4?0:UN[mm%UN.length],mm>>1&1?2:0,0,mm&1]:undefined,A=new Mundo(RE,{m,r:99,j:J,cf});let B=null,C=null,k=0,t0=performance.now(),mx=0,ev={},mal='',f=0;

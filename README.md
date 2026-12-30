@@ -7,8 +7,11 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - Todos los jugadores corren la misma simulacion y comprueban cada accion.
 - Se puede entrar a una partida ya empezada.
 - La busqueda publica entra a la sala con mas gente; si no hay, abre una. Con 2 cuenta 10 segundos y con 8 empieza al toque.
-- En una sala privada, quien la crea elige el tiempo de turno y de partida: `RG_TT` y `RG_MT` en `src/Reglas.js`.
+- 53 mapas y mapas al azar en 11 ambientes, iguales para todos los de la sala.
+- En una sala privada, quien la crea elige tiempos, mapas, equipos, gravedad baja, una sola arma o que suba el agua.
 - Al terminar, todos juegan a la vez hasta la partida siguiente, sin sumar puntos.
+
+Para mantener el juego, crear mapas o sumar cosas, con o sin una IA: [AGENTS.md](AGENTS.md).
 
 ## Enlaces
 
@@ -28,6 +31,8 @@ La direccion del juego con `#CODIGO` al final abre esa sala, en cualquier domini
 | `src/` | El juego | MIT |
 | `lib/` | Librerias | La de cada una |
 | `recursos/` | Dibujos, sonidos y mapas del juego original | No son nuestros, ver `recursos/LEEME.md` |
+| `mapas/` | Mapas nuevos, uno por archivo | MIT |
+| `recursos/texturas/` | Texturas de Poly Haven | CC0 |
 | `fuentes/` | Letras | OFL |
 | `tools/` | Pruebas y empaquetador de recursos | MIT |
 

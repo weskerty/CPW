@@ -1,5 +1,5 @@
-import fs from 'fs';import RP from'../lib/rapier/rapier.mjs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_ARMAS as AR}from'../src/Reglas.js';
-await MU_LISTO;const RE={...JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),t:JSON.parse(fs.readFileSync(new URL('../recursos/temas.json',import.meta.url)))},TG=(65535<<16)|3;let mal=0;
+import{RE}from'./recursos.mjs';import fs from 'fs';import RP from'../lib/rapier/rapier.mjs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_ARMAS as AR}from'../src/Reglas.js';
+await MU_LISTO;const TG=(65535<<16)|3;let mal=0;
 for(const m of process.argv[2]?process.argv[2].split(','):Object.keys(RE.m)){
   const M=new Mundo(RE,{m,r:5,j:Array.from({length:8},(_,i)=>({id:'p'+i,n:'P'+i}))}),r=[];let s=11;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;let c=0;
   const VE=()=>{let d=0,h=0,o=0;for(let i=0;i<8;i++){const j=M.S.j[i];if(j.b!=null){M.W.removeRigidBody(M.B(j));j.b=null;}}

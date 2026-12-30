@@ -6,7 +6,7 @@ import{Vista,VS_CARGA,VS_R}from'./src/Vista.js';import{Mundo,MU_LISTO}from'./src
 const q=new URLSearchParams(location.search),E=document.querySelector('#E'),V=new Vista();
 try{
   await Promise.all([VS_CARGA(),MU_LISTO,document.fonts.ready]);await V.ini(document.querySelector('#J'));
-  const l=q.get('m')?.split(',')||(q.get('azar')?Array.from({length:+q.get('azar')},(_,i)=>MP_NOM(1+i%3,(+q.get('s')||0)*7919+i*104729+7)):Object.keys(VS_R.mapas.m)).slice(+q.get('de')||0,(+q.get('de')||0)+(+q.get('n')||99));
+  const l=q.get('m')?.split(',')||(q.get('azar')?Array.from({length:+q.get('azar')},(_,i)=>MP_NOM(1+i%3,(+q.get('s')||0)*7919+i*104729+7)):Object.keys(q.has('todos')?{...VS_R.mapas.m,...VS_R.mapas.d}:VS_R.mapas.d)).slice(+q.get('de')||0,(+q.get('de')||0)+(+q.get('n')||99));
   for(const n of l){
     const M=new Mundo(VS_R.mapas,{m:n,r:7,j:Array.from({length:+q.get('j')||4},(_,i)=>({id:'p'+i,n:'P'+(i+1)}))});for(let i=0;i<70;i++)M.paso(0,[]);
     if(q.has('roto'))for(let i=0;i<14;i++){const x=M.RN()*M.M.w,y=M.RN()*M.M.a;M.XP(x,y,{x:[1,150,100,60,90]},0);for(let k=0;k<12;k++)M.paso(0,[]);}

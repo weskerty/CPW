@@ -1,4 +1,4 @@
-import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{MU_LISTO}from'../src/Mundo.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
+import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{MU_LISTO}from'../src/Mundo.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
 let T=0,id=0;const CO=[],real=setTimeout.bind(globalThis);
 globalThis.performance={now:()=>T};Date.now=()=>1e12+T;
 globalThis.setTimeout=(f,d=0,...a)=>{CO.push({i:++id,t:T+d,f:()=>f(...a)});return id;};
@@ -7,7 +7,7 @@ globalThis.clearInterval=globalThis.clearTimeout=i=>{const k=CO.findIndex(c=>c.i
 globalThis.document={hidden:false,addEventListener(){},removeEventListener(){}};globalThis.addEventListener??=()=>{};globalThis.MediaStream=class{};
 const CH=new Map();
 globalThis.BroadcastChannel=class{constructor(n){this.n=n;(CH.get(n)||CH.set(n,new Set()).get(n)).add(this);}postMessage(m){const s=JSON.stringify(m);for(const c of CH.get(this.n))if(c!==this)setTimeout(()=>c.onmessage?.({data:JSON.parse(s)}),5+Math.random()*40);}close(){CH.get(this.n).delete(this);}};
-const RE={...JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),t:JSON.parse(fs.readFileSync(new URL('../recursos/temas.json',import.meta.url)))},L=[],ERR=[];process.on('unhandledRejection',e=>ERR.push(e.stack));
+const L=[],ERR=[];process.on('unhandledRejection',e=>ERR.push(e.stack));
 const q=process.argv[2];let PUB=q==='busca';const NU=(n,modo)=>{
   const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},gente(){},voz(){},sala(){},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},gallina(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
   const P=new Partida({V,UI,so:{},mapas:()=>RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;

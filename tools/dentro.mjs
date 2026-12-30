@@ -1,5 +1,5 @@
-import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS}from'../src/Reglas.js';
-await MU_LISTO;const RE={...JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),t:JSON.parse(fs.readFileSync(new URL('../recursos/temas.json',import.meta.url)))};
+import{RE}from'./recursos.mjs';import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS}from'../src/Reglas.js';
+await MU_LISTO;
 const T=+process.argv[2]||5000,SE=(process.argv[3]||'1').split(','),maps=process.argv[4]?process.argv[4].split(','):Object.keys(RE.m),VE=process.argv[5],K=8;
 const EN=(q,x,y)=>{let c=0;for(let i=0,j=q.length-2;i<q.length;j=i,i+=2)if(q[i+1]>y!==q[j+1]>y&&x<(q[j]-q[i])*(y-q[i+1])/(q[j+1]-q[i+1])+q[i])c^=1;return c;};
 const BO=(q,x,y)=>{let m=1e9;for(let i=0,j=q.length-2;i<q.length;j=i,i+=2){const a=q[i]-q[j],b=q[i+1]-q[j+1],l=a*a+b*b||1,t=Math.max(0,Math.min(1,((x-q[j])*a+(y-q[j+1])*b)/l)),u=q[j]+a*t-x,v=q[j+1]+b*t-y;m=Math.min(m,u*u+v*v);}return Math.sqrt(m);};

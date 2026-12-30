@@ -1,0 +1,173 @@
+# Guia para mantener el juego
+
+Sirve para personas y para agentes de IA. Si cambias algo de lo que se explica aca, actualiza este archivo en el mismo cambio.
+
+## Que es
+
+Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compilar. HTML, CSS y modulos JS que se sirven tal cual desde GitHub Pages. Los jugadores se conectan entre si por WebRTC y cada equipo corre la misma simulacion: por la red solo viajan las teclas y los disparos.
+
+## Reglas del proyecto
+
+- Todo gratis: sin niveles, monedas, compras ni publicidad.
+- Sin servidor propio y sin paso de compilacion. Nada de `npm install` para jugar.
+- La busqueda publica no lleva bots ni modificadores. Los modificadores son solo de salas privadas y los pone quien crea la sala.
+- El turno dura 20 segundos siempre (`RG_TURNO`), salvo que el creador de una sala privada elija otro.
+- Codigo sin comentarios, con nombres cortos y prefijo por archivo (`RG_` reglas, `MU_` mundo, `MP_` mapas, `VS_` vista, `FN_` fondo, `PA_` partida). Textos del juego sin acentos.
+- Cambios chicos: editar lo necesario, no reescribir archivos.
+- Solo recursos con licencia que permita redistribuir. Autor, enlace y licencia van en el `LICENCIA.md` de su carpeta.
+
+## Archivos
+
+| Archivo | Que hace |
+|---|---|
+| `index.html`, `src/estilo.css` | La pagina y su estilo |
+| `src/Entra.js` | Arranque, menus, controles de teclado, mouse, tactil y mando, y textos |
+| `src/Partida.js` | Sala, quien juega, envio de jugadas, copia de la partida para quien entra, control de trampas |
+| `src/Mundo.js` | La simulacion: fisica, armas, terreno que se rompe, turnos, agua, puntos |
+| `src/Reglas.js` | Numeros: armas, tiempos, vida, opciones de sala |
+| `src/Mapas.js` | Arma los mapas nuevos y los mapas al azar |
+| `src/Bot.js` | Los pinguinos de la practica |
+| `src/Vista.js` | Dibujo con PixiJS: terreno, pinguinos, efectos, camara |
+| `src/Fondo.js` | Cielos y paisajes de los temas nuevos, dibujados por codigo |
+| `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
+| `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), Rapier, PixiJS, Clipper |
+| `mapas/` | Un archivo por mapa nuevo |
+| `recursos/mapas.json` | Los 25 mapas del juego original y las medidas de los objetos |
+| `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
+| `recursos/temas.json` | Los temas: texturas, cielo, fondo, liquido, clima |
+| `recursos/texturas/` | Texturas CC0 de Poly Haven |
+| `sw.js` | Guarda el juego en el equipo y baja solo lo que cambio |
+| `tools/` | Pruebas y herramientas |
+
+## Lo mas importante: que de igual en todos los equipos
+
+`Mundo.js`, `Reglas.js` y `Mapas.js` corren en cada equipo y tienen que dar exactamente el mismo resultado. Ahi adentro:
+
+- No usar `Math.random`, `Date`, `performance.now` ni nada del navegador. El azar sale de `this.RN()` en el mundo o de `MP_RN(semilla)` en los mapas.
+- No usar `Math.sin`, `Math.cos`, `Math.atan2`, `Math.pow` ni `Math.hypot`: cambian entre navegadores. Estan `MU_SEN` y `MU_COS`, con angulos enteros en centesimas de grado, y `Math.sqrt`, que si es igual en todos.
+- Recorrer listas siempre en el mismo orden.
+- Todo dato que cambie durante la partida va dentro de `this.S`, porque eso es lo que se copia a quien entra tarde.
+- Lo que solo se ve (`Vista.js`, `Fondo.js`, `Entra.js`) puede usar lo que quiera, pero nunca cambiar `this.S`.
+
+Cada turno los equipos comparan una huella del mundo. Si uno da distinto, se corrige con la copia de la mayoria.
+
+## Probar
+
+Hace falta Node 22 o mas nuevo. No hay que instalar nada.
+
+```
+node tools/mapas.mjs            revisa todos los mapas de mapas/ y genera recursos/nuevos.json
+node tools/mapas.mjs mi_mapa    revisa uno solo
+node tools/prueba.mjs sigue     juega 4 partidas seguidas en practica, sala publica y privada
+node tools/prueba.mjs 8 2600    juega con 8 en cada mapa, tres copias a la vez, y avisa si alguna da distinto
+node tools/salas.mjs entra      entra gente a mitad de partida; tambien: final, trampa, cae, version, tiempos
+node tools/dentro.mjs 5000 1    busca pinguinos que queden dentro del terreno
+node tools/nacer.mjs            reaparicion en mapas muy rotos
+```
+
+Si tocaste `Mundo.js`, `Reglas.js` o `Mapas.js`, corre como minimo `sigue` y `prueba.mjs 8 2600`: cada linea tiene que decir `igual`.
+
+Para verlo, servi la carpeta con cualquier servidor estatico (`python3 -m http.server`) y abri:
+
+- `index.html?mapa=mi_mapa` y Practicar: juega ese mapa contra bots. Tambien vale `?mapa=azar-abc-2`.
+- `tools/galeria.html?m=mi_mapa`: una foto del mapa entero. Con `?todos` muestra todos, con `?azar=12` doce al azar, con `&cerca` de cerca y con `&roto` despues de varias explosiones.
+- `tools/mesa.html?n=2&local=1`: dos jugadores en la misma pantalla, sin internet.
+- `tools/red.html`: dice si la red deja conectar equipos.
+
+Si ya lo habias abierto, el juego guarda la version anterior: toca "Version nueva lista" en el menu.
+
+## Publicar
+
+Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre la prueba `sigue`, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
+
+La version de reglas sale de un hash de los archivos que lista `tools/lista.mjs`. Dos versiones distintas no se mezclan en la busqueda publica. Si agregas un archivo que afecta la simulacion, sumalo a esa lista. Un cambio de dibujo no separa salas.
+
+## Crear un mapa nuevo
+
+1. Crea `mapas/mi_mapa.json`. El nombre del archivo es el nombre interno: minuscula, numeros y `_`.
+2. Escribi el mapa con las formas de abajo. `mapas/arco.json` es un buen ejemplo corto.
+3. Corre `node tools/mapas.mjs mi_mapa`. Dice `bien` o que falta corregir.
+4. Miralo en `tools/galeria.html?m=mi_mapa` y jugalo con `index.html?mapa=mi_mapa`.
+5. Corre `node tools/mapas.mjs` sin nombre, para que entre en `recursos/nuevos.json`, y subi los dos archivos.
+
+Coordenadas: `x` crece a la derecha, `y` crece hacia abajo. Un pinguino mide 44 de alto y salta unos 110.
+
+```json
+{"n": "Mi mapa", "t": "selva", "w": 1600, "h": 1000, "a": 870, "espejo": 1,
+ "e": [
+  {"suelo":[-30,700,200,680,420,760,500,930],"r":5},
+  {"isla":[250,420,200,90]},
+  {"puente":[430,500,800,500,16]},
+  {"caja":[700,650,100,300],"x":"castillo","g":0}
+ ],
+ "o": [["cube_medium","wood",350,392]]
+}
+```
+
+| Campo | Que es |
+|---|---|
+| `n` | Titulo, sin acentos |
+| `t` | Tema de `recursos/temas.json`: selva, playa, glaciar, volcan, luna, otono, castillo, ciudad, ruinas, canon, fabrica |
+| `w`, `h` | Ancho de 1000 a 2600 y alto de 700 a 1400 |
+| `a` | Altura del agua, entre `h-220` y `h-90` |
+| `espejo` | Con 1 repite todo del otro lado. Una forma con `"solo":1` no se repite |
+| `e` | Formas del terreno, en orden: las ultimas se dibujan encima |
+| `o` | Objetos sueltos: `[figura, material, x, y, angulo, irrompible]` |
+| `s` | Lugares para aparecer `[x,y]`. Mejor no ponerlo: se buscan solos 8 lugares planos y separados |
+
+Formas:
+
+| Forma | Valores |
+|---|---|
+| `p` | Poligono: `x,y,x,y,...` |
+| `suelo` | Linea de arriba de izquierda a derecha; se rellena hasta el fondo o hasta `hasta` |
+| `techo` | Linea de abajo de un techo de cueva; se rellena hacia arriba |
+| `caja` | `x, y, ancho, alto` |
+| `isla` | `x, y, ancho, alto`: isla flotante con piso casi plano |
+| `puente` | `x1, y1, x2, y2, grosor`: tabla fina. Cae si se rompe lo que la sostiene |
+| `rampa` | `x1, y1, x2, y2`: triangulo |
+| `circulo` | `x, y, radio` |
+| `arco` | `x, y, radio, grosor`: medio aro hacia arriba |
+| `escalera` | `x, y, escalones, ancho, alto` (alto negativo sube) |
+| `casa` | `x, y de la base, ancho, pisos`: edificio hueco |
+
+Opciones de cada forma:
+
+| Opcion | Que hace |
+|---|---|
+| `m` | Material fisico: `wood`, `ice` (resbala), `stone`, `desert` |
+| `x` | Textura: un archivo de `recursos/texturas` sin `.webp`, o `wood`, `ice`, `stone`, `desert` |
+| `g` | Borde de arriba: `pasto`, `nieve`, `arena`, `hojas`, `ceniza`, `asfalto`, `musgo`, o 0 para no poner |
+| `r` | Irregularidad del borde, de 0 a 10 |
+| `u` | Con 1 no se rompe |
+| `f` | Con 1 es pared de fondo: se ve oscura y no choca |
+| `c` | Color `[rojo, verde, azul]`: negativo oscurece, positivo aclara |
+
+Figuras para `o`: `ball_small`, `ball_medium`, `cube_small` (26), `cube_medium` (52), `cube_large` (100), `triangle_small`, `triangle_medium`, `rectangle_medium` (100x52), `rectangle_large` (192x52), `plank_small`, `plank_medium`, `plank_large`. Materiales: `wood`, `ice`, `stone`, `metal`. La `x,y` es el centro: un `cube_medium` sobre un piso en `y=420` va en `y=392`.
+
+Consejos: que se pueda caminar o saltar entre las partes, que haya al menos 8 pisos planos de 60 de ancho, dejar 110 libres arriba de cada piso, y no poner bolas en pendientes.
+
+## Agregar un tema
+
+Se suma una entrada en `recursos/temas.json`:
+
+- `m` material fisico, `x` tres texturas (principal, segunda, puentes), `g` borde, `hie` 1 si todo resbala.
+- `liq`: textura (`agua`, `lava`, `barro`), color y color del fondo.
+- `cielo`: tres colores de arriba hacia abajo. `sol`: color o vacio. `estrellas`: 1 para cielo de noche.
+- `fondo`: capas de lejos a cerca `[figura, color, velocidad, alto]`. Las figuras estan en `FIG` de `src/Fondo.js`.
+- `clima`: `nieve`, `hojas`, `otono`, `brasas`, `polvo` o vacio. `amb`: sonido de fondo de uno de los cuatro temas originales.
+- `part`: colores de los pedazos que saltan. `o`: materiales de los objetos en mapas al azar. `tipos`: formas de mapa al azar que usa (`TIPO` en `src/Mapas.js`). Sin `tipos` no sale en los mapas al azar.
+
+Una textura nueva: imagen cuadrada que se repita sin cortes, 384x384, en `recursos/texturas/nombre.webp`, y su linea en `LICENCIA.md`.
+
+## Armas
+
+Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `n` nombre, `i` icono, `s` dibujo, `q` como la agarra, `t` tipo (`p` con potencia, `a` directo, `o` elige lugar), `m` municion, `so` sonido y `e` lo que hace. Dentro de `e`: `P` proyectil, `R` rayo de ese alcance, `X` golpe, `c` cantidad, `d` pausa entre tiros, `f` apertura en grados, `v` velocidad minima y maxima.
+
+`bum(dano, radio, empuje, crater minimo, crater maximo, opciones)` es una explosion. En un proyectil, `g` es cuanto pesa, `b` cuanto rebota, `k` como explota (`t` al tocar, `r` por tiempo, `b` cualquiera), `t` su duracion y `a` lo que pasa al explotar. `RG_ROTAS` son las armas en gris.
+
+`node tools/armas.mjs` revisa que todas tengan dibujo e icono.
+
+## Opciones de sala
+
+`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas y equipos. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal y lo unico que acepta la busqueda publica. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.

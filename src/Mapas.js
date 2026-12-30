@@ -129,7 +129,10 @@ export const MP_AZAR=(RE,s,z)=>{
   }
 };
 export const MP_NOM=(z,s=Math.random()*4294967295)=>'azar-'+(s>>>0).toString(36)+'-'+z;
+export const MP_LISTA=RE=>[...Object.keys(RE.m).map(k=>[k,RE.m[k].w,0]),...Object.keys(RE.d).map(k=>[k,RE.d[k].w,1])];
+const MD=new Map();
 export const MP_DE=(RE,n)=>{
+  if(Object.hasOwn(RE.d,n)){let m=MD.get(n);if(!m){const d=RE.d[n];MD.set(n,m=MP_ARMA(RE.t[d.t],d,MP_RN(d.w*31+d.h+n.length*7919)));}return m;}
   if(Object.hasOwn(RE.m,n))return RE.m[n];const c=/^azar-([0-9a-z]{1,7})-([123])$/.exec(n);if(!c)return null;
   let m=MEM.get(n);if(!m){m=MP_AZAR(RE,parseInt(c[1],36)>>>0,+c[2]);if(MEM.size>8)MEM.clear();MEM.set(n,m);}return m;
 };
