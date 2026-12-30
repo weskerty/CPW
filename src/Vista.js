@@ -126,7 +126,7 @@ export class Vista{
     for(const q in this.TI)if(q[0]==='F'&&!q.startsWith('F'+m.t)){TE.from(this.TI[q]).destroy(true);delete this.TI[q];}
     const D=c=>{const s=new SP(TE.from(c));return s;},k='F'+m.t;
     if(T.estrellas){const s=new TS({texture:TE.from(this.TI.estr??=FN.FN_ESTRELLAS()),width:100,height:100});s.nf=[0];this.fo.addChild(s);}
-    if(T.sol){const s=D(this.TI[k+'sol']??=FN.FN_SOL(T.sol));s.anchor.set(.5);s.blendMode='add';s.nf=[1];this.fo.addChild(s);}
+    if(T.sol){const s=D(this.TI[k+'sol']??=FN.FN_SOL(T.sol));s.anchor.set(.5);s.nf=[1];this.fo.addChild(s);}
     if(!T.estrellas&&m.t!=='volcan'){const s=new TS({texture:TE.from(this.TI.nube??=FN.FN_NUBES()),width:100,height:300});s.nf=[2];s.alpha=.85;s.tint=FN.FN_MEZ(T.cielo[2],'#ffffff',.6);this.fo.addChild(s);}
     T.fondo.forEach(([n,c,v,h],i)=>{const q=this.TI[k+i]??=FN.FN_CAPA(n,c,T.cielo[2],i),g=new CO(),t=new TS({texture:TE.from(q),width:100,height:FN.FN_H});g.addChild(t);if(q.fin){const r=new SP(TE.WHITE);r.tint=q.fin;g.addChild(r);}g.nf=[3,v,h];this.fo.addChild(g);});
   }
