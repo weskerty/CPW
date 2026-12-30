@@ -18,7 +18,7 @@ const GO=e=>{e.replaceChildren();return e;};
 const AVISA=t=>{const p=EL('p',{textContent:t});Q('#AV').append(p);setTimeout(()=>p.remove(),3600);while(Q('#AV').children.length>3)Q('#AV').firstChild.remove();};
 const GRITA=t=>{GO(Q('#GR')).append(EL('span',{textContent:t}));setTimeout(()=>{if(Q('#GR').textContent===t)GO(Q('#GR'));},1500);};
 const SO=(k,x,y,v,q=V)=>{const c=q.cam,w=innerWidth/2/c.z;so.toca(k,(v??1)*min(1,1.3-Math.abs(x-c.x)/(w*4)),(x-c.x)/w*.6);};
-V.so=(...a)=>PG.rp||SO(...a);
+V.so=(k,x,y,v)=>PG.rp||SO(k,x,y,v);
 const MD=new Mando(x=>{document.body.classList.toggle('md',x);PG.ay=performance.now()+12000;PG.mk=0;MASC();if(x&&PG.ab)NAVEGA(0,0);AYUDA();});
 const FZ=w=>{const e=AR[w].e[0],x=e.X?.x||e.P?.a?.find(a=>a.x)?.x;return min(1,(x?x[2]:120)/500);};
 const UI={

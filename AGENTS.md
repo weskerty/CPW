@@ -27,6 +27,8 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Reglas.js` | Numeros: armas, tiempos, vida, opciones de sala |
 | `src/Mapas.js` | Arma los mapas nuevos y los mapas al azar |
 | `src/Bot.js` | Los pinguinos de la practica |
+| `src/Editor.js` | El editor de mapas. Se baja solo cuando se abre |
+| `src/Repite.js` | La repeticion del mejor tiro y su video. Se baja solo cuando se abre |
 | `src/Vista.js` | Dibujo con PixiJS: terreno, pinguinos, efectos, camara |
 | `src/Fondo.js` | Cielos y paisajes de los temas nuevos, dibujados por codigo |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
@@ -88,6 +90,7 @@ La version de reglas sale de un hash de los archivos que lista `tools/lista.mjs`
 2. Escribi el mapa con las formas de abajo. `mapas/arco.json` es un buen ejemplo corto.
 3. Corre `node tools/mapas.mjs mi_mapa`. Dice `bien` o que falta corregir.
 4. Miralo en `tools/galeria.html?m=mi_mapa` y jugalo con `index.html?mapa=mi_mapa`.
+   Tambien se puede dibujar en el juego: Crear mapa, y en el menu Bajar archivo. Ese archivo ya tiene este formato y va tal cual en `mapas/`.
 5. Corre `node tools/mapas.mjs` sin nombre, para que entre en `recursos/nuevos.json`, y subi los dos archivos.
 
 Coordenadas: `x` crece a la derecha, `y` crece hacia abajo. Un pinguino mide 44 de alto y salta unos 110.
@@ -119,7 +122,7 @@ Formas:
 
 | Forma | Valores |
 |---|---|
-| `p` | Poligono: `x,y,x,y,...` |
+| `p` | Poligono: `x,y,x,y,...`. Los huecos van aparte en `q`, una lista de poligonos |
 | `suelo` | Linea de arriba de izquierda a derecha; se rellena hasta el fondo o hasta `hasta` |
 | `techo` | Linea de abajo de un techo de cueva; se rellena hacia arriba |
 | `caja` | `x, y, ancho, alto` |
@@ -179,3 +182,11 @@ Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `n` nombre, `i` icono, `
 ## Opciones de sala
 
 `cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas y equipos. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal y lo unico que acepta la busqueda publica. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
+
+## Mapas propios
+
+Los mapas hechos en el juego se guardan en el navegador (`localStorage`, clave `cpw_mm`). Viajan a los demas dentro del nombre del mapa: `mio-` y despues el JSON. `MP_VALE` en `src/Mapas.js` revisa todo lo que llega de otro jugador y descarta lo que no reconoce; si sumas un campo al formato, controlalo ahi. En una sala privada se eligen con Mapas: Propios, y usa los de quien creo la sala.
+
+## Repeticion del mejor tiro
+
+`Partida.graba` guarda una foto de la partida al empezar cada turno y las jugadas que siguen. Se queda con el turno que mas dano hizo. `Repite.js` vuelve a simular esas jugadas en otra copia de `Mundo`, asi que sale exacta sin grabar video durante la partida. `node tools/prueba.mjs sigue` controla que la repeticion de el mismo dano.

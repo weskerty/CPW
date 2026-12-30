@@ -135,7 +135,7 @@ export class Vista{
       if(f[0]===0){s.width=w;s.height=h;s.tilePosition.set(-L*.02*zz,0);}
       else if(f[0]===1){const z=max(w,h)*.62;s.width=s.height=z;s.position.set(w*.76-L*.02*zz,h*.2);}
       else if(f[0]===2){s.width=w;s.y=h*.02+(O0-O)*.04*zz;s.tilePosition.x=-L*.05*zz-this.t*5;}
-      else{const[t,r]=s.children,H=m.h*f[2]*1.5*zz,k=H/FN.FN_H,Y=(m.a-O0)*zz+(O0-O)*f[1]*zz;t.width=w;t.height=H-4*k;t.tileScale.set(k);t.tilePosition.y=-2*k;t.tilePosition.x=-L*f[1]*zz;t.y=Y-H+2;if(r){r.width=w;r.height=max(1,h-Y+4);r.y=Y;}}
+      else{const[t,r]=s.children,H=m.h*f[2]*1.5*zz,k=H/FN.FN_H,Y=(m.a-O0)*zz+(O0-O)*f[1]*zz;t.width=w;t.height=H-4*k;t.tileScale.set(k);t.tilePosition.y=-2*k;t.tilePosition.x=-L*f[1]*zz;t.y=Y-H+2;if(r){r.width=w;r.y=Y-4*k;r.height=max(1,h-r.y+4);}}
     }
   }
   clima(dt){
