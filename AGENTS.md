@@ -211,6 +211,14 @@ Cada partida normal usa solo 14 armas, en `S.k`: las sortea `RG_MOCHILA` con la 
 - `tools/armas.html?w=mina,kami` muestra cada arma en cinco momentos.
 - `tools/armasdib.py` agrega dibujos propios a la hoja `laminas/ar-2.webp`.
 
+## Objetos especiales
+
+`RG_RARO` y `RG_FORMAS`, en `src/Reglas.js`, son los objetos que cambian el juego: `barril` explota, `bidon` deja fuego, `cofre` suelta una caja con un arma, `resorte` hace saltar y `venti` empuja hacia arriba a pinguinos y proyectiles. `v` es cuanto aguantan (0 no se rompe) y `e` lo que hacen al romperse, con el mismo formato que las armas. El dano cuenta para quien lo rompio.
+
+- `SORTEA` reparte entre 2 y 9 por mapa con la semilla, en lugares planos. En los mapas propios (`mio-`) no reparte: ahi los pone quien arma el mapa.
+- En `mapas/*.json` se ponen como cualquier objeto, con material `raro`: `["barril","raro",x,y]`.
+- Para sumar uno: forma y reglas en `src/Reglas.js`, dibujo en `tools/objetos.py` (`python3 tools/objetos.py` los genera) y, si se mueve o empuja solo, su parte en `RAROS`, `SOPLA` o `CAMINA`.
+
 ## Puntos y final
 
 - Eliminar da 1 punto y ademas los que tenia el eliminado, hasta `RG_ROBO`. El que cae queda en 0, tambien si se elimina solo; si nadie lo empujo, esos puntos se pierden. Eliminar a un companero de equipo no da nada. El dano no da puntos.

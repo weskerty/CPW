@@ -3,7 +3,7 @@ import'../lib/pixi-csp.mjs';
 import{MU_FONDO}from'./Mundo.js';
 import*as FN from'./Fondo.js';
 import{Agua}from'./Agua.js';
-import{RG_ARMAS as AR,RG_R as PR,RG_VIDA,RG_ORD}from'./Reglas.js';
+import{RG_ARMAS as AR,RG_R as PR,RG_VIDA,RG_ORD,RG_FORMAS}from'./Reglas.js';
 const{Container:CO,Sprite:SP,Graphics:GF,Text:TX,Texture:TE,TilingSprite:TS,Rectangle:RC,Matrix:MX}=PX,{min,max,abs,sin,cos,PI,hypot,floor,atan2}=Math,RN=(a,b)=>a+Math.random()*(b-a),K=8;
 export const VS_COL=[0x3fa9ff,0xff5a4f,0x5fd13c,0xffc528,0xb56bff,0xff8a2b,0x2fd9c6,0xff7ac8];
 export const VS_CSS=VS_COL.map(c=>'#'+c.toString(16).padStart(6,'0'));
@@ -26,7 +26,7 @@ export async function VS_CARGA(av){
   let h=0;const T=17,U=()=>av?.(++h/T);
   const J=(k,u)=>VS_JS(u).then(d=>{VS_R[k]=d;U();});
   await Promise.all([J('rig','rig.json'),J('ropa','ropa.json'),J('mapas','mapas.json'),J('temas','temas.json'),J('nuevos','nuevos.json'),LA.pj.carga('pj',U),LA.ro.carga('ro',U),LA.ar.carga('ar',U),LA.fx.carga('fx',U)]);
-  VS_R.mapas.t=VS_R.temas;VS_R.mapas.d=VS_R.nuevos;
+  VS_R.mapas.t=VS_R.temas;VS_R.mapas.d=VS_R.nuevos;VS_R.mapas.f.raro=RG_FORMAS;
 }
 export const VS_RK=['head','chest','feet','cara'],VS_LR=s=>LA.ro.s[s]?LA.ro:LA.pj;
 const RO=(ro,k,i)=>{const n=VS_R.ropa[VS_RK[k]][ro?.[k]];return n?k===2?n+(i?'_r':'_l'):n:null;};
@@ -293,6 +293,7 @@ export class Vista{
       else if(k==='agua'){this.agua(a,b,c?14:6);so('agua',a,b,c?1:.6);}
       else if(k==='rompe'){const q={wood:'wood',ice:'ice',stone:'stone'}[c]||'metal';this.trozos(a,b,q,9,280);so(q+'_r',a,b);}
       else if(k==='tele'){this.P(F,'teleport_spinner',a,b,0,0,{v:.7,z:.4,an:42});this.P(F,'teleport_spinner',c,d,0,0,{v:.8,z:.5,an:38});so('tele',c,d);}
+      else if(k==='resorte'){so('salta',a,b);const o=S.o.find(o=>o.id===c),v=o&&this.ov.get(o);if(v)v.sa=this.t;}
       else if(k==='caja')so('caja',a,0,.7);
       else if(k==='toma'){so(b,d,f);this.num(d,f-20,b==='vida'?'+60':'+'+min(2,AR[c].m),b==='vida'?0x8dff6a:0xffffff,.9);if(b==='muni')this.icono(d,f-46,AR[c].i);for(let i=0;i<8;i++)this.P(F,'star_'+(1+i%2),d,f,RN(-140,140),RN(-200,0),{g:380,z:.6,v:.7,r:RN(-6,6)});}
       else if(k==='pega')so('pegote',a,b);
@@ -359,9 +360,11 @@ export class Vista{
     for(const[e,v]of this.tv)if(!Vv.has(e)){v.s.destroy({texture:true,textureSource:true});this.tv.delete(e);}
     const Ov=new Set(),O=(o,f)=>{Ov.add(o);let v=this.ov.get(o);if(!v)this.ov.set(o,v=f());return v;};
     for(const o of S.o){
-      const v=O(o,()=>{const s=new SP();s.anchor.set(.5);this.obj.addChild(s);return s;}),n=!o.V?1:o.v>o.V*.66?1:o.v>o.V*.33?2:3,q=this.en(o,k);
+      const v=O(o,()=>{const s=new SP();s.anchor.set(.5);s.scale.set(o.m==='raro'?1/3:1);this.obj.addChild(s);return s;}),n=!o.V?1:o.v>o.V*.66?1:o.v>o.V*.33?2:3,q=this.en(o,k);
       if(v.n!==n){v.n=n;const u=`recursos/objetos/${o.m}/${o.s}_${n}.webp`;PX.Assets.load(u).then(t=>{if(!v.destroyed&&v.n===n)v.texture=t;}).catch(()=>{});}
       v.position.set(q[0],q[1]);v.rotation=q[2];
+      if(o.s==='resorte'&&v.sa){const f=t-v.sa;v.scale.y=(1+(f<.6?sin(f*26)*(.6-f)*1.1:0))/3;if(f>.6)v.sa=0;}
+      if(o.s==='venti'&&abs(q[2])<.6&&Math.random()<dt*(this.baja?7:16))this.P(LA.fx,'wind_fx_'+(1+(Math.random()*6|0)),q[0]+RN(-26,26),q[1]-14,0,RN(-330,-240),{v:RN(.6,1),z:.8,a:.8,ro:-PI/2});
     }
     for(const o of S.c){const v=O(o,()=>{const c=new CO(),s=new SP(this.tt('caja'));s.anchor.set(.5);s.scale.set(.42);const u=new TX({text:o.k==='vida'?'+':'A',style:{fontFamily:'Luckiest Guy',fontSize:34,fill:o.k==='vida'?0x8dff6a:0xffe14a,stroke:{color:0x3a1440,width:6}}});u.anchor.set(.5);u.scale.set(.5);c.addChild(s,u);this.caj.addChild(c);return c;}),q=this.en(o,k);v.position.set(q[0],q[1]);v.rotation=sin(t*2+o.id)*.12;v.scale.set(1+sin(t*4+o.id)*.05);}
     for(const p of S.p){
@@ -383,6 +386,7 @@ export class Vista{
     for(const[o,v]of this.ov)if(!Ov.has(o)){v.destroy({children:true});this.ov.delete(o);}
     if(S.j.length)for(const j of S.j){if(j.b==null)continue;const q=this.en(j,k);if(j.st.ma&&Math.random()<dt*8)this.P(LA.fx,'star_'+(1+(Math.random()*2|0)),q[0]+cos(t*6)*22,q[1]-30+sin(t*6)*6,0,-14,{v:.5,z:.7});if(j.st.fz&&Math.random()<dt*9)this.P(LA.fx,'flame_1',q[0]+RN(-9,9),q[1]-16,0,-46,{v:.35,z:.4,an:24});if(j.st.fu&&Math.random()<dt*18)this.P(LA.fx,'flame_'+(1+(Math.random()*4|0)),q[0]+RN(-14,14),q[1]+RN(-10,18),0,-50,{v:.5,z:.6,an:24});if(j.st.ac&&Math.random()<dt*10)this.P(LA.fx,'acid_spit_1',q[0]+RN(-12,12),q[1],RN(-20,20),-40,{v:.5,z:.7,g:160});if(j.st.ga&&Math.random()<dt*14)this.P(LA.fx,'cat_claw_'+(1+(Math.random()*2|0)),q[0]+RN(-16,16),q[1]+RN(-26,10),0,0,{v:.25,z:1.5});if(j.st.pe&&Math.random()<dt*7)this.P(LA.fx,'chocolate_particle_1',q[0]+RN(-12,12),q[1]+18,0,10,{v:.6});}
     for(let i=this.ps.length-1;i>=0;i--){const p=this.ps[i],s=p.s;p.t+=dt;if(p.t>=p.v||s.destroyed){if(!s.destroyed){p.fin?.();s.destroy();}this.ps.splice(i,1);continue;}p.vy+=p.g*dt;s.x+=p.vx*dt;s.y+=p.vy*dt;s.rotation+=p.r*dt;const f=p.t/p.v;if(p.n>1)p.l.pon(s,p.k,p.an?p.t*p.an%p.n:f*p.n);s.scale.set(p.bz*(p.z+p.dz*f));s.alpha=p.a*(f>.6&&!p.q?(1-f)/.4:1);}
+    S.j.forEach((j,i)=>{const p=this.pg.get(i),v=j.b!=null&&j.st.pa;if(!v){if(p.pa)p.pa.visible=false;return;}if(!p.pa){p.pa=new SP();p.pa.anchor.set(.5,.95);p.pa.zIndex=99;p.c.addChild(p.pa);PX.Assets.load('recursos/iconos/umbrella.webp').then(t=>{if(!p.pa.destroyed)p.pa.texture=t;});}p.pa.visible=true;p.pa.position.set(8,2);p.pa.rotation=-.25+sin(t*3)*.12;p.pa.scale.set(.52);});
     const g=this.li;g.clear();for(let i=this.ry.length-1;i>=0;i--){const r=this.ry[i];r.t+=dt;const f=r.t/r.v;if(f>=1){this.ry.splice(i,1);continue;}if(r.k==='y')g.moveTo(r.x,r.y).lineTo(r.X,r.Y).stroke({color:r.c,width:r.w*(1-f*.6),alpha:1-f});else if(r.k==='o')g.circle(r.x,r.y,r.R*(.3+f*.7)).stroke({color:r.c,width:8*(1-f)+1,alpha:1-f});else g.circle(r.x,r.y,r.R*(.6+f*.4)).fill({color:r.c,alpha:.5*(1-f)});}
     if(this.wa.U)this.wa.t=this.wb.t=t;else{this.wa.tilePosition.x=t*26;this.wa.y=M.M.a-34+sin(t*1.3)*3;this.wb.tilePosition.x=-t*17;}
     this.corona(dt,k);this.camara(dt,k);this.A.render();

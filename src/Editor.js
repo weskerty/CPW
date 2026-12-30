@@ -52,7 +52,7 @@ export const ED_ABRE=({EL,AVISA,RE,so,d,prueba,cierra,guarda,mios,borra})=>{
     if(M.o.length>=40)return AVISA('Hasta 40 objetos');let Y=y;while(Y<M.a&&![-.85,-.4,0,.4,.85].some(q=>D(x+q*w,Y)))Y+=3;for(const[f,k,X,q]of M.o)if(abs(X-x)<(w+ANCHO(RE,[f,k]))*.8){const b=q-ALTO(RE,[f,k]);if(b>y-h&&b<Y)Y=b;}
     if(Y>=M.a)return AVISA('Ahi no hay donde apoyarlo');FOTO();M.o=[...M.o,[of,t,round(x),round(Y-h-1)],...(esp&&abs(M.w-2*x)>w*2.1?[[of,t,round(M.w-x),round(Y-h-1)]]:[])];so.toca('ropa',.5);LUG();
   };
-  const OMS=()=>['wood','stone','ice','metal'];
+  const OMS=()=>['wood','stone','ice','metal','raro'],OFS=()=>om===4?Object.keys(RE.f.raro):['cube_medium','cube_large','cube_small','ball_medium','rectangle_medium','plank_medium','triangle_medium'];
   const XY=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left-r.width/2)/z+cx,(e.clientY-r.top-r.height/2)/z+cy];};
   const DE=new Map();
   c.onpointerdown=e=>{e.preventDefault();c.setPointerCapture(e.pointerId);DE.set(e.pointerId,[e.clientX,e.clientY]);ex.hidden=true;if(DE.size>1){tr={m:1};PIDE();return;}if(e.button||he===6){tr={m:1};return;}tr=he===5?{o:1,x:e.clientX,y:e.clientY}:{l:[XY(e)]};PIDE();};
@@ -69,7 +69,7 @@ export const ED_ABRE=({EL,AVISA,RE,so,d,prueba,cierra,guarda,mios,borra})=>{
   const BARRA=()=>{
     const X=T().x,H=[['Suelo',X[0]],['Relleno',X[1]],['Tabla',X[2]],['Fondo',X[0]],['Borrar'],['Objetos'],['Mover']];
     ba.replaceChildren(EL('div',{},...H.map(([t,x],i)=>B(t,(he===i?'s ':'')+(i===3?'f':''),()=>{he=i;if(i===2)ta=min(ta,20);else if(i!==5&&ta<24)ta=44;BARRA();},x?{css:`background-image:url(recursos/texturas/${x}.webp)`}:{}))),
-      he===5?EL('div',{},...['cube_medium','cube_large','cube_small','ball_medium','rectangle_medium','plank_medium','triangle_medium'].map(k=>EL('button',{c:of===k?'s':'',title:k,onclick:()=>{of=k;so.toca('click',.6);BARRA();}},EL('img',{src:`recursos/objetos/${OMS()[om]}/${k}_1.webp`,alt:k}))),B(['Madera','Piedra','Hielo','Metal'][om],'',()=>{om=(om+1)%4;BARRA();})):
+      he===5?EL('div',{},...OFS().map(k=>EL('button',{c:of===k?'s':'',title:k,onclick:()=>{of=k;so.toca('click',.6);BARRA();}},EL('img',{src:`recursos/objetos/${OMS()[om]}/${k}_1.webp`,alt:k}))),B(['Madera','Piedra','Hielo','Metal','Especiales'][om],'',()=>{om=(om+1)%5;if(!OFS().includes(of))of=OFS()[0];BARRA();})):
       he<5?EL('div',{},EL('input',{type:'range',min:10,max:160,value:ta,'aria-label':'Grosor',oninput(){ta=+this.value;}}),B('Recta',rec?'s':'',()=>{rec^=1;BARRA();}),B('Espejo',esp?'s':'',()=>{esp^=1;BARRA();PIDE();})):EL('div',{},EL('span',{textContent:'Arrastra para mover. Con dos dedos o la rueda acercas.'}),B('Ver todo','',()=>{ENCAJA();PIDE();})));
   };
   const GUARDA=()=>{const d=SALE(),v=MP_VALE(RE,d);if(!v)return null;id=guarda(id,d);cam=0;return d;};

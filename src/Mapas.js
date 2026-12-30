@@ -136,7 +136,7 @@ export const MP_VALE=(RE,d)=>{
   if(!NU(d.w,1000,2600)||!NU(d.h,700,1400)||!NU(d.a,d.h-220,d.h-90)||!Array.isArray(d.e)||d.e.length>120||!Array.isArray(d.o)||d.o.length>40)return null;
   let z=0;const e=[],o=[];
   for(const q of d.e){const p=q?.p,i=T.x.indexOf(q?.x),h=q?.q||[];if(i<0||!Array.isArray(h)||h.length>60||[p,...h].some(p=>!Array.isArray(p)||p.length<6||p.length%2||(z+=p.length)>9000||!p.every(x=>NU(x,-700,3400))))return null;e.push({p,...(h.length?{q:h}:{}),x:q.x,m:[T.m,'stone',T.mp||'wood'][i],g:q.f||i>1?0:T.g,f:q.f?1:0});}
-  for(const q of d.o){if(!Array.isArray(q)||!['wood','ice','stone','metal'].includes(q[1])||!TI(RE.f[q[1]],q[0])||!NU(q[2],-100,2700)||!NU(q[3],-500,1500))return null;o.push(q.slice(0,4));}
+  for(const q of d.o){if(!Array.isArray(q)||!['wood','ice','stone','metal','raro'].includes(q[1])||!TI(RE.f[q[1]],q[0])||!NU(q[2],-100,2700)||!NU(q[3],-500,1500))return null;o.push(q.slice(0,4));}
   return{n:d.n,t:d.t,w:d.w,h:d.h,a:d.a,e,o};
 };
 export const MP_MIO=d=>'mio-'+JSON.stringify(d);

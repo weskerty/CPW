@@ -76,12 +76,21 @@ camb:{n:'Cambiazo',i:'explosionscroll',s:'pergamino',q:'small_object',t:'o',m:1,
 escu:{n:'Escudo',i:'shield',s:'escudo',q:'small_object',t:'u',m:1,so:'vida',li:1,d:'Aguanta 50 de dano. No gasta el tiro',e:[{U:'es',n:50}]},
 cura:{n:'Vendaje',i:'bandage',s:'venda',q:'small_object',t:'u',m:2,so:'vida',li:1,d:'Cura 40 y apaga el fuego. No gasta el tiro',e:[{U:'v',n:40}]},
 sush:{n:'Sushi picante',i:'spicysushi',s:'sushi',q:'small_object',t:'u',m:1,so:'vida',li:1,d:'Tu tiro de este turno pega la mitad mas. No gasta el tiro',e:[{U:'fz',n:1}]},
-pogo:{n:'Pogo',i:'pogostick',s:'pogo',q:'small_object',t:'u',m:2,so:'salta',li:1,d:'Saltas el doble y no te lastima caer. No gasta el tiro',e:[{U:'po',n:1}]}
+pogo:{n:'Pogo',i:'pogostick',s:'pogo',q:'small_object',t:'u',m:2,so:'salta',li:1,d:'Saltas el doble y no te lastima caer. No gasta el tiro',e:[{U:'po',n:1}]},
+aire:{n:'Bomba de aire y fuego',i:'fire_plasma',s:'ammo_fire_plasma',q:'small_object',t:'p',m:2,so:'lanza',d:'Revienta en catorce pedazos que rebotan prendidos',e:[{v:V,P:gra('ammo_fire_plasma',110,[bum(26,130,330,34,48,{st:'fu',so:'bum_g'}),{h:[{c:14,v:[230,560],f:350,P:gra('molotovshard',80,[bum(9,46,70,10,16,{st:'fu',fx:'fuego',so:'nada'})],{r:4,b:.65,tr:'chispa'})}]}])}]},
+mfue:{n:'Mina de fuego',i:'flamemine',s:'ammo_mfue',q:'small_object',t:'p',m:2,so:'lanza',d:'Queda pegada y levanta un incendio cuando pasa un rival',e:[{v:VC,P:gra('ammo_mfue',9e3,[bum(20,110,300,0,0,{st:'fu',fx:'fuego',so:'fuego'}),{h:[{c:8,v:[120,340],f:160,P:FU}]}],{b:0,pe:1,mi:{r:64,e:70}})}]},
+burr:{n:'Burrito picante',i:'burrito',s:'burrito',q:'small_object',t:'a',m:2,so:'gas',du:1.6,d:'Salis disparado para atras y dejas una nube que lastima',e:[{re:480,al:260},{c:5,f:36,z:1,v:[70,210],P:GA}]},
+para:{n:'Paraguas',i:'umbrella',s:'paraguas',q:'small_object',t:'u',m:2,so:'viento',du:1,li:1,d:'Caes flotando hasta tu proximo turno, sin golpe. No gasta el tiro',e:[{U:'pa',n:1}]}
 };
+export const RG_FORMAS=Object.fromEntries(Object.entries({barril:[18,26],bidon:[15,20],cofre:[21,17],resorte:[30,12],venti:[24,14]}).map(([k,[x,y]])=>[k,{d:[k==='resorte'||k==='venti'?40:18,1,k==='resorte'?.7:.1],p:[[-x,-y,x,-y,x,y,-x,y]]}]));
+export const RG_RARO={
+barril:{v:14,q:'metal',e:[{w:5,l:0,f:0,X:bum(46,165,460,58,76,{so:'bum_g'})}]},
+bidon:{v:9,q:'metal',e:[{w:4,l:0,f:0,X:bum(16,90,250,0,0,{st:'fu',fx:'fuego',so:'fuego'})},{c:7,v:[140,340],f:170,P:FU}]},
+cofre:{v:16,q:'wood',ca:1},resorte:{v:0,q:'metal'},venti:{v:0,q:'metal'}};
 export const RG_LISTA=Object.keys(RG_ARMAS);
 export const RG_SON=l=>[...new Set(['bum',...l.flatMap(w=>[...JSON.stringify(RG_ARMAS[w]).matchAll(/"so":"(\w+)"/g)].map(x=>x[1]))])];
 export const RG_ROBO=5,RG_FU=420,RG_ORD=(a,b)=>b.pu-a.pu||b.dn-a.dn;
-const GRUPO=[[1,['doom','mega','vaci','orbi','bomb','kami','napa','riel']],[1,['tele','gtel','muro','hong','camb']],[4,['pist','esco','fran','mini','saco','llam','beng','impa','vien','esba','lase','mlas','mang','trab','rayo','espe','guad','conf']],[4,null],[2,RG_LISTA.filter(w=>RG_ARMAS[w].li)]];
+const GRUPO=[[1,['doom','mega','vaci','orbi','bomb','kami','napa','riel']],[1,['tele','gtel','muro','hong','camb','burr']],[4,['pist','esco','fran','mini','saco','llam','beng','impa','vien','esba','lase','mlas','mang','trab','rayo','espe','guad','conf']],[4,null],[2,RG_LISTA.filter(w=>RG_ARMAS[w].li)]];
 GRUPO[3][1]=RG_LISTA.filter(w=>!['nuke','puno'].includes(w)&&!GRUPO.some(([,l])=>l?.includes(w)));
 export const RG_MOCHILA=RN=>{const r=['nuke','puno'];for(const[n,l]of GRUPO){const q=l.slice();for(let i=0;i<n;i++)r.push(...q.splice(Math.floor(RN()*q.length),1));}return RG_LISTA.filter(w=>r.includes(w));};
-export const RG_UNA=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&!['tele','gtel','muro','hong','camb'].includes(w)&&!RG_ARMAS[w].li);
+export const RG_UNA=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&!['tele','gtel','muro','hong','camb','burr'].includes(w)&&!RG_ARMAS[w].li);

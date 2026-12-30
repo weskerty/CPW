@@ -118,7 +118,7 @@ label{display:flex;gap:10px;align-items:center;margin-top:9px}label input[type=r
 #FI h2{font:400 clamp(28px,7vw,54px)/1 'Luckiest Guy';-webkit-text-stroke:9px #0a3a70;paint-order:stroke;color:#ffd23f}
 #FI .ba{display:flex;justify-content:center;gap:4px}#FI canvas{display:block;width:min(270px,58vw);height:min(250px,34vh);transition:.5s}#FI .ba>:not(:only-child) canvas{width:min(170px,24vw);height:min(190px,26vh)}#FI .ba b{display:inline-block;background:var(--c);border-radius:10px;padding:1px 12px;margin:0 0 6px}
 #FI.ch canvas,#FI.ch .ba>:not(:only-child) canvas{width:78px;height:72px}#FI.ch h2{font-size:24px}#FI.ch p,#FI.ch .ba b{display:none}
-#HJ .rey:before{content:'\1F451';position:absolute;left:-13px;top:-9px;font-size:15px;transform:rotate(-20deg);animation:co 1.4s infinite;z-index:1}@keyframes co{50%{transform:rotate(12deg) scale(1.25)}}
+#HJ .rey:before{content:'\1F451';position:absolute;left:9px;top:-8px;font-size:13px;transform:rotate(-12deg);animation:co 1.4s infinite;z-index:1}@keyframes co{50%{transform:rotate(12deg) scale(1.25)}}
 #FI p{display:inline-block;background:#0b2c55cc;border-radius:12px;padding:4px 14px;font-size:15px}
 #HJ small{font-weight:500;font-size:11px;opacity:.9}
 #MM h1{font-size:clamp(34px,min(9vw,8.2vh),78px)}
@@ -141,7 +141,7 @@ input[type=checkbox]{width:26px;height:26px;accent-color:var(--ve)}
 #HJ.ab{z-index:2}#HJ.ab li{padding:1px 7px;font-size:12px;background:#0b3f79f0}
 #HJ:not(.ab){left:calc(8px + var(--sl));width:calc(50vw - 60px - var(--sl));display:flex;gap:3px}
 #HJ:not(.ab) li{flex:0 1 38px;min-width:0;height:36px;padding:0;border:2px solid var(--c);background:#0b3f79c0;overflow:hidden;display:block}
-#HJ:not(.ab) li.y{border-color:#fff}#HJ:not(.ab) .rey{overflow:visible}#HJ:not(.ab) .rey:before{left:-6px;top:-13px}
+#HJ:not(.ab) li.y{border-color:#fff}#HJ:not(.ab) .rey{overflow:visible}#HJ:not(.ab) .rey:before{left:2px;top:-11px}
 #HJ:not(.ab) li.t{outline:0;flex:1 0 82px;max-width:128px;background:linear-gradient(90deg,var(--c),#0b3f79cc)}
 #HJ:not(.ab) canvas{width:26px;height:26px;display:block;margin:0 auto}
 #HJ:not(.ab) li.t canvas{margin:0}
