@@ -8,7 +8,7 @@ import{LO1}from'./Local.js';
 import{VZ1}from'../lib/Voz.js';
 import{PU_CADA}from'../lib/Pulso.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='cpw3';
-export const PA_VR='83643e07';
+export const PA_VR='dev';
 export const PA_COD=RD_C,PA_PU=RD_PU;
 export class Partida{
   constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:RG_C0,bf:new Map(),ot:new Map(),mu:new Set(),vr:o.vr||PA_VR});
