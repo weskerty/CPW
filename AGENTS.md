@@ -200,10 +200,23 @@ Comportamientos de un proyectil, todos en `PROY`: `D` taladra, `H` persigue, `ca
 
 Agrega las armas siempre al final de `RG_ARMAS`: las salas y las jugadas guardadas usan el numero de orden. Que haga algo que ninguna otra hace; otra igual con otro dano no suma.
 
+Sonido: `so` suena al disparar, y en `bum` al explotar. `du` lo corta a esos segundos, para que una rafaga suene lo que dura; `so` dentro de `e` suena en cada tiro. `RG_SON` junta los sonidos de un arma y se bajan al empezar la partida, asi ninguno sale tarde.
+
+`le` en un rayo suma dano con la distancia, hasta ese tope.
+
+Cada partida normal usa solo 14 armas, en `S.k`: las sortea `RG_MOCHILA` con la semilla, por grupos de `GRUPO`. La bazuca y el pinazo estan siempre, con una de las enormes, una de moverse, cuatro directas, cuatro de tirar y dos ayudas. Un arma directa, enorme o de moverse nueva hay que sumarla a su grupo; las demas entran solas en el de tirar. Las cajas pueden dar cualquiera.
+
 - `node tools/armas.mjs` revisa que todas tengan dibujo e icono.
 - `node tools/dano.mjs todas 12` hace jugar a los bots con cada arma y mide el dano por tiro. `node tools/dano.mjs mina,kami 12` mide solo esas. Hoy la bazuca da unos 20, las de 2 o 3 tiros entre 15 y 45, y las de uno solo hasta 70. Las de cerca y las ayudas dan poco porque los bots tiran de lejos.
 - `tools/armas.html?w=mina,kami` muestra cada arma en cinco momentos.
 - `tools/armasdib.py` agrega dibujos propios a la hoja `laminas/ar-2.webp`.
+
+## Puntos y final
+
+- Eliminar da 1 punto y ademas los que tenia el eliminado, hasta `RG_ROBO`. El que cae queda en 0, tambien si se elimina solo; si nadie lo empujo, esos puntos se pierden. Eliminar a un companero de equipo no da nada. El dano no da puntos.
+- `RG_ORD` ordena: primero puntos y despues dano. La corona la lleva el primero, si tiene al menos un punto.
+- La fase `final` dura 20 segundos. Si hay empate en el primer puesto (`EMPATE`) va con `tu.em` en 1: es el desempate, las bajas cuentan y las armas gastan. Al terminar decide `GANA` y quedan 7 segundos mostrando al ganador. Sin empate el ganador sale enseguida y nada cuenta.
+- Fuera del mapa: hacia arriba se vuelve a caer, y a `RG_FU` pixeles del costado se pierde (`fuera`).
 
 ## Opciones de sala
 
@@ -232,7 +245,7 @@ Los mapas hechos en el juego se guardan en el navegador (`localStorage`, clave `
 
 Si cambia la fisica o un arma, una jugada vieja puede dar otra cosa. Por eso se guarda la huella final: al abrirla se simula entera y, si no coincide, avisa. Si ya no se puede leer, tambien avisa. `node tools/prueba.mjs sigue` controla que la repeticion de la misma huella.
 
-El archivo que se baja es JSON, `{"cpw":1,"l":[...]}`. Puede venir de cualquiera, asi que pasa por `JLEE` y `RV_JUGADA`.
+No se exporta ni se abre como archivo: Bajar abre la repeticion, graba y baja el video. Al abrirla igual pasa por `RV_JUGADA`.
 
 ## Aviso de partida encontrada
 

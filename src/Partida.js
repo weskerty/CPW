@@ -1,5 +1,5 @@
 import{Mundo,MU_COMPRIME,MU_ABRE,MU_LISTO}from'./Mundo.js';
-import{RG_ARMAS as AR,RG_MAX,RG_CF,RG_C0}from'./Reglas.js';
+import{RG_ARMAS as AR,RG_MAX,RG_CF,RG_C0,RG_ORD}from'./Reglas.js';
 import{MP_DE,MP_NOM,MP_LISTA}from'./Mapas.js';
 import{Bot,BO_N}from'./Bot.js';
 import{RV_I,RV_EV,RV_TRAMO,RV_FOTO,RV_MUNDO}from'./Revisa.js';
@@ -21,7 +21,7 @@ export class Partida{
   get libre(){const S=this.M?.S,j=S?.j[this.mi];return!!j&&(S.tu.f==='libre'||S.tu.f==='final'&&S.tu.q>30)&&j.b!=null;}
   get apto(){return this.miTurno?!this.M.S.tu.d:this.libre;}
   va(i){const j=this.M.S.j[i],t=this.M.TL?j?.a||0:j?.bot?this.bot.ap:this.ap.get(j?.id)||0,k='s'+i;let v=this[k]??t,d=((t-v+54000)%36000+36000)%36000-18000;return this[k]=v+d*.25;}
-  orden(){return this.M.S.j.map((j,i)=>i).filter(i=>!this.M.S.j[i].out).sort((a,b)=>this.M.S.j[b].pu-this.M.S.j[a].pu||a-b);}
+  orden(){return this.M.S.j.map((j,i)=>i).filter(i=>!this.M.S.j[i].out).sort((a,b)=>RG_ORD(this.M.S.j[a],this.M.S.j[b])||a-b);}
   yo(){return{id:this.id,n:this.o.nombre(),ro:this.o.ropa()};}
   mapa(n){const c=this.pra?0:this.cf[5];if(!this.red&&MP_DE(this.o.mapas(),this.o.mp||''))return this.o.mp;if(c===4){const l=this.jefe()===this.id?this.o.mios():[],u=this.M?.S.m||'',q=l.filter(x=>x!==u&&!this.mapas.includes(x));if(l.length){const m=(q.length?q:l)[0];this.mapas=[...(q.length?this.mapas:[]),m];return m;}if(u.startsWith('mio-'))return u;}if(c===1||c===4||!c&&Math.random()<.34)return MP_NOM(n<3?Math.random()<.6?1:2:n<6?2:3);const l=MP_LISTA(this.o.mapas()).filter(([,w,z])=>(n>4?w>=1600:n<3?w<=2000:1)&&(c<2||c===2+z)).map(x=>x[0]),q=l.filter(k=>!this.mapas.includes(k));if(!l.length)return MP_NOM(2);const m=(q.length?q:l)[Math.random()*(q.length||l.length)|0];this.mapas.push(m);if(this.mapas.length>6)this.mapas.shift();return m;}
   async crea(js,mp,cf=this.cf){await MU_LISTO;this.monta(new Mundo(this.o.mapas(),{m:mp||this.mapa(js.length),r:Math.random()*4294967295,j:js,cf:cf.slice()}));}
@@ -75,10 +75,10 @@ export class Partida{
   }
   graba(e,i){
     const M=this.M,r=this.rec,k=e[0];
-    if(k==='tiro'&&r)r.i=i;else if(k==='dano'&&r&&r.i===i&&e[1]!==i&&!(M.S.cf[6]&&M.S.j[e[1]].eq===M.S.j[i]?.eq)){r.d+=e[2];r.da+=e[2];}else if(k==='muere'&&r&&r.i>=0&&e[5]===r.i&&e[1]!==r.i){r.d+=40;r.el++;}
-    else if(k==='sigue'||k==='final'){
+    if(k==='tiro'&&r)r.i=i;else if(k==='dano'&&r&&r.i===i&&e[1]!==i&&!(M.S.cf[6]&&M.S.j[e[1]].eq===M.S.j[i]?.eq)){r.d+=e[2];r.da+=e[2];}else if(k==='muere'&&r&&r.i>=0&&e[5]===r.i&&e[1]!==r.i){r.d+=30+e[6]*25;r.el++;}
+    else if(k==='sigue'||k==='final'||k==='empate'){
       if(r&&r.i===this.mi&&r.d>(this.me?.d||0)){const t=r.l.findIndex(x=>x[1]?.some(v=>v[0]==='f'));if(t>=0){this.me={...r,t,k:this.pk,h:M.huella(),w:r.l[t][1].find(v=>v[0]==='f')[1]};this.o.jugada?.(this.me);}}
-      this.rec=k==='final'?null:{f:this.fo.get(M.S.t)||M.foto(),l:[],d:0,da:0,el:0,i:-1};
+      this.rec=k!=='sigue'?null:{f:this.fo.get(M.S.t)||M.foto(),l:[],d:0,da:0,el:0,i:-1};
     }
   }
   async otra(){

@@ -9,10 +9,11 @@ export class Sonido{
   }
   vol(v,m){this.v=v;this.m=m;localStorage.cpw_v=v;localStorage.cpw_m=m;if(this.c){this.g.gain.value=v;this.h.gain.cancelScheduledValues(0);this.h.gain.value=m;}}
   buf(k){return this.b[k]??=fetch(`recursos/sonidos/${k}.mp3`).then(r=>r.arrayBuffer()).then(a=>this.c.decodeAudioData(a)).catch(()=>this.b[k]=null);}
-  async toca(k,v=1,pan=0,of){
+  async carga(l){for(const k of l)for(let i=0;i<(this.c&&this.n[k]||0);i++)await this.buf(k+i);}
+  async toca(k,v=1,pan=0,of,du){
     const n=this.n[k];if(!n||!this.c||!this.v||document.hidden)return;const t=performance.now();if(t-(this.u[k]||0)<45)return;this.u[k]=t;
-    const b=await this.buf(k+(Math.random()*n|0)),d=(performance.now()-t)/1000;if(!b||of==null&&d>.9)return;
-    const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;if(of==null)s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start(0,min(b.duration,max(0,of==null?0:of+d)));return s;
+    const b=await this.buf(k+(Math.random()*n|0)),d=(performance.now()-t)/1000;if(!b||of==null&&d>(du==null?.9:3))return;
+    const s=this.c.createBufferSource(),g=this.c.createGain(),p=this.c.createStereoPanner();s.buffer=b;if(of==null)s.playbackRate.value=.95+Math.random()*.1;g.gain.value=v;p.pan.value=max(-.8,min(.8,pan));s.connect(g).connect(p).connect(this.g);s.start(0,min(b.duration,max(0,of==null?0:of+d)));if(du){const e=this.c.currentTime+max(.4,du-d);s.loop=b.duration<du;g.gain.setValueAtTime(v,e-.15);g.gain.linearRampToValueAtTime(0,e);s.stop(e);}return s;
   }
   pista(q,k,v){const p=this.l[q];if(p?.k===k)return;p?.a?.pause();p?.g?.disconnect();delete this.l[q];if(!k)return;this.l[q]={k,v};if(this.c)this.pon(q);}
   pon(q){const p=this.l[q],a=p.a=new Audio(`recursos/sonidos/${p.k}${Math.random()*(this.n[p.k]||1)|0}.mp3`);a.loop=true;p.g=this.c.createGain();p.g.gain.value=p.v;this.c.createMediaElementSource(a).connect(p.g).connect(this.h);a.play().catch(()=>{});}
