@@ -39,15 +39,15 @@ export const MP_ARMA=(T,d,rn=MP_RN(1))=>{
     const k=Object.keys(FORMAS).find(k=>e[k]);if(!k)throw new Error('Error Forma '+JSON.stringify(e).slice(0,60));
     const p=RUGOSO(FORMAS[k](e[k],e,m,rn),e.r||0,rn).map(round),t=k==='puente';
     const i=e.x??(t?T.x[2]??T.x[1]:T.x[0]);
-    const q={p,m:e.m??(t?T.mp??'wood':T.m),x:i,g:e.g??(e.f||t?0:T.g),f:e.f?1:0,u:e.u?1:0,o:e.o??1,c:e.c??(e.f?[-60,-60,-60]:[0,0,0])};m.e.push(q);
-    if(d.espejo&&!e.solo){const r=[];for(let j=p.length-2;j>=0;j-=2)r.push(d.w-p[j],p[j+1]);m.e.push({...q,p:r});}
+    const q={p,m:e.m??(t?T.mp??'wood':T.m),x:i,g:e.g??(e.f||t?0:T.g),f:e.f?1:0,u:e.u?1:0,o:e.o??1,c:e.c??(e.f?[-60,-60,-60]:[0,0,0]),...(e.q?{q:e.q}:{})};m.e.push(q);
+    if(d.espejo&&!e.solo){const V=p=>{const r=[];for(let j=p.length-2;j>=0;j-=2)r.push(d.w-p[j],p[j+1]);return r;};m.e.push({...q,p:V(p),...(e.q?{q:e.q.map(V)}:{})});}
   };
   d.e.forEach(PON);
   for(const[f,t,x,y,g,u]of d.o||[]){m.o.push([x,y,g||0,f,t,u?1:0]);if(d.espejo)m.o.push([d.w-x,y,-(g||0),f,t,u?1:0]);}
   m.s=d.s?d.s.flatMap(s=>d.espejo?[s,[d.w-s[0],s[1]]]:[s]):MP_NACE(m);
   return m;
 };
-const SOL=m=>{const L=m.e.filter(e=>!e.f).map(e=>[e.p,BOX(e.p)]);return(x,y)=>L.some(([p,b])=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]&&DENTRO(p,x,y));};
+const SOL=m=>{const L=m.e.filter(e=>!e.f).map(e=>[e.p,BOX(e.p),e.q||[]]);return(x,y)=>L.some(([p,b,q])=>x>=b[0]&&x<=b[2]&&y>=b[1]&&y<=b[3]&&DENTRO(p,x,y)&&!q.some(h=>DENTRO(h,x,y)));};
 const PISOS=(m,S)=>{
   const c=[],D=[0,2250,4500,6750,9000,11250,13500,15750,18000,20250,22500,24750,27000,29250,31500,33750];
   for(let x=66;x<=m.w-66;x+=22){let v=S(x,-20);for(let y=-12;y<m.a-46;y+=8){const s=S(x,y);if(s&&!v){
@@ -130,9 +130,19 @@ export const MP_AZAR=(RE,s,z)=>{
 };
 export const MP_NOM=(z,s=Math.random()*4294967295)=>'azar-'+(s>>>0).toString(36)+'-'+z;
 export const MP_LISTA=RE=>[...Object.keys(RE.m).map(k=>[k,RE.m[k].w,0]),...Object.keys(RE.d).map(k=>[k,RE.d[k].w,1])];
-const MD=new Map();
+const MD=new Map(),NU=(x,a,b)=>Number.isInteger(x)&&x>=a&&x<=b,TI=Object.hasOwn;
+export const MP_VALE=(RE,d)=>{
+  const T=d&&typeof d.t==='string'&&TI(RE.t,d.t)&&RE.t[d.t];if(!T?.x||typeof d.n!=='string'||!/^[ -;=?-~]{1,24}$/.test(d.n))return null;
+  if(!NU(d.w,1000,2600)||!NU(d.h,700,1400)||!NU(d.a,d.h-220,d.h-90)||!Array.isArray(d.e)||d.e.length>120||!Array.isArray(d.o)||d.o.length>40)return null;
+  let z=0;const e=[],o=[];
+  for(const q of d.e){const p=q?.p,i=T.x.indexOf(q?.x),h=q?.q||[];if(i<0||!Array.isArray(h)||h.length>60||[p,...h].some(p=>!Array.isArray(p)||p.length<6||p.length%2||(z+=p.length)>9000||!p.every(x=>NU(x,-700,3400))))return null;e.push({p,...(h.length?{q:h}:{}),x:q.x,m:[T.m,'stone',T.mp||'wood'][i],g:q.f||i>1?0:T.g,f:q.f?1:0});}
+  for(const q of d.o){if(!Array.isArray(q)||!['wood','ice','stone','metal'].includes(q[1])||!TI(RE.f[q[1]],q[0])||!NU(q[2],-100,2700)||!NU(q[3],-500,1500))return null;o.push(q.slice(0,4));}
+  return{n:d.n,t:d.t,w:d.w,h:d.h,a:d.a,e,o};
+};
+export const MP_MIO=d=>'mio-'+JSON.stringify(d);
+const MIO=(RE,n)=>{try{const d=n.length<6e4&&MP_VALE(RE,JSON.parse(n.slice(4))),m=d&&MP_ARMA(RE.t[d.t],d);return m&&m.s.length>3?m:null;}catch(e){return null;}};
 export const MP_DE=(RE,n)=>{
   if(Object.hasOwn(RE.d,n)){let m=MD.get(n);if(!m){const d=RE.d[n];MD.set(n,m=MP_ARMA(RE.t[d.t],d,MP_RN(d.w*31+d.h+n.length*7919)));}return m;}
-  if(Object.hasOwn(RE.m,n))return RE.m[n];const c=/^azar-([0-9a-z]{1,7})-([123])$/.exec(n);if(!c)return null;
-  let m=MEM.get(n);if(!m){m=MP_AZAR(RE,parseInt(c[1],36)>>>0,+c[2]);if(MEM.size>8)MEM.clear();MEM.set(n,m);}return m;
+  if(Object.hasOwn(RE.m,n))return RE.m[n];const c=/^azar-([0-9a-z]{1,7})-([123])$/.exec(n);if(!c&&!n.startsWith('mio-'))return null;
+  let m=MEM.get(n);if(!m){m=c?MP_AZAR(RE,parseInt(c[1],36)>>>0,+c[2]):MIO(RE,n);if(!m)return null;if(MEM.size>8)MEM.clear();MEM.set(n,m);}return m;
 };

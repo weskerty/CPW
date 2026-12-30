@@ -5,6 +5,7 @@ import {RG_ARMAS as AR,RG_LISTA,RG_ROTAS,RG_MAX,RG_VIDA,RG_G,RG_R as PR,RG_TURNO
 import{MP_DE}from'./Mapas.js';
 const{abs,max,min,sqrt,floor,round,imul}=Math,PI2=6.283185307179586,K=8;
 const GT=1,GO=2,GP=4,GM=8,GC=16,GR=(a,b)=>(a<<16)|b,TODO=GT|GO|GP|GC;
+export const MU_CL=CL;
 export const MU_LISTO=RP.init({});
 export const MU_SEN=g=>{
   g=((g%36000)+36000)%36000;let s=1;
@@ -30,7 +31,7 @@ const CORTA=(ps,c)=>{
   return r;
 };
 export const MU_FONDO=m=>{
-  const E=(e,k,t)=>k.AddPath(PT(e.p.map(x=>round(x*K))),t,true),r=[];
+  const E=(e,k,t)=>{for(const p of[e.p,...e.q||[]])k.AddPath(PT(p.map(x=>round(x*K))),t,true);},r=[];
   m.e.forEach((e,i)=>{
     if(!e.f)return;const k=new CL.Clipper(),s=[],a=[],b=[];E(e,k,CL.PolyType.ptSubject);for(const o of m.e)if(!o.f)E(o,k,CL.PolyType.ptClip);
     k.Execute(CL.ClipType.ctDifference,s,CL.PolyFillType.pftNonZero,CL.PolyFillType.pftNonZero);
@@ -57,7 +58,7 @@ export class Mundo{
     this.M=MP_DE(RE,o.m);this.W=new RP.World({x:0,y:RG_G});
     this.S={t:0,r:o.r>>>0,m:o.m,j:[],p:[],o:[],e:[],c:[],q:[],n:1,cf:o.cf||RG_C0.slice(),a:this.M.a,aO:this.M.a,tu:{i:-1,f:'ini',q:180,d:0,w:'',h:0,ron:1,R:o.cf?.[1]?0:RG_RONDAS(o.j.length),L:o.cf?.[1]?o.cf[1]*3600+180:0}};
     this.CF();
-    this.M.e.forEach((e,i)=>{if(e.f)return;const p=CORTA([[e.p.map(x=>round(x*K))]]);if(p.length)this.TE({o:i,p,q:[],m:e.m,u:e.u?1:0});});
+    this.M.e.forEach((e,i)=>{if(e.f)return;const p=CORTA([[e.p,...e.q||[]].map(p=>p.map(x=>round(x*K)))]);if(p.length)this.TE({o:i,p,q:[],m:e.m,u:e.u?1:0});});
     this.S.e.forEach(e=>{if(e.p.length===1&&abs(AREA(e.p[0][0]))/K/K<45000&&this.APOYO(e,e.p[0]))e.ap=1;});
     this.M.o.forEach(a=>this.OB(a));
     this.W.step();
