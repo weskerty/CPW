@@ -106,6 +106,7 @@ label{display:flex;gap:10px;align-items:center;margin-top:9px}label input[type=r
 .ge .s{background:linear-gradient(#e9f8ff,#a9dcfb);border:2px solid var(--c);color:#0a3f78;text-shadow:none}
 .ge .li{color:inherit;font-family:inherit;cursor:pointer}.ge .li:active{transform:scale(.96)}.ge .li:before{content:'+';font-size:30px;line-height:1}
 .ge canvas{width:70px;height:70px}.ge span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ju{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}.ju button{background:#0b3f79aa;border:2px solid #0a3f78;border-radius:10px;padding:9px 8px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}.ju .m{background:#7a2430cc;border-color:#5a0f1c;opacity:.85}
 .ti{display:grid;grid-template-columns:auto 1fr;gap:7px 10px;align-items:center;margin-top:10px;font-size:14px;font-weight:600;text-align:left}
 .ti div{display:flex;flex-wrap:wrap;gap:5px}.ti button{background:#0b3f79aa;border:2px solid #0a3f78;border-radius:10px;padding:5px 9px;min-width:38px}
 .ti button.s{background:linear-gradient(#b5ee6c,#6cc429);border-color:#2b6306}.ti button:disabled:not(.s){opacity:.45}

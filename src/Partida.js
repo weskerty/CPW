@@ -8,7 +8,7 @@ const{floor,min,max,abs}=Math,TZ=12000,JU='cpw3';
 export const PA_VR='dev';
 export const PA_COD=RD_C,PA_PU=RD_PU;
 export class Partida{
-  constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:[0,0],bf:new Map(),ot:new Map(),vr:o.vr||PA_VR});
+  constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:[0,0],bf:new Map(),ot:new Map(),mu:new Set(),vr:o.vr||PA_VR});
     this.V.arma=(j,i)=>i===this.mi?this.man.w:this.M.S.tu.f==='final'?j.w||'nuke':this.ar.get(j.id)||(j.bot?this.bot.w:'')||'';this.V.aim=i=>i===this.mi?this.man.a:this.va(i);
     this.V.puesto=i=>{const l=this.orden();return i==null?l[0]:l.indexOf(i);};this.V.habla=p=>this.vz?this.vz.habla(p===this.id?'':p):false;
     setInterval(()=>this.late(),500);setInterval(()=>{if(document.hidden)this.avanza((performance.now()-this.ult)/1000,1);},200);
@@ -125,7 +125,7 @@ export class Partida{
     }
     else if(d.k==='h'){if(d.e===this.ep&&this.g)this.anota(p,d.t,d.h);}
     else if(d.k==='r'){if(this.g&&d.e===this.ep)p===this.quien()?this.envia():this.envia(p,0);}
-    else if(d.k==='c'||d.k==='m'){const t=performance.now();if(s&&t-s.l<350)return;if(s)s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else this.UI.gesto(p,String(d.x||''));}
+    else if(d.k==='c'||d.k==='m'){if(this.mu.has(p))return;const t=performance.now();if(s&&t-s.l<350)return;if(s)s.l=t;if(d.k==='c')this.UI.dijo(p,this.nom(p),String(d.x||'').slice(0,160));else this.UI.gesto(p,String(d.x||''));}
     else if(d.k==='g')this.UI.gallina(p,!!d.x);
   }
   mete(p){
@@ -186,7 +186,8 @@ export class Partida{
   }
   soy(){const y=this.red?.yo;if(!y||this.id===y)return;const j=this.M?.S.j.find(j=>j.id===this.id);if(j&&this.pra)j.id=y;this.id=y;}
   muda(t){if(this.ln)this.UI.aviso(t+': buscando otra partida');this.ln=false;this.red?.jugar();}
-  sal_(){this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.g=0;this.id='yo';this.pen=[];this.cu=0;}
+  sal_(){this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.mu.clear();this.g=0;this.id='yo';this.pen=[];this.cu=0;}
+  calla(p){for(const s of[this.mu,this.vz?.MU])if(s)s.has(p)?s.delete(p):s.add(p);}
   di(x){this.red?.todos({k:'c',x});this.UI.dijo(this.id,this.o.nombre(),x);}
   gesto(x){this.red?.todos({k:'m',x});this.UI.gesto(this.id,x);}
   menu(x){this.red?.todos({k:'g',x:x?1:0});this.UI.gallina(this.id,x);}
