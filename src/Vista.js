@@ -111,7 +111,7 @@ export class Vista{
   }
   tt(k){return this.TT[k]??=TE.from(this.TI[k]);}
   async mundo(M){
-    this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
+    this.cr.removeFromParent();this.cr.visible=false;this.rey=-1;this.M=M;for(const k of['tex','ter','obj','caj','pin','pro','agu','mar'])this[k].removeChildren().forEach(c=>c.destroy({children:true}));
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,tm=TEMA[m.t]||m.t,T=VS_R.temas[m.t];this.tm=tm;this.cl=T.clima||'';this.lis=null;this.cli.removeChildren().forEach(c=>c.destroy());this.cg=[];
     if(T.x&&!this.TI[tm+'cielo']){this.TI[tm+'cielo']=FN.FN_CIELO(T);for(let i=1;i<6;i++)this.TI[tm+'particle_'+i]=FN.FN_CHISPA(T.part[i%T.part.length],i);}
