@@ -32,6 +32,8 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Revisa.js` | Revisa todo lo que llega de otros jugadores o de un archivo |
 | `src/Vista.js` | Dibujo con PixiJS: terreno, pinguinos, efectos, camara |
 | `src/Fondo.js` | Cielos y paisajes de los temas nuevos, dibujados por codigo |
+| `src/Agua.js` | Agua, lava y brea con WebGL |
+| `src/Guarda.js` | Recarga si el navegador mezclo archivos de dos versiones |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
 | `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
@@ -39,6 +41,7 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
 | `recursos/temas.json` | Los temas: texturas, cielo, fondo, liquido, clima |
 | `recursos/texturas/` | Texturas CC0 de Poly Haven |
+| `recursos/fondos/` | Fotos panoramicas CC0 de Poly Haven |
 | `sw.js` | Guarda el juego en el equipo y baja solo lo que cambio |
 | `tools/` | Pruebas y herramientas |
 
@@ -160,10 +163,22 @@ Se suma una entrada en `recursos/temas.json`:
 - `liq`: textura (`agua`, `lava`, `barro`), color y color del fondo.
 - `cielo`: tres colores de arriba hacia abajo. `sol`: color o vacio. `estrellas`: 1 para cielo de noche.
 - `fondo`: capas de lejos a cerca `[figura, color, velocidad, alto]`. Las figuras estan en `FIG` de `src/Fondo.js`.
+- `fo`: fotos de fondo de `recursos/fondos`, sin `.webp`. Cada mapa usa una, siempre la misma, segun su nombre. Si no hay foto, o el jugador elige fondos dibujados, se usa `fondo`.
+- `tx`: juegos de texturas. Cada uno cambia un nombre de `x` por otro archivo de `recursos/texturas`; con `g:` adelante cambia el borde. Solo cambia el dibujo, no la fisica.
 - `clima`: `nieve`, `hojas`, `otono`, `brasas`, `polvo` o vacio. `amb`: sonido de fondo de uno de los cuatro temas originales.
 - `part`: colores de los pedazos que saltan. `o`: materiales de los objetos en mapas al azar. `tipos`: formas de mapa al azar que usa (`TIPO` en `src/Mapas.js`). Sin `tipos` no sale en los mapas al azar.
 
 Una textura nueva: imagen cuadrada que se repita sin cortes, 384x384, en `recursos/texturas/nombre.webp`, y su linea en `LICENCIA.md`.
+
+## Fotos de fondo
+
+`python3 tools/fondos.py carpeta` recorta las panoramicas de 360 grados y deja dos por foto en `recursos/fondos`: la completa de 3072x900 y la liviana `_b` de 1536x450. Para sumar una: bajar el JPG de un HDRI de Poly Haven (u otra fuente CC0) a la carpeta, agregar su linea en `L`, ponerla en `fo` del tema y anotar autor y enlace en `recursos/fondos/LICENCIA.md`. `m` la tine con tres colores, `k` cuanto, `b` brillo y `c` color; las que estan en `Q` salen mas borrosas, para que no se confundan con el terreno. Se bajan solo al jugar un mapa que las usa: `sw.js` no las trae de antemano.
+
+## Agua y calidad grafica
+
+`src/Agua.js` dibuja agua, lava y brea con un programa de WebGL: olas, reflejo arriba, luz que se mueve y mas oscura en lo hondo. Si no hay WebGL, o en graficos livianos, queda el agua de imagen.
+
+`Vista.baja` es la calidad liviana: foto chica, agua de imagen, menos particulas, sin suavizado y resolucion 1. Se elige sola con 4 GB de memoria o menos, con 2 nucleos o menos, o si el juego baja de 27 cuadros por segundo; en Opciones se puede fijar. `Vista.real` son las fotos o los fondos dibujados.
 
 ## Agregar ropa
 La ropa nueva se dibuja en `tools/ropa.py`, en SVG dentro del mismo archivo, y sale a `recursos/laminas/ro-0.webp` y `ro.json`. La original esta en `laminas/pj`.
@@ -192,7 +207,20 @@ Agrega las armas siempre al final de `RG_ARMAS`: las salas y las jugadas guardad
 
 ## Opciones de sala
 
-`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas y equipos. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal y lo unico que acepta la busqueda publica. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
+`cf` es la lista de opciones de la sala privada: turno, partida, gravedad, arma unica, agua que sube, mapas, equipos y modo. Los valores validos los controla `RG_CF`; `RG_C0` es lo normal y lo unico que acepta la busqueda publica. Para sumar una opcion: agregar el lugar en `RG_C0` y `RG_CF`, usarla en `Mundo.js` con `this.S.cf[n]` y mostrarla en `TIEMPOS` de `src/Entra.js`.
+
+## Modo todos a la vez
+
+Con `cf[7]` en 1 no hay turnos: la fase es `libre` y todos se mueven y disparan juntos hasta que se acaba el tiempo (`RG_LI`), y despues sigue la fase `final` de siempre. Lo maneja `LIBRE` en `src/Mundo.js`.
+
+- El terreno del mapa no se rompe (`CRATER` lo saltea); los objetos y los muros de hielo si. Cada 5 segundos puede volver un objeto roto a su lugar.
+- Cada arma tiene su espera (`RG_ES`): cuanta menos municion trae, mas tarda. Cada 20 segundos vuelve una municion de cada arma gastada.
+- Al reaparecer hay 2,5 segundos de proteccion (`st.pr`), que se corta al disparar.
+- Simula el primer jugador humano de la lista y los demas le mandan sus teclas y tiros. Si se va, sigue el siguiente en 2 a 5 segundos desde donde estaba.
+- Cada 15 segundos sale el evento `hito` y todos comparan su huella.
+- `Mundo.TL` dice si la fase deja jugar a todos (`libre` o `final`). Usalo en vez de mirar la fase.
+
+`node tools/salas.mjs libre 8` juega una partida entera con 8, saca al que simula y revisa que todos terminen con el mismo resultado.
 
 ## Mapas propios
 
@@ -217,6 +245,7 @@ Chrome frena los temporizadores de una pestana oculta hasta uno por minuto. Todo
 No hay servidor: todo lo que llega por la red, de un archivo o de un enlace lo pudo escribir cualquiera. Reglas:
 
 - Nada recibido se usa sin revisar. `src/Revisa.js` tiene las listas cerradas: `RV_FOTO` y `RV_MUNDO` para una partida entera, `RV_TRAMO` y `RV_EV` para las jugadas, `RV_JUGADA` para un archivo de jugadas, y `MP_VALE` para los mapas.
+- `src/Guarda.js` vuelve a bajar los archivos y recarga, una sola vez, si el navegador mezclo versiones viejas y nuevas y el juego no arranca.
 - Se acepta solo lo conocido: tipo, rango y largo de cada dato. Un campo que no esta en la lista se rechaza. Las armas y proyectiles se comparan con `RG_ARMAS` y se usa la copia propia.
 - Si agregas un campo a `this.S`, sumalo en `RV_FOTO`. Si agregas un tipo de orden, sumalo en `RV_EV`. Si agregas un mensaje entre jugadores, revisalo en `Partida.dato`.
 - Para buscar una clave que vino de afuera usa `Object.hasOwn`, no `objeto[clave]` solo.

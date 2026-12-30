@@ -114,7 +114,7 @@ export class Vista{
     this.pg=new Map();this.tv=new Map();this.ov=new Map();this.po=new WeakMap();this.ps.forEach(p=>p.s.destroy());this.ps=[];this.ry=[];this.foco=null;
     const m=M.M,tm=TEMA[m.t]||m.t,T=VS_R.temas[m.t];this.tm=tm;this.cl=T.clima||'';this.lis=null;this.cli.removeChildren().forEach(c=>c.destroy());this.cg=[];
     if(T.x&&!this.TI[tm+'cielo']){this.TI[tm+'cielo']=FN.FN_CIELO(T);for(let i=1;i<6;i++)this.TI[tm+'particle_'+i]=FN.FN_CHISPA(T.part[i%T.part.length],i);}
-    this.hs=[...(m.n||M.S.m)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);this.vr=this.real||T.x?T.tx?.[this.hs%T.tx.length]:null;this.ci.visible=true;this.luz=null;
+    this.hs=[...(m.n||M.S.m)].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);this.vr=this.real||T.x?T.tx?.[this.hs%T.tx.length]:null;this.ci.visible=true;
     this.ci.texture=this.tt(tm+'cielo');this.liq(m,T);this.paisaje(M,m,T);this.foto();this.foto();this.cam.x=m.w/2;this.cam.y=m.h/2;this.cam.z=this.z0();
     await Promise.all([...new Set(m.e.flatMap(e=>[this.X(e.x),this.Y(e.g)]))].filter(k=>k&&!this.TI[k+'landmass_bg_tile']).map(k=>IM(`texturas/${k}.webp`).then(i=>this.TI[k+'landmass_bg_tile']=i).catch(()=>this.TI[k+'landmass_bg_tile']=this.TI.stonelandmass_bg_tile)));if(this.M!==M)return;this.lis=M;
     for(const[i,p]of MU_FONDO(m)){const s=new SP(this.arte(m.e[i],{p,c:[0,0]}));s.position.set(s.texture.x0,s.texture.y0);s.tint=0x8a8a9c;this.tex.addChildAt(s,0);}

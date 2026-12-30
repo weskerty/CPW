@@ -13,6 +13,8 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - Mas de 190 prendas: gorras, sombreros, lentes, remeras, capas y calzado.
 - 53 mapas y mapas al azar en 11 ambientes, iguales para todos los de la sala.
 - En una sala privada, quien la crea elige tiempos, mapas, equipos, gravedad baja, una sola arma o que suba el agua.
+- Modo todos a la vez, en salas privadas: sin turnos, por tiempo, y el suelo no se rompe.
+- Fondos con fotos reales, agua con luz y olas, y graficos livianos que se activan solos en equipos lentos.
 - Al terminar, todos juegan a la vez hasta la partida siguiente, sin sumar puntos.
 
 Para mantener el juego, crear mapas o sumar cosas, con o sin una IA: [AGENTS.md](AGENTS.md).
