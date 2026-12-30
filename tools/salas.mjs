@@ -32,6 +32,13 @@ if(q==='sigue'){
   }
   process.exit();
 }
+if(q==='libre'){
+  const N=+process.argv[3]||8;while(L.length<N)NU('ABCDEFGH'[L.length]);await CORRE(6000);const J=L.find(P=>P.jefe()===P.id);J.pone(7,1);J.pone(1,3);J.pone(6,+process.argv[4]||0);await CORRE(1500);J.empieza();await CORRE(5000);let mal='',re=[],es=new Map(),mm=new Map(),fi={},S0=()=>L.filter(P=>P.viva&&P.M);
+  const MI=()=>{for(const P of S0()){const j=P.M.S.j[P.mi];if(!j||!P.M.TL)continue;if(P.man.m!==mm.get(P)){mm.set(P,P.man.m);es.set(P,[P.man.m,T]);}const e=es.get(P);if(e&&j.mk===e[0]){if(P.quien()!==P.id)re.push(T-e[1]);es.delete(P);}if(P.M.S.tu.f==='final'&&P.M.S.tu.q>600)fi[P.n]=P.M.S.j.map(j=>j.id.slice(0,4)+j.pu).join();}};
+  await CORRE(40000,MI);console.log('   fase',S0().map(P=>P.M.S.tu.f+' '+P.M.S.tu.q).join(' | '));
+  const X=L.find(P=>P.quien()===P.id),t0=T;X.viva=0;X.red?.fin?.();await CORRE(1);let pa=0;const Y=L.find(P=>P.viva),k0=Y.M.S.t;while(Y.M.S.t<k0+30&&T-t0<20000)await CORRE(100,MI);if(process.argv[5])console.log(T-t0,L.filter(P=>P.viva).map(P=>P.n+' t'+P.M?.S.t+' ep'+P.ep+' quien '+(P.M&&L.find(x=>x.id===P.quien())?.n)+' lt'+((T-P.lt)|0)+' mt'+((T-P.mt)|0)+' sig'+P.sig+' '+P.av.slice(-2)).join('\n'));pa=T-t0;console.log('   se fue el que simulaba: sigue en',pa,'ms, ahora simula',L.find(P=>P.viva&&P.quien()===P.id)?.n,'quedan',Y.M.S.j.filter(j=>!j.out).length);
+  await CORRE(190000,MI);re.sort((a,b)=>a-b);console.log('   demora de los demas: mitad',re[re.length>>1],'ms, peor 5%',re[re.length*.95|0],'de',re.length);const F=Object.entries(fi).filter(x=>x[0]!==X.n);console.log('   finales',F.length,new Set(F.map(x=>x[1])).size===1?'todos con el mismo resultado':'MAL '+JSON.stringify(F));VER('otra partida');AV();if(ERR.length)console.log('ERRORES',ERR[0]);process.exit();
+}
 NU('A');NU('B');await CORRE(3000);if(PUB){for(let i=0;i<4;i++){await CORRE(2500);console.log((T/1000).toFixed(1),L.map(P=>P.n+': '+P.es+(P.M?' jugando '+P.M.S.j.map(j=>j.n):'')).join(' | '));if(i===1)NU('C');}}else{if(q==='tiempos'){L[0].pone(0,15);L[0].pone(1,3);L[1].pone(0,60);await CORRE(3000);console.log('elegido',L.map(P=>P.cf.join('/')).join(' '));}L[1].empieza();const x=L[1].g;L[0].empieza();if(x)console.log('MAL empezo otro');}await CORRE(8000);VER('dos');
 if(q==='version'){NU('V');await CORRE(20000);VER('con uno de otra version');AV();console.log('  V ve:',L[2].es,'mundo',!!L[2].M,'jefe',L[2].jefe()===L[2].id);L.pop();await CORRE(20000);}
 if(q==='entra'){for(const n of'CDEFGH'){NU(n);await CORRE(9000);}VER('ocho');NU('Z');await CORRE(15000);VER('noveno afuera');L.pop();await CORRE(90000);VER('sigue');AV();}

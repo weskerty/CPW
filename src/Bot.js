@@ -6,7 +6,7 @@ const NB=['nuke','nuke','mbaz','mort','crac','frag','perf','molo','niev','gato',
 export class Bot{
   constructor(){this.k='';}
   mando(M,i){
-    const S=M.S,T=S.tu,j=S.j[i],F=T.f==='final',hecho=F?j.cd>0:T.d;if(F&&j.cd===47)this.k='';const k=T.ron+'.'+i+'.'+j.md;if(this.k!==k){this.k=k;this.t=0;this.pl=null;this.m=0;this.an=F?20+RD()*60|0:70+RD()*90|0;this.w='';this.ap=0;}
+    const S=M.S,T=S.tu,j=S.j[i],F=M.TL,hecho=F?j.cd>0:T.d;if(F){if(j.cd>(this.cd|0))this.k='';this.cd=j.cd;}const k=T.ron+'.'+i+'.'+j.md;if(this.k!==k){this.k=k;this.t=0;this.pl=null;this.m=0;this.an=F?(T.f==='libre'?40+RD()*110:20+RD()*60)|0:70+RD()*90|0;this.w='';this.ap=0;}
     if(j.b==null||T.f!=='turno'&&!F)return[0,[]];
     const t=this.t++,p=M.B(j).translation();let E=null,D=1e9;
     S.j.forEach((o,n)=>{if(n===i||o.b==null||M.AL(i,n))return;const q=M.B(o).translation(),d=hypot(q.x-p.x,q.y-p.y);if(d<D){D=d;E=q;}});
@@ -15,7 +15,7 @@ export class Bot{
       if(t%18===0){const s=(hecho?RD()<.5:D<260)?-Math.sign(E.x-p.x):Math.sign(E.x-p.x),h=M.W.castRay(new RP.Ray({x:p.x+s*46,y:p.y-20},{x:0,y:1}),190,false,undefined,GR),ok=h&&p.y-20+h.timeOfImpact<M.S.a-12&&p.x+s*60>30&&p.x+s*60<M.M.w-30;this.m=ok&&(hecho?t<this.an+200&&RD()<.6:1)?(s>0?2:1):0;if(this.m&&this.x!=null&&abs(this.x-p.x)<6)this.m|=4;this.x=p.x;}
       return[this.m,[]];
     }
-    if(!F&&!T.li&&!M.S.cf[3]&&t===this.an){const c=j.v<80&&j.am.cura>0?'cura':j.v<110&&j.am.escu>0&&RD()<.5?'escu':'';if(c)return[0,[['f',c,0,0,0,0]]];}
+    if((T.f==='libre'||!F&&!T.li)&&!M.S.cf[3]&&t===this.an){const c=j.v<80&&j.am.cura>0?'cura':j.v<110&&j.am.escu>0&&RD()<.5?'escu':'';if(c)return[0,[['f',c,0,0,0,0]]];}
     if(!this.pl)this.pl={n:0,b:null,s:1e9,ws:this.elige(M,j,p,E)};
     const P=this.pl;
     if(P.ws.a){this.w=P.ws.w;this.ap=P.ws.a;if(P.e??(P.e=t+28),t<P.e)return[0,[]];return[0,[['f',this.w,this.ap,100,P.ws.x|0,P.ws.y|0]]];}

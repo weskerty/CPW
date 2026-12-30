@@ -57,7 +57,7 @@ class Pingu{
   }
   emote(k){this.ek=k;this.et=this.V.t;}
   ver(j,x,y,an){
-    const V=this.V,t=V.t,S=V.M.S,T=S.tu,yo=T.f==='final'?j.w||j.mk||this.i===V.yo&&T.q<610:T.i===this.i&&(T.f==='turno'||T.f==='cambio'),vi=j.b!=null;
+    const V=this.V,t=V.t,S=V.M.S,T=S.tu,yo=T.f==='libre'?1:T.f==='final'?j.w||j.mk||this.i===V.yo&&T.q<610:T.i===this.i&&(T.f==='turno'||T.f==='cambio'),vi=j.b!=null;
     if(this.gl&&t>this.gl.fin){this.gl.destroy({children:true});this.gl=null;}
     const h=V.hen.has(j.id);this.ga.visible=h;if(h)LA.pj.pon(this.ga,'chicken_out',floor(t*24)%28);
     if(this.ek){const f=floor((t-this.et)*24);if(f>72||!LA.fx.pon(this.em,this.ek,min(59,f)))this.ek=null;this.em.visible=!!this.ek;}
@@ -67,6 +67,7 @@ class Pingu{
     if(this.nn!==j.n){this.nn=j.n;this.tx.text=j.n;this.tx.style.fill=V.M?.S.cf[6]?this.co:0xffffff;}
     if(this.hp!==j.v){this.hp=j.v;const p=min(1,j.v/RG_VIDA);this.ba.clear().roundRect(-23,-48,46,8,4).fill(0x10233c).roundRect(-21.5,-46.5,43*max(.02,p),5,2.5).fill(p>.6?0x62d63a:p>.3?0xffc528:0xff4a3f);}
     this.es.visible=vi&&j.st.es>0;if(this.es.visible)this.es.scale.set(1+sin(t*5)*.03);
+    this.g.alpha=vi&&j.st.pr&&(t*9|0)%2?.35:1;
     this.fl.visible=vi&&!h&&T.i===this.i&&T.f!=='final';this.fl.y=-84+sin(t*6)*4;
     const A=V.arma(j,this.i),D=yo&&vi&&A?AR[A]:null,b=vi?V.M.B(j):null,v=b?b.linvel():{x:0,y:0},q=D?'_'+D.q:'';
     let k='idle'+q,c,giro=0;
@@ -296,9 +297,9 @@ export class Vista{
   camara(dt,k){
     const c=this.cam,S=this.M.S,m=this.M.M,T=S.tu,{width:w,height:h}=this.A.screen;
     let x,y,f=.09;const P=S.p.filter(p=>!p.P.z&&!p.P.apaga&&!(p.P.mi&&p.pe));
-    if(P.length&&T.d){const p=P[P.length-1],q=this.en(p,k);x=q[0];y=q[1];f=.16;}
-    else if(this.fijo&&this.fijo.t>this.t&&T.f!=='final'){x=this.fijo.x;y=this.fijo.y;}
-    else{let j=S.j[T.i];if(T.f==='final'||!j)j=T.q<610&&S.j[this.yo]||S.j[this.puesto(null)]||S.j[0];if(j){if(j.b!=null){const q=this.en(j,k);x=q[0];y=q[1]-30;}else{x=j.x;y=j.y;}if(this.mira&&!T.d&&!(c.suelta>this.t)){x+=this.mira[0];y+=this.mira[1];}}else{x=m.w/2;y=m.h/2;}}
+    const lb=T.f==='libre';if(P.length&&T.d&&!lb){const p=P[P.length-1],q=this.en(p,k);x=q[0];y=q[1];f=.16;}
+    else if(this.fijo&&this.fijo.t>this.t&&T.f!=='final'&&!lb){x=this.fijo.x;y=this.fijo.y;}
+    else{let j=S.j[T.i];if(lb)j=S.j[this.yo]||S.j[0];else if(T.f==='final'||!j)j=T.q<610&&S.j[this.yo]||S.j[this.puesto(null)]||S.j[0];if(j){if(j.b!=null){const q=this.en(j,k);x=q[0];y=q[1]-30;}else{x=j.x;y=j.y;}if(this.mira&&!T.d&&!(c.suelta>this.t)){x+=this.mira[0];y+=this.mira[1];}}else{x=m.w/2;y=m.h/2;}}
     let z=this.z0()*c.u;if(this.al){const[a,b,d,e]=this.al,q=max(.27,min(w*.86/(d-a+90),h*.5/(e-b+90)));if(q<z*.96){z=q;x=(a+d)/2;y=(b+e)/2+h*.07/q;f=.12;}}
     c.z+=(z-c.z)*(1-(1-.12)**(dt*60));f=1-(1-f)**(dt*60);
     if(!(c.suelta>this.t)){c.x+=(x-c.x)*f;c.y+=(y-c.y)*f;}
@@ -362,7 +363,7 @@ export class Vista{
         LA.ar.pon(v,P.s,floor(t*24)%max(1,LA.ar.n(P.s)));v.position.set(q[0],q[1]);const f=this.f3(P.s);if(f)v.anchor.set(.5);
         v.rotation=p.D?atan2(p.D[1],p.D[0])+PI/2:f?atan2(vv.y,vv.x)+PI/2:P.z2?0:P.k==='r'||P.gi?q[2]:0;if(p.D&&P.s==='ammo_drillbot')v.x+=sin(t*60)*1.5;if(P.bu)v.rotation=t*22;if(P.s==='ammo_mina'&&p.pe)v.tint=p.e>P.mi.e&&sin(t*7)>.4?0xff8a7a:0xffffff;if(P.mi?.u&&p.dq)v.scale.y*=1-p.dq*.008;
         if(P.tr&&Math.random()<dt*60*.7)P.tr==='humo'?this.P(LA.fx,'particle_smoke_'+(2+(Math.random()*4|0)),q[0],q[1],RN(-14,14),RN(-14,14),{v:.7,z:.35,dz:1.1,a:.75,at:1}):P.tr==='plasma'?this.P(LA.fx,'plasma_bubble_0'+(1+(Math.random()*3|0)),q[0],q[1],RN(-20,20),RN(-20,20),{v:.5}):this.P(LA.fx,'star_1',q[0],q[1]-8,RN(-50,50),RN(-90,-10),{v:.35,z:.35,g:200,tint:0xffd76a});
-        if(P.k==='r'&&!P.z&&!P.z2&&p.t<180&&P.t<400&&S.tu.d){const n=Math.ceil(p.t/60);if(v.cu!==n){v.cu=n;this.num(q[0],q[1]-22,String(n),0xffffff,.8);}}
+        if(P.k==='r'&&!P.z&&!P.z2&&p.t<180&&P.t<400&&(S.tu.d||S.tu.f==='libre')){const n=Math.ceil(p.t/60);if(v.cu!==n){v.cu=n;this.num(q[0],q[1]-22,String(n),0xffffff,.8);}}
       }
     }
     for(const[o,v]of this.ov)if(!Ov.has(o)){v.destroy({children:true});this.ov.delete(o);}
