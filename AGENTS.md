@@ -231,6 +231,8 @@ Comportamientos de un proyectil, todos en `PROY`: `D` taladra, `H` persigue, `ca
 
 Agrega las armas siempre al final de `RG_ARMAS`: las salas y las jugadas guardadas usan el numero de orden. Que haga algo que ninguna otra hace; otra igual con otro dano no suma.
 
+Musica: `sonidos.json` dice cuantas hay (`musica0.mp3`, `musica1.mp3`...); suena una al azar y al terminar otra distinta.
+
 Sonido: `so` suena al disparar, y en `bum` al explotar. `du` lo corta a esos segundos, para que una rafaga suene lo que dura; `so` dentro de `e` suena en cada tiro. `RG_SON` junta los sonidos de un arma y se bajan al empezar la partida, asi ninguno sale tarde.
 
 `le` en un rayo suma dano con la distancia, hasta ese tope.
