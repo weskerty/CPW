@@ -281,8 +281,8 @@ export class Vista{
     let z=this.z0()*c.u;if(this.al){const[a,b,d,e]=this.al,q=max(.27,min(w*.86/(d-a+90),h*.5/(e-b+90)));if(q<z*.96){z=q;x=(a+d)/2;y=(b+e)/2+h*.07/q;f=.12;}}
     c.z+=(z-c.z)*(1-(1-.12)**(dt*60));f=1-(1-f)**(dt*60);
     if(!(c.suelta>this.t)){c.x+=(x-c.x)*f;c.y+=(y-c.y)*f;}
-    const hw=w/2/c.z,hh=h/2/c.z,mx=160,ab=m.a+min(190,hh*.55);
-    c.x=m.w+mx*2<hw*2?m.w/2:max(hw-mx,min(m.w+mx-hw,c.x));c.y=min(ab-hh,c.y);if(m.a+400<hh*2-0)c.y=max(c.y,ab-hh);else c.y=max(c.y,hh-1400);
+    if(this.fj){[c.x,c.y,c.z]=this.fj;}else{const hw=w/2/c.z,hh=h/2/c.z,mx=160,ab=m.a+min(190,hh*.55);
+    c.x=m.w+mx*2<hw*2?m.w/2:max(hw-mx,min(m.w+mx-hw,c.x));c.y=min(ab-hh,c.y);if(m.a+400<hh*2-0)c.y=max(c.y,ab-hh);else c.y=max(c.y,hh-1400);}
     this.sa*=.86**(dt*60);const sx=c.x+RN(-1,1)*this.sa,sy=c.y+RN(-1,1)*this.sa;
     this.mu.scale.set(c.z);this.mu.position.set(w/2-sx*c.z,h/2-sy*c.z);this.ci.width=w+2;this.ci.height=h+2;
     const zz=max(c.z,this.z0()),h2=h/2/zz,L=sx-w/2/zz,O=min(m.a+min(190,h2*.55)-h2,sy)-h2;const O0=m.a+min(190,h2*.55)-2*h2;this.lejano(w,h,zz,L,O,O0);for(const g of this.fo.children){if(g.nf)continue;g.scale.set(zz);g.position.set((g.px*L-L)*zz,(g.py*O-O)*zz);}
