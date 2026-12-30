@@ -8,7 +8,7 @@ import{LO1}from'./Local.js';
 import{VZ1}from'../lib/Voz.js';
 import{PU_CADA}from'../lib/Pulso.js';
 const{floor,min,max,abs}=Math,TZ=12000,JU='cpw3';
-export const PA_VR='dev';
+export const PA_VR='83643e07';
 export const PA_COD=RD_C,PA_PU=RD_PU;
 export class Partida{
   constructor(o){Object.assign(this,{o,V:o.V,UI:o.UI,red:null,M:null,ep:0,g:0,bu:new Map(),ps:new Map(),ac:0,k:0,ob:[],ev:[],bot:new Bot(),ap:new Map(),ar:new Map(),hs:new Map(),tr:new Map(),man:{m:0,a:0,w:'nuke',p:60},sal:null,ult:0,id:'yo',ti:0,mapas:[],cf:RG_C0,bf:new Map(),ot:new Map(),mu:new Set(),vr:o.vr||PA_VR});
@@ -201,5 +201,5 @@ export class Partida{
   di(x){this.red?.todos({k:'c',x});this.UI.dijo(this.id,this.o.nombre(),x);}
   gesto(x){this.red?.todos({k:'m',x});this.UI.gesto(this.id,x);}
   menu(x){this.red?.todos({k:'g',x:x?1:0});this.UI.gallina(this.id,x);}
-  dispara(){const m=this.man;if(!this.apto||this.libre&&this.M.S.j[this.mi].cd>0)return false;const no=this.M.puede(this.mi,m.w,m.a,m.p,m.x,m.y);if(no)return no;this.ev.push(['f',m.w,m.a,m.p,m.x|0,m.y|0]);return'';}
+  dispara(w=this.man.w){const m=this.man;if(!this.apto||this.libre&&this.M.S.j[this.mi].cd>0)return false;const no=this.M.puede(this.mi,w,m.a,m.p,m.x,m.y);if(no)return no;this.ev.push(['f',w,m.a,m.p,m.x|0,m.y|0]);return'';}
 }

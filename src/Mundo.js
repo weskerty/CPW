@@ -154,7 +154,9 @@ export class Mundo{
   }
   DA(i,d,u,c){
     const j=this.S.j[i];if(j.b==null)return;
-    const al=u>=0&&u!==i&&this.AL(u,i);d=max(1,round(al?d/2:d));j.v-=d;
+    const al=u>=0&&u!==i&&this.AL(u,i);d=max(1,round((al?d/2:d)*(u>=0&&this.S.j[u].st.fz?1.5:1)));
+    if(j.st.es){const q=min(d,j.st.es);d-=q;if(!(j.st.es-=q))delete j.st.es;this.EV.push(['escudo',i,q]);if(!d)return;}
+    j.v-=d;
     if(u>=0){j.ul=[u,this.S.t];if(u!==i&&!al&&this.S.tu.f!=='final'){const k=this.S.j[u];k.pu+=round(d*100/(90+d/3));k.dn+=d;}}
     this.EV.push(['dano',i,d,c]);if(j.v<=0)this.MUERE(i,c);
   }
@@ -171,7 +173,7 @@ export class Mundo{
         if(f>170){j.gi=150;j.su=0;b.lockRotations(false,true);b.setAngvel(dx/l*f*.022,true);}
       }
       if(a.apaga)delete j.st.fu;
-      if(a.st&&!(a.st==='fu'&&p.y>this.S.a)){const T={fu:210,ac:300,ga:300,hi:1,pe:1}[a.st];if(!j.st[a.st])this.EV.push(['st',i,a.st]);j.st[a.st]=max(j.st[a.st]||0,T);j.su2=u;}
+      if(a.st&&!(a.st==='fu'&&p.y>this.S.a)){const T={fu:210,ac:300,ga:300,hi:1,pe:1,ma:1}[a.st];if(!j.st[a.st])this.EV.push(['st',i,a.st]);j.st[a.st]=max(j.st[a.st]||0,T);j.su2=u;}
       if(d)this.DA(i,d*k,u,a.st||'x');
     });
     for(const l of[S.o,S.c,S.e,S.p])for(let n=l.length-1;n>=0;n--){
@@ -179,6 +181,7 @@ export class Mundo{
       const b=this.B(o),p=l===S.e?b.worldCom():b.translation(),dx=p.x-x,dy=p.y-y,q=sqrt(dx*dx+dy*dy)||1,e=max(0,q-(l===S.p?4:25));if(e>=R)continue;
       const k=(R-e)/R,f=I*k*(l===S.p?.5:.8);
       if(I&&b.isDynamic()&&!b.isFixed()){const v=b.linvel(),g=min(1,60/max(30,b.mass()));b.setLinvel({x:v.x+dx/q*f*g,y:v.y+(dy/q-.3)*f*g},true);if(l!==S.p)b.setAngvel(b.angvel()+dx/q*f*g*.01,true);}
+      if(l===S.p&&o.P.mi&&!o.P.mi.u&&d>8)o.t=min(o.t,8);
       if(l===S.o&&d&&o.V){o.v-=d*max(k,.5);if(o.v<=0)this.ROMPE(n);}
       if(l===S.c&&d>8){o.v-=d*k;if(o.v<=0){this.EV.push(['cajax',p.x,p.y]);this.W.removeRigidBody(b);l.splice(n,1);}}
     }
@@ -229,6 +232,16 @@ export class Mundo{
   }
   RAYO(x,y,g,r,u){
     const dx=MU_COS(g),dy=MU_SEN(g),yo=this.S.j[u];let l=r.R;
+    if(r.rb){
+      let X=x,Y=y,a=dx,b=dy;
+      for(let k=0;k<=r.rb;k++){
+        const h=this.W.castRayAndGetNormal(new RP.Ray({x:X,y:Y},{x:a,y:b}),l,true,undefined,GR(65535,TODO),undefined,!k&&yo.b!=null?this.B(yo):undefined),d=h?h.timeOfImpact:l,N=X+a*d,M=Y+b*d;
+        this.EV.push(['rayo',X,Y,N,M,r.ra]);if(!h)return;
+        const p=h.collider.parent()?.handle,q=this.S.j.some(j=>j.b===p),Q=q||k===r.rb;this.XP(N,M,{...r.X,x:[r.X.x[0]+k*9,r.X.x[1],r.X.x[2],Q?r.X.x[3]:0,Q?r.X.x[4]:0]},u);if(q)return;
+        const n=h.normal,m=2*(a*n.x+b*n.y);a-=m*n.x;b-=m*n.y;X=N+n.x*2;Y=M+n.y*2;
+      }
+      return;
+    }
     const h=r.pa?null:this.W.castRay(new RP.Ray({x,y},{x:dx,y:dy}),l,true,undefined,GR(65535,TODO),undefined,yo.b!=null?this.B(yo):undefined);
     if(h)l=h.timeOfImpact;
     this.EV.push(['rayo',x,y,x+dx*l,y+dy*l,r.ra||'bala']);
@@ -238,12 +251,22 @@ export class Mundo{
       for(let d=30;d<l;d+=26){const px=x+dx*d,py=y+dy*d;if(px<-50||px>this.M.w+50||py>this.S.a||py<-900)break;if(this.W.intersectionWithShape({x:px,y:py},0,new RP.Ball(9),undefined,GR(65535,GT|GO)))this.XP(px,py,{x:[0,20,40,10,14],fx:'nada'},u);}
       for(const[d]of H)this.XP(x+dx*d,y+dy*d,r.X,u);
     }else if(h)this.XP(x+dx*l,y+dy*l,r.X,u);
+    if(r.sa){
+      let X=x+dx*l,Y=y+dy*l,v=new Set([u]);const p=h?.collider.parent()?.handle,i=this.S.j.findIndex(j=>j.b!=null&&j.b===p);if(i>=0)v.add(i);
+      for(let k=0;k<r.sa;k++){
+        let m=null,D=k||i>=0?84e3:26e3;this.S.j.forEach((j,n)=>{if(j.b==null||v.has(n)||this.AL(u,n))return;const q=this.B(j).translation(),a=q.x-X,b=q.y-Y,d=a*a+b*b;if(d<D){D=d;m=[n,q.x,q.y];}});
+        if(!m)break;this.EV.push(['rayo',X,Y,m[1],m[2],r.ra]);v.add(m[0]);X=m[1];Y=m[2];this.XP(X,Y-4,{...r.X,x:[r.X.x[0]-k*5,...r.X.x.slice(1)]},u);
+      }
+    }
   }
   LANZA(P,x,y,g,v,u,o){
     if(this.S.p.length>90)return;
     const b=this.W.createRigidBody(RP.RigidBodyDesc.dynamic().setTranslation(x,y).setLinvel(MU_COS(g)*v+(o?.x||0),MU_SEN(g)*v+(o?.y||0)).setGravityScale(P.g).setCcdEnabled(true).setAngvel(P.gi||P.k==='r'?(MU_COS(g)>0?6:-6):0).setAngularDamping(P.k==='r'?1:0).setCanSleep(false));
-    this.W.createCollider(RP.ColliderDesc.ball(P.r).setDensity(P.d).setFriction(P.z?1:.6).setRestitution(P.b).setRestitutionCombineRule(RP.CoefficientCombineRule.Max).setCollisionGroups(GR(GM,P.z||P.z2?GT:P.apaga?GT|GO|GP:TODO)),b);
-    const p={id:this.S.n++,P,u,t:P.t,b:b.handle,vx:0,vy:0,e:0};this.S.p.push(p);return p;
+    this.W.createCollider(RP.ColliderDesc.ball(P.r).setDensity(P.d).setFriction(P.z?1:.6).setRestitution(P.b).setRestitutionCombineRule(RP.CoefficientCombineRule.Max).setCollisionGroups(GR(GM,P.z||P.z2||P.bu?GT:P.apaga?GT|GO|GP:TODO)),b);
+    const p={id:this.S.n++,P,u,t:P.t,b:b.handle,vx:0,vy:0,e:0};this.S.p.push(p);
+    if(P.mi){const l=this.S.p.filter(q=>q.P.mi);if(l.length>40){this.S.p.splice(this.S.p.indexOf(l[0]),1);this.W.removeRigidBody(this.B(l[0]));}}
+    if(P.ll&&this.S.j[u].b!=null)this.B(this.S.j[u]).collider(0).setSensor(true);
+    return p;
   }
   EMITE(q){
     const{e,u,g,p,x:tx,y:ty}=q,j=this.S.j[u];
@@ -252,7 +275,10 @@ export class Mundo{
     const n=e.c||1,un=e.d?1:n;
     for(let k=0;k<un;k++){
       const i=e.d?q.k:k,ab=(e.f||0)*100,G=g+(ab?round(e.z||q.o?(this.RN()-.5)*ab:n>1?(i/(n-1)-.5)*ab:0):0),c=MU_COS(G),s=MU_SEN(G);
-      if(e.T){const b=this.B(j);b.setTranslation({x:tx,y:ty},true);b.setLinvel({x:0,y:0},true);this.EV.push(['tele',x,y,tx,ty]);}
+      if(e.re){const b=this.B(j),w=b.linvel();b.setLinvel({x:w.x-c*e.re,y:min(0,w.y)-s*e.re-170},true);b.setGravityScale(1,true);}
+      else if(e.T===2){const o=this.S.j[this.CERCA(u,tx,ty)];if(!o)continue;const a=this.B(j),b=this.B(o),m=a.translation(),n=b.translation();for(const[B,p]of[[a,n],[b,m]]){B.setTranslation({x:p.x,y:p.y},true);B.setLinvel({x:0,y:0},true);}this.EV.push(['tele',m.x,m.y,n.x,n.y],['tele',n.x,n.y,m.x,m.y]);this.S.q.push({e:AR.camb.e[1],u,g,p,k:0,t:12,o:[m.x,m.y]});}
+      else if(e.T===3){if(q.o)this.XP(x,y,e.X,u);}
+      else if(e.T){const b=this.B(j);b.setTranslation({x:tx,y:ty},true);b.setLinvel({x:0,y:0},true);this.EV.push(['tele',x,y,tx,ty]);}
       else if(e.O){const py=ty-900+i*(900/n)*1.05;this.EV.push(['rayo',tx,-1500,tx,py,'orbi']);this.XP(tx,py,e.X,u);}
       else if(e.R)this.RAYO(x+c*20,y+s*20,G,e,u);
       else if(e.X)this.XP(x+c*e.l,y+s*e.l,e.X,u);
@@ -264,8 +290,13 @@ export class Mundo{
       }
     }
   }
+  CERCA(i,x,y){let m=-1,D=22500;this.S.j.forEach((j,n)=>{if(n===i||j.b==null)return;const p=this.B(j).translation(),d=(p.x-x)*(p.x-x)+(p.y-y)*(p.y-y);if(d<D){D=d;m=n;}});return m;}
+  USA(i,e){
+    const j=this.S.j[i];if(e.U==='v'){j.v=max(j.v,min(RG_VIDA,j.v+e.n));for(const k of['fu','ac','ga'])delete j.st[k];}else j.st[e.U]=e.n;
+  }
   HACE(l,x,y,u,v){
     for(const a of l){
+      if(a.yo)this.DA(u,a.yo,u,'x');
       if(a.x)this.XP(x,y,a,u);
       if(a.h)for(const e of a.h){const g=e.f>=360?0:e.ab?9000:27000,iv=e.ab&&v?{x:v.x*.6,y:v.y*.4}:null;for(let k=0;k<(e.d?e.c:1);k++)this.S.q.push({e,u,g,iv,p:100,o:[x,y],k,t:e.d?k*e.d:0});}
       if(a.te){const j=this.S.j[u];if(j.b!=null&&y<this.S.a){const b=this.B(j),t=b.translation();this.EV.push(['tele',t.x,t.y,x,y-PR]);b.setTranslation({x,y:y-PR+4},true);b.setLinvel({x:0,y:0},true);}}
@@ -274,20 +305,22 @@ export class Mundo{
   }
   puede(i,w,g,p,x,y){
     const T=this.S.tu,j=this.S.j[i],A=AR[w];
-    if(!j||j.b==null||j.out||(T.f==='final'?T.q<30||j.cd>0:T.f!=='turno'||T.i!==i||T.d))return'turno';
+    if(!j||j.b==null||j.out||(T.f==='final'?T.q<30||j.cd>0:T.f!=='turno'||T.i!==i||T.d||A?.li&&T.li))return'turno';
     if(!A||RG_ROTAS.includes(w))return'arma';
     if(!(j.am[w]>0))return'municion';
     if(!Number.isInteger(g)||abs(g)>36000||!Number.isInteger(p)||p<0||p>100)return'punteria';
     if(A.t==='o'&&!(Number.isFinite(x)&&Number.isFinite(y)&&x>=0&&x<=this.M.w&&y>=-200&&y<=this.S.a))return'lugar';
+    if(w==='camb'&&this.CERCA(i,x,y)<0)return'lugar';
     if(w==='tele'&&this.W.intersectionWithShape({x,y},0,new RP.Ball(PR),undefined,GR(65535,TODO)))return'lugar';
     return'';
   }
   DISPARA(i,w,g,p,x,y){
     const no=this.puede(i,w,g,p,x,y),T=this.S.tu,F=T.f==='final';if(no){if(F)return;this.EV.push(['nulo',i,no]);return;}
-    const A=AR[w],j=this.S.j[i];if(F){j.cd=48;j.w=w;j.a=g;}else{if(j.am[w]<99)j.am[w]--;T.d=1;T.w=w;}
+    const A=AR[w],j=this.S.j[i];if(F){j.cd=48;j.w=w;j.a=g;}else{if(j.am[w]<99)j.am[w]--;if(!A.li){T.d=1;T.w=w;}}
+    if(A.li){if(!F)T.li=1;this.EV.push(['usa',i,w]);for(const e of A.e)this.USA(i,e);return;}
     j.dir=A.t==='o'?(x>=j.x?1:-1):MU_COS(g)>=0?1:-1;
     this.EV.push(['tiro',i,w,g]);let m=0;
-    for(const e of A.e)for(let k=0;k<(e.d?e.c:1);k++){const t=(w==='puno'||w==='esba'?6:0)+(e.w||0)+(e.d?k*e.d:0);m=max(m,t);this.S.q.push({e,u:i,g,p,x,y,k,t});}
+    for(const e of A.e)if(e.T!==3)for(let k=0;k<(e.d?e.c:1);k++){const t=(w==='puno'||w==='esba'?6:0)+(e.w||0)+(e.d?k*e.d:0);m=max(m,t);this.S.q.push({e,u:i,g,p,x,y,k,t});}
     if(!F)T.q=min(T.q,m+270);
   }
   EVEN(a){
@@ -307,7 +340,7 @@ export class Mundo{
       const j=S.j[i%n];if(j.out)continue;
       T.i=i%n;break;
     }
-    if(S.cf[4])S.aO=max(340,S.aO-RG_AG[S.cf[4]]);T.vu=0;T.f='cambio';T.q=75;T.d=0;T.w='';T.h=0;this.EV.push(['sigue',T.i]);
+    if(S.cf[4])S.aO=max(340,S.aO-RG_AG[S.cf[4]]);T.vu=0;T.f='cambio';T.q=75;T.d=0;T.li=0;T.w='';T.h=0;for(const j of S.j)delete j.st.fz;this.EV.push(['sigue',T.i]);
     if(this.RN()<.42&&S.c.length<5)this.CAE();
   }
   CAE(){
@@ -327,10 +360,10 @@ export class Mundo{
     }
     if(T.f==='turno'){
       const j=S.j[T.i];T.q--;if(T.L&&S.t>=T.L)T.q=0;
-      if(T.q<=0||j.b==null){T.f='quieto';T.q=600;T.h=0;if(j.st.hi)delete j.st.hi;if(j.st.pe)delete j.st.pe;}
+      if(T.q<=0||j.b==null){T.f='quieto';T.q=600;T.h=0;for(const k of['hi','pe','ma','po'])delete j.st[k];}
       return;
     }
-    let q=S.q.length||S.p.some(p=>!p.P.z)||S.j.some(j=>j.mu>0&&!j.out);
+    let q=S.q.length||S.p.some(p=>!p.P.z&&!(p.P.mi&&p.pe))||S.j.some(j=>j.mu>0&&!j.out);
     if(!q)for(const l of[S.j,S.o,S.e])for(const o of l)if(o.b!=null&&(l!==S.e||o.c)){const v=this.B(o).linvel();if(v.x*v.x+v.y*v.y>400)q=1;}
     T.h=q?0:T.h+1;if(--T.q<=0||T.h>25)this.SIG();
   }
@@ -347,7 +380,7 @@ export class Mundo{
     S.j.forEach((j,i)=>{
       if(j.b==null)return;
       const b=this.B(j),v=b.linvel(),h=this.SUELO(j,b);
-      const m=j.st.hi||j.ag?0:T.f==='final'?j.mk|0:T.f==='turno'&&T.i===i?k:0,dir=(m&2?1:0)-(m&1?1:0);
+      let m=j.st.hi||j.ag?0:T.f==='final'?j.mk|0:T.f==='turno'&&T.i===i?k:0;if(j.st.ma)m=m&4|(m&1?2:0)|(m&2?1:0);const dir=(m&2?1:0)-(m&1?1:0);
       j.su=h?1:0;if(j.sa>0)j.sa--;if(h)j.no=[h.normal.x,h.normal.y];
       if(j.gi>0){
         j.gi--;const s=v.x*v.x+v.y*v.y;
@@ -366,7 +399,7 @@ export class Mundo{
         b.setGravityScale(1,true);
         if(dir&&!(v.x*dir>sp))b.setLinvel({x:v.x+dir*9,y:v.y},true);
       }
-      if(m&4&&h&&!j.sa&&!j.st.pe){b.setLinvel({x:max(-170,min(170,v.x+dir*60)),y:-375},true);b.setGravityScale(1,true);j.sa=42;j.su=0;this.EV.push(['salta',i]);}
+      if(m&4&&h&&!j.sa&&!j.st.pe){b.setLinvel({x:max(-170,min(170,v.x+dir*60)),y:j.st.po?-620:-375},true);b.setGravityScale(1,true);j.sa=42;j.su=0;this.EV.push(['salta',i]);}
     });
   }
   ESTADOS(){
@@ -376,7 +409,7 @@ export class Mundo{
       if(j.b==null)return;
       const p=this.B(j).translation(),s=j.st,u=j.su2??-1;j.x=p.x;j.y=p.y;
       for(const[k,d,c]of[['fu',4,26],['ac',4,32],['ga',3,28]])if(s[k]){if(s[k]%c===0)this.DA(i,d,u,k);if(j.b==null)return;if(--s[k]<=0)delete s[k];}
-      if(S.tu.f==='final'&&t%90===0){delete s.hi;delete s.pe;}
+      if(S.tu.f==='final'&&t%90===0){delete s.hi;delete s.pe;delete s.ma;if(t%360===0){delete s.fz;delete s.po;}}
       if(p.x<-150||p.x>this.M.w+150||p.y>this.M.h+150||p.y<-6000)return this.MUERE(i,'fuera');
       if(p.y>this.S.a+6){
         const b=this.B(j),v=b.linvel();if(!j.ag){this.EV.push(['agua',p.x,this.S.a,1]);if(j.gi){j.gi=0;b.lockRotations(true,true);}}
@@ -404,14 +437,26 @@ export class Mundo{
     const S=this.S,L=S.p.slice();
     for(const p of L){
       const b=this.W.getRigidBody(p.b);if(!b||!S.p.includes(p))continue;
-      const P=p.P,t=b.translation(),v=b.linvel(),FIN=h=>{S.p.splice(S.p.indexOf(p),1);this.W.removeRigidBody(b);if(h)this.HACE(P.a,t.x,t.y,p.u,v);};
+      const P=p.P,t=b.translation(),v=b.linvel(),FIN=h=>{S.p.splice(S.p.indexOf(p),1);this.W.removeRigidBody(b);const j=S.j[p.u];if(P.ll&&j.b!=null){const B=this.B(j);B.collider(0).setSensor(false);B.setLinvel({x:-v.x*.25,y:-190},true);}if(h)this.HACE(P.a,t.x,t.y,p.u,v);};
       p.e++;
       if(t.x<-600||t.x>this.M.w+600||t.y>this.M.h+100||t.y<-9000){FIN(0);continue;}
+      if(P.mi&&p.e>=P.t){FIN(0);continue;}
+      if(P.ll){const j=S.j[p.u];if(j.b==null){FIN(0);continue;}const B=this.B(j);B.setTranslation({x:t.x,y:t.y},true);B.setLinvel({x:v.x,y:v.y},true);j.dir=v.x<0?-1:1;}
       if(t.y>this.S.a+4&&!P.z2){if(!p.ag){p.ag=1;this.EV.push(['agua',t.x,this.S.a,0]);}if(P.z||P.k==='t'||p.ag++>40){FIN(0);continue;}b.setLinvel({x:v.x*.9,y:v.y*.9},true);}
       if(p.pe){
         const[h,x,y,r0]=p.pe,o=this.W.getRigidBody(h);let ok=!!o;
         if(ok){const q=o.translation(),a=(((o.rotation()-r0)*36000/PI2)|0),C=MU_COS(a),s=MU_SEN(a);t.x=q.x+x*C-y*s;t.y=q.y+x*s+y*C;b.setTranslation(t,true);if(!S.j.some(j=>j.b===h)&&p.e%5===0)ok=!!this.W.intersectionWithShape(t,0,new RP.Ball(P.r+6),undefined,GR(65535,GT|GO));}
         if(!ok){p.pe=0;b.setBodyType(RP.RigidBodyType.Dynamic,true);b.collider(0).setSensor(false);b.setLinvel({x:0,y:20},true);}
+      }
+      if(P.mi&&p.pe&&p.e>P.mi.e&&!(p.dq&&p.dq-->1)){
+        const M=P.mi,k=S.j.findIndex((j,i)=>{if(j.b==null||!M.y&&(i===p.u||this.AL(p.u,i)))return false;const q=this.B(j).translation(),x=q.x-t.x,y=q.y-t.y;return x*x+y*y<M.r*M.r;});
+        if(k>=0){if(!M.u||(p.ng=(p.ng|0)+1)>=M.u){FIN(1);continue;}p.dq=40;this.HACE(P.a,t.x,t.y+6,p.u,v);if(!S.p.includes(p))continue;}
+      }
+      if(P.bu){
+        const B=P.bu,o=S.j[p.u],k=p.dq;let l=p.ng|0;S.j.forEach((j,i)=>{if(j.b==null||i===p.u||l>>(i%16)&1)return;const q=this.B(j).translation(),x=q.x-t.x,y=q.y-t.y;if(x*x+y*y<1296){l|=1<<(i%16);const a=j.v;this.DA(i,B.d,p.u,'x');if(o.b!=null)o.v=max(o.v,min(RG_VIDA,o.v+round((a-max(0,j.v))/2)));this.EV.push(['x',q.x,q.y,30,'golpe','puno_g',0]);}});p.ng=l;
+        if(!k&&(p.e>=B.t||this.W.intersectionWithShape(t,0,new RP.Ball(P.r+3),undefined,GR(65535,GT|GO)))){p.dq=1;p.ng=0;b.collider(0).setSensor(true);if(p.e<B.t)this.XP(t.x,t.y,{x:[8,34,60,14,20],fx:'tierra',am:1},p.u);if(!S.p.includes(p))continue;}
+        if(p.dq){if(o.b==null){FIN(0);continue;}const q=this.B(o).translation(),x=q.x-t.x,y=q.y-t.y,s=sqrt(x*x+y*y)||1;if(s<40){FIN(0);continue;}b.setLinvel({x:x/s*680,y:y/s*680},true);}
+        if(--p.t<=0)FIN(0);continue;
       }
       if(P.H&&p.e>25){
         let m=null,D=1e12;S.j.forEach((j,i)=>{if(j.b==null||i===p.u)return;const q=this.B(j).translation(),dx=q.x-t.x,dy=q.y-t.y,l=dx*dx+dy*dy;if(l<D){D=l;m=[dx,dy];}});
@@ -453,7 +498,7 @@ export class Mundo{
     this.W.step();
     S.j.forEach((j,i)=>{
       if(j.b==null||!A[i])return;const v=this.B(j).linvel(),x=v.x-A[i][0],y=v.y-A[i][1],d=sqrt(x*x+y*y);
-      if(d>540)this.DA(i,d*.034,j.ul&&S.t-j.ul[1]<400?j.ul[0]:-1,'caida');else if(d>200&&j.gi)this.EV.push(['bota',j.x,j.y,d,'pique_p']);
+      if(d>540&&!j.st.po)this.DA(i,d*.034,j.ul&&S.t-j.ul[1]<400?j.ul[0]:-1,'caida');else if(d>200&&j.gi)this.EV.push(['bota',j.x,j.y,d,'pique_p']);
     });
     this.PROY();this.ESTADOS();
     return this.EV;

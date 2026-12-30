@@ -144,8 +144,8 @@ const PAN={
     return EL('div',{c:'pa bu'},b.h,b.t,b.v,b.r,b.g,...(PG.pub?[...(AVI.ok()?[]:[PG.ba=BT('Activar notificacion al encontrar partida','nv',()=>AVI.pide())]),EL('p',{textContent:'Toca un cuadro libre para invitar a un amigo a esta sala. Con 2 arranca la cuenta de 10 segundos y con 8 empieza al toque.'})]:[PG.tm,EL('div',{c:'em'},b.e),EL('div',{c:'fi'},b.o,BT('Invitar','a',INVITA))]),EL('div',{c:'fi'},BT('Ropa','',()=>ABRE('ropa','busca')),BT('Cancelar','r',SALIR)));
   },
   armas(){
-    const j=PA.M?.S.j[PA.mi],d=EL('div',{id:'WD',textContent:AR[PA.man.w].n}),t={p:'Potencia con la distancia',a:'Apunta directo',o:'Elegi el lugar'};
-    return PANEL('Armas',EL('div',{c:'gd'},...RG_LISTA.map(w=>{const A=AR[w],m=j?.am[w]??A.m,r=RG_ROTAS.includes(w);return EL('button',{c:(r?'r ':m<=0?'n ':'')+(w===PA.man.w?'s':''),title:A.n,onmouseenter:()=>d.textContent=A.n+(r?': demasiado fuerte, no se usa':': '+t[A.t]),onfocus(){this.onmouseenter();},onclick:()=>{if(r){d.textContent=A.n+': demasiado fuerte, no se usa';return so.toca('click',.4);}if(m<=0){d.textContent=A.n+': sin municion';return;}ARMA(w);so.toca(A.q.includes('weapon')?'saca_g':'saca',.7);CIERRA();}},EL('img',{src:'recursos/iconos/'+A.i+'.webp',alt:A.n,loading:'lazy'}),EL('b',{textContent:r?'':m>=99?'∞':m}));})),d);
+    const j=PA.M?.S.j[PA.mi],d=EL('div',{id:'WD',textContent:AR[PA.man.w].n}),t={p:'Potencia con la distancia',a:'Apunta directo',o:'Elegi el lugar'},USA=(w,A)=>{const r=PA.apto?PA.dispara(w):'espera tu turno';if(r!=='')return d.textContent=A.n+': '+(r==='turno'?'una ayuda por turno':r||'espera');so.toca(A.so,.8);CIERRA();};
+    const G=l=>EL('div',{c:'gd'},...l.map(w=>{const A=AR[w],m=j?.am[w]??A.m,r=RG_ROTAS.includes(w);return EL('button',{c:(r?'r ':m<=0?'n ':'')+(w===PA.man.w?'s':''),title:A.n,onmouseenter:()=>d.textContent=A.n+(r?': demasiado fuerte, no se usa':': '+(A.d||t[A.t])),onfocus(){this.onmouseenter();},onclick:()=>{if(r){d.textContent=A.n+': demasiado fuerte, no se usa';return so.toca('click',.4);}if(m<=0){d.textContent=A.n+': sin municion';return;}if(A.li)return USA(w,A);ARMA(w);if(A.d)AVISA(A.n+': '+A.d);so.toca(A.q.includes('weapon')?'saca_g':'saca',.7);CIERRA();}},EL('img',{src:'recursos/iconos/'+A.i+'.webp',alt:A.n,loading:'lazy'}),EL('b',{textContent:r?'':m>=99?'∞':m}));}));return PANEL('Armas',G(RG_LISTA.filter(w=>!AR[w].li)),EL('small',{c:'ay',textContent:'Ayudas: una por turno, no gastan el tiro'}),G(RG_LISTA.filter(w=>AR[w].li)),d);
   },
   jugadas(){
     const b=EL('div',{c:'jg'}),f=EL('input',{type:'file',accept:'.json,application/json',css:'display:none',onchange(){this.files[0]?.text().then(t=>{const l=JLEE(t);if(!l.length)throw 0;PG.je=l;D();}).catch(()=>AVISA('Error Archivo no es de jugadas'));this.value='';}});
@@ -237,7 +237,7 @@ const MANDO=dt=>{
       else{if(r>.6)m.a=round(atan2(ry,rx)*18000/PI);m.a+=round(((B(15)?1:0)-(B(14)?1:0))*2500*dt);m.p=max(0,min(100,m.p+((B(12)?1:0)-(B(13)?1:0))*45*dt));}
     }
     if(P(7)){m.p=round(m.p);FUEGO();}
-    if(P(4)||P(5)){const j=PA.M.S.j[PA.mi],l=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&(j?.am[w]??1)>0),i=l.indexOf(m.w);ARMA(l[(i+(P(5)?1:-1)+l.length)%l.length]);so.toca('click',.4);}
+    if(P(4)||P(5)){const j=PA.M.S.j[PA.mi],l=RG_LISTA.filter(w=>!AR[w].li&&!RG_ROTAS.includes(w)&&(j?.am[w]??1)>0),i=l.indexOf(m.w);ARMA(l[(i+(P(5)?1:-1)+l.length)%l.length]);so.toca('click',.4);}
     const a={2:'BE',3:'BW',8:'BP',9:'BM',10:'BV'};for(const i in a)if(P(i)){ACC[a[i]]();if(PG.ab){PG.fo=null;NAVEGA(0,0);if(PG.ab==='armas')Q('#P button.s')?.focus();}}
   }
   if(k!==(PG.mk|0)){PG.mk=k;MASC();}

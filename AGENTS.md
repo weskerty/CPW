@@ -177,9 +177,18 @@ La ropa nueva se dibuja en `tools/ropa.py`, en SVG dentro del mismo archivo, y s
 
 Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `n` nombre, `i` icono, `s` dibujo, `q` como la agarra, `t` tipo (`p` con potencia, `a` directo, `o` elige lugar), `m` municion, `so` sonido y `e` lo que hace. Dentro de `e`: `P` proyectil, `R` rayo de ese alcance, `X` golpe, `c` cantidad, `d` pausa entre tiros, `f` apertura en grados, `v` velocidad minima y maxima.
 
-`bum(dano, radio, empuje, crater minimo, crater maximo, opciones)` es una explosion. En un proyectil, `g` es cuanto pesa, `b` cuanto rebota, `k` como explota (`t` al tocar, `r` por tiempo, `b` cualquiera), `t` su duracion y `a` lo que pasa al explotar. `RG_ROTAS` son las armas en gris.
+`bum(dano, radio, empuje, crater minimo, crater maximo, opciones)` es una explosion. En un proyectil, `g` es cuanto pesa, `b` cuanto rebota, `k` como explota (`t` al tocar, `r` por tiempo, `b` cualquiera), `t` su duracion y `a` lo que pasa al explotar. Las claves que esten en `RG_ROTAS` salen en gris y no se pueden usar.
 
-`node tools/armas.mjs` revisa que todas tengan dibujo e icono.
+`d` es la frase que ve el jugador al elegirla. Con `li:1` es una ayuda (tipo `u`): se usa desde el panel, una por turno, y no gasta el tiro; `U` dice que cambia (`v` vida, `es` escudo, `fz` fuerza, `po` pogo) y lo aplica `USA` en `src/Mundo.js`.
+
+Comportamientos de un proyectil, todos en `PROY`: `D` taladra, `H` persigue, `ca` se abre al caer, `pe` se pega, `mi` queda de trampa entre turnos (`r` distancia, `e` espera, `u` usos, `y` tambien salta con su dueno), `bu` va y vuelve, `ll` lleva al que dispara, `cada` golpea cada tantos cuadros. En un rayo: `pa` atraviesa, `rb` rebota, `sa` salta a otros rivales. En `e`: `re` empuja para atras al que dispara, `O` cae del cielo, `T` teletransporta. En una explosion: `am` no toca a su dueno, `st` deja un estado (`fu` fuego, `ac` acido, `ga` gas, `hi` hielo, `pe` pegote, `ma` mareo).
+
+Agrega las armas siempre al final de `RG_ARMAS`: las salas y las jugadas guardadas usan el numero de orden. Que haga algo que ninguna otra hace; otra igual con otro dano no suma.
+
+- `node tools/armas.mjs` revisa que todas tengan dibujo e icono.
+- `node tools/dano.mjs todas 12` hace jugar a los bots con cada arma y mide el dano por tiro. `node tools/dano.mjs mina,kami 12` mide solo esas. Hoy la bazuca da unos 20, las de 2 o 3 tiros entre 15 y 45, y las de uno solo hasta 70. Las de cerca y las ayudas dan poco porque los bots tiran de lejos.
+- `tools/armas.html?w=mina,kami` muestra cada arma en cinco momentos.
+- `tools/armasdib.py` agrega dibujos propios a la hoja `laminas/ar-2.webp`.
 
 ## Opciones de sala
 
