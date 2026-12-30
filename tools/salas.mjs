@@ -8,15 +8,29 @@ globalThis.document={hidden:false,addEventListener(){},removeEventListener(){}};
 const CH=new Map();
 globalThis.BroadcastChannel=class{constructor(n){this.n=n;(CH.get(n)||CH.set(n,new Set()).get(n)).add(this);}postMessage(m){const s=JSON.stringify(m);for(const c of CH.get(this.n))if(c!==this)setTimeout(()=>c.onmessage?.({data:JSON.parse(s)}),5+Math.random()*40);}close(){CH.get(this.n).delete(this);}};
 const RE=JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url))),L=[],ERR=[];process.on('unhandledRejection',e=>ERR.push(e.stack));
-const q=process.argv[2],PUB=q==='busca',NU=n=>{
+const q=process.argv[2];let PUB=q==='busca';const NU=(n,modo)=>{
   const av=[],V={foto(){},ev(){},mundo(){},hen:new Set()},UI={aviso:t=>av.push(t),monta(){},espera(t){P.es=t;},gente(){},voz(){},sala(){},salir(){P.fuera_=1;},vieja(){av.push('otra version '+[...P.ot.values()]);},dijo(){},gesto(){},gallina(){},ev(e){if(e[0]==='nulo')av.push('nulo '+e[2]);}};
-  const P=new Partida({V,UI,so:{},mapas:()=>RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);P.conecta(PUB?'':'TEST',!L[1]);return P;
+  const P=new Partida({V,UI,so:{},mapas:()=>RE,nombre:()=>n,ropa:()=>[-1,-1,-1],azar:()=>[-1,-1,-1],local:1,vr:q==='version'&&n==='V'?'otra':''});P.av=av;P.n=n;P.viva=1;L.push(P);if(modo!=='practica')P.conecta(PUB?'':'TEST',!L[1]);return P;
 };
 const JUEGA=P=>{if(!P.miTurno&&!P.libre)return;const S=P.M.S;P.man.m=Math.random()<.02?Math.random()*8|0:P.man.m;if(P.apto&&Math.random()<.02){const l=RG_LISTA.filter(w=>!RG_ROTAS.includes(w)&&S.j[P.mi].am[w]>0);Object.assign(P.man,{w:l[Math.random()*l.length|0],a:-(Math.random()*18000|0),p:40+Math.random()*60|0,x:Math.random()*P.M.M.w|0,y:200});P.dispara();}};
 const CORRE=async(ms,fn)=>{const F=T+ms;while(T<F){T+=16;for(;;){let k=-1;for(let i=0;i<CO.length;i++)if(CO[i].t<=T&&(k<0||CO[i].t<CO[k].t))k=i;if(k<0)break;const c=CO[k];if(c.d)c.t+=c.d;else CO.splice(k,1);c.f();}for(const P of L)if(P.viva&&P.M){JUEGA(P);P.avanza(.016);}fn?.();if(T%64===0)await new Promise(r=>real(r,0));}};
 const VER=t=>{const A=L.filter(P=>P.viva&&P.g),m=new Map();for(const P of A)(m.get(P.g+'.'+P.ep)||m.set(P.g+'.'+P.ep,[]).get(P.g+'.'+P.ep)).push(P.n+'@'+P.M.S.t);
   console.log((T/1000|0)+'s',t,'| partidas',m.size,'| activos',A[0]?.M.S.j.filter(j=>!j.out).map(j=>j.n).join(),'| turno',A[0]?.M.S.j[A[0].M.S.tu.i]?.n,'| ronda',A[0]?.M.S.tu.ron,'|',[...m].map(x=>x[0].split('.')[1]+':'+x[1].join(' ')).join(' / '));};
 const AV=()=>{for(const P of L)if(P.av.length)console.log('  ',P.n,[...new Set(P.av)].slice(-6).join(' | ')),P.av.length=0;};
+if(q==='sigue'){
+  for(const modo of['practica','publica','privada']){
+    L.length=0;PUB=modo==='publica';const N=modo==='practica'?1:3;for(let i=0;i<N;i++)NU('ABC'[i],modo);
+    if(N===1)await L[0].practica(3);else{await CORRE(3000);if(!PUB)L.find(P=>P.jefe()===P.id).empieza();await CORRE(12000);}
+    const vi=L.map(()=>[]),G=L.map(()=>null);let mal='';
+    for(let v=0;v<900&&vi.some(l=>l.length<4)&&!mal;v++){await CORRE(4000,()=>L.forEach((P,i)=>{if(P.M&&P.M!==G[i]){if(!vi[i].length||P.ep!==vi[i].at(-1)[1]||N===1)vi[i].push([P.M.S.m,P.ep,P.M.S.j.map(j=>j.id).sort().join()]);G[i]=P.M;}}));if(L.some(P=>P.M?.S.tu.f==='final'&&(P.fi_=(P.fi_||0)+1)>8))mal='no sale del final';else L.forEach(P=>{if(P.M?.S.tu.f!=='final')P.fi_=0;});if(L.some(P=>P.fuera_))mal='expulsado';}
+    if(!mal&&vi.some(l=>l.length<4))mal='pocas partidas';
+    if(!mal&&N>1&&new Set(vi.map(l=>JSON.stringify(l.slice(0,4)))).size>1)mal='salas distintas '+JSON.stringify(vi.map(l=>l.map(x=>x.slice(0,2))));
+    if(!mal&&new Set(L.map(P=>P.red?.sala||'')).size>1)mal='sala distinta';
+    console.log('sigue',modo,mal?'MAL '+mal:'bien',(T/1000|0)+'s',vi[0].map(x=>x[0]).join(' > '));if(mal||ERR.length){console.log(ERR[0]||'');process.exit(1);}
+    for(const P of L){P.viva=0;P.sal_();}await CORRE(5000);
+  }
+  process.exit();
+}
 NU('A');NU('B');await CORRE(3000);if(PUB){for(let i=0;i<4;i++){await CORRE(2500);console.log((T/1000).toFixed(1),L.map(P=>P.n+': '+P.es+(P.M?' jugando '+P.M.S.j.map(j=>j.n):'')).join(' | '));if(i===1)NU('C');}}else{if(q==='tiempos'){L[0].pone(0,15);L[0].pone(1,3);L[1].pone(0,60);await CORRE(3000);console.log('elegido',L.map(P=>P.cf.join('/')).join(' '));}L[1].empieza();const x=L[1].g;L[0].empieza();if(x)console.log('MAL empezo otro');}await CORRE(8000);VER('dos');
 if(q==='version'){NU('V');await CORRE(20000);VER('con uno de otra version');AV();console.log('  V ve:',L[2].es,'mundo',!!L[2].M,'jefe',L[2].jefe()===L[2].id);L.pop();await CORRE(20000);}
 if(q==='entra'){for(const n of'CDEFGH'){NU(n);await CORRE(9000);}VER('ocho');NU('Z');await CORRE(15000);VER('noveno afuera');L.pop();await CORRE(90000);VER('sigue');AV();}

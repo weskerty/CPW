@@ -180,12 +180,12 @@ export class Partida{
   }
   async conecta(cod,du){
     this.sal_();this.tira();this.du=!!du;this.ln=!!cod&&RD_PU(cod);this.cf=[0,0];const V=this.vz=VZ1({ctx:()=>{this.o.so.abre();return{c:this.o.so.c,g:this.o.so.z};},on:()=>this.UI.voz(),lejos:1e6,cerca:1e6});
-    const R=this.red=(this.o.local?LO1:RD1)({j:JU,v:this.vr,max:RG_MAX,ms:15000,entra:p=>{this.soy();this.UI.gente();R.a(p,this.soyyo());},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod&&!this.ln){this.UI.aviso('Sala llena');this.UI.salir();}else this.otra('Sala llena');},aj:p=>this.ot.has(p),ca:()=>this.ln&&this.ot.size});
-    try{cod?await R.entrar(cod,this.ln):await R.jugar();if(this.ln&&this.red===R)setTimeout(()=>{if(this.red===R&&!R.gente.length)this.otra('No hay nadie en esa sala');},14000);}catch(e){this.UI.aviso('Error Conexion '+(e.message||e));}
+    const R=this.red=(this.o.local?LO1:RD1)({j:JU,v:this.vr,max:RG_MAX,ms:15000,entra:p=>{this.soy();this.UI.gente();R.a(p,this.soyyo());},sale:p=>this.sale(p),dato:(p,d)=>this.dato(p,d),conecta:(p,c)=>V.une(p,c),sala:c=>{this.UI.sala(c,R.publica);},lleno:()=>{if(cod&&!this.ln){this.UI.aviso('Sala llena');this.UI.salir();}else this.muda('Sala llena');},aj:p=>this.ot.has(p),ca:()=>this.ln&&this.ot.size});
+    try{cod?await R.entrar(cod,this.ln):await R.jugar();if(this.ln&&this.red===R)setTimeout(()=>{if(this.red===R&&!R.gente.length)this.muda('No hay nadie en esa sala');},14000);}catch(e){this.UI.aviso('Error Conexion '+(e.message||e));}
     if(this.red===R)this.soy();
   }
   soy(){const y=this.red?.yo;if(!y||this.id===y)return;const j=this.M?.S.j.find(j=>j.id===this.id);if(j&&this.pra)j.id=y;this.id=y;}
-  otra(t){if(this.ln)this.UI.aviso(t+': buscando otra partida');this.ln=false;this.red?.jugar();}
+  muda(t){if(this.ln)this.UI.aviso(t+': buscando otra partida');this.ln=false;this.red?.jugar();}
   sal_(){this.vz?.fin();this.vz=null;this.red?.fin();this.red=null;this.ps.clear();this.ot.clear();this.g=0;this.id='yo';this.pen=[];this.cu=0;}
   di(x){this.red?.todos({k:'c',x});this.UI.dijo(this.id,this.o.nombre(),x);}
   gesto(x){this.red?.todos({k:'m',x});this.UI.gesto(this.id,x);}

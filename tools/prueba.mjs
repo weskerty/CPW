@@ -1,3 +1,7 @@
+import{execFileSync}from'node:child_process';
+for(const f of['Bot','Mando','Mundo','Partida','Sonido','Vista'])for(const c of fs.readFileSync(new URL(`../src/${f}.js`,import.meta.url),'utf8').split(/^export class /m).slice(1)){const v=new Set();for(const m of c.split(/^}/m)[0].matchAll(/^  (?:async |static )?((?:get |set )?[A-Za-z_]\w*)\s*\(/gm)){if(v.has(m[1]))throw new Error('Error Metodo repetido '+f+' '+m[1]);v.add(m[1]);}}
+if(!process.argv[4])console.log(execFileSync(process.execPath,[new URL('./salas.mjs',import.meta.url).pathname,'sigue'],{encoding:'utf8'}).trim());
+if(process.argv[2]==='sigue')process.exit();
 import fs from 'fs';import{Mundo,MU_LISTO}from'../src/Mundo.js';import{RG_LISTA,RG_ROTAS,RG_ARMAS}from'../src/Reglas.js';
 await MU_LISTO;const RE=JSON.parse(fs.readFileSync(new URL('../recursos/mapas.json',import.meta.url)));
 const n=+process.argv[2]||4,T=+process.argv[3]||6000,maps=process.argv[4]?[process.argv[4]]:Object.keys(RE.m);let s=7;const RN=()=>(s=(s*1103515245+12345)&0x7fffffff)/0x7fffffff;
