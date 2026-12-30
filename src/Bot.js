@@ -1,7 +1,7 @@
 import RP from '../lib/rapier/rapier.mjs';
 import{RG_ARMAS as AR,RG_LISTA,RG_ROTAS}from'./Reglas.js';
 const{abs,cos,sin,atan2,PI,random:RD,round,hypot,max,min}=Math,GR=(65535<<16)|(1|2|16),PG=(65535<<16)|(1|2|4|16);
-export const BO_N=['Pingu Fuego','Aleta Loca','Pico Duro','Don Hielo','Nevado','Patin','Copito','Iglu'];
+export const BO_N=['Pluma Fuego','Aleta Loca','Pico Duro','Don Hielo','Nevado','Patin','Copito','Iglu'];
 const NB=['nuke','mbaz','mort','crac','frag','perf','molo','niev','gato','choc','pmor','glob','mina','abro','goo','kami','doom','mega','arti','tala','caza','grana','raci','cind','limo','dina','pega','lgra'],NA=['pist','esco','fran','mini','saco','lase','riel','rayo','guad','vaci','llam','plas','espe','beng','conf'];
 export class Bot{
   constructor(){this.k='';}

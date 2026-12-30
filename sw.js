@@ -1,5 +1,5 @@
 importScripts('lista.js');
-const L=self.LS,B=new URL('./',location).href,N=new URL(B).pathname.split('/')[1]||'juego',T=N+'-nueva',TG='partida'+new URL(B).pathname,ES=/\.(html|css|js|mjs|json|ttf)$|^recursos\/(laminas|suelo|ui)\//;
+const L=self.LS,B=new URL('./',location).href,N=new URL(B).pathname.split('/')[1]||'juego',T=N+'-nueva',TG='partida'+new URL(B).pathname,ES=/\.(html|css|js|mjs|json|ttf|woff2)$|^recursos\/(laminas|suelo|ui)\//;
 let AL=new AbortController();
 const HA=async b=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',b),0,8)].map(x=>x.toString(16).padStart(2,'0')).join('');
 const LI=async c=>(await(await c.match(B+'lista'))?.json())||{};

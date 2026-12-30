@@ -26,7 +26,7 @@ export function VS_EMOTE(g,k,t,z=1){
   if(LA.fx.s['e'+k])return LA.fx.pinta(g,'e'+k,min(59,t*24));
   g.save();g.scale(z,z);g.translate(0,-8-min(1,t*4)*10);g.rotate(sin(t*7)*.14);g.font='26px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText(PI_.em[k],0,0);g.restore();
 }
-class Pingu{
+class Ave{
   constructor(V,i){
     this.V=V;this.i=i;this.c=new CO();this.g=new CO();this.h=[];this.g.sortableChildren=true;
     this.m=new CO();this.co=VS_COL[V.col(i)];
@@ -267,7 +267,7 @@ export class Vista{
       else if(k==='dano'){const p=this.pg.get(a),q=this.en(S.j[a],1);this.num(q[0],q[1]-34,'-'+b,a===this.yo?0xff6a5a:0xffe14a,min(1.5,.75+b/70));if(p&&S.j[a].b!=null&&!p.un?.startsWith('tira')&&b>7)p.toca('duele');if(b>9||Math.random()<.3)so('duele',q[0],q[1]);}
       else if(k==='muere'){const p=this.pg.get(a);if(d==='fuera')this.vuela(S.j[a],b,min(c,S.a-60));else if(d==='agua'){so('ahoga',b,c);this.agua(b,S.a,10);if(p)p.un=null;}else{so('muere',b,c);p?.toca('muere');}if(h){const q=this.en(S.j[f],1);this.num(q[0],q[1]-58,'+'+h,0xffd23f,1.5);so('punto',q[0],q[1]);}}
       else if(k==='nace'){this.pg.get(a)?.toca('nace');so('nace',b,c,.6);this.P(F,'portal',b,c,0,0,{v:.6,z:.35,an:44});}
-      else if(k==='tiro'){const p=this.pg.get(a),A=AR[b];p?.toca('tira_'+A.q);so(A.so,...this.en(S.j[a],1),1,A.du||0);this.u=1;if(A.q[0]==='a'){const q=this.en(S.j[a],1),g=c*PI/18000;this.P(F,'trozo_smoke',q[0]+cos(g)*40,q[1]+sin(g)*40,cos(g)*60,sin(g)*60,{v:.5,dz:1.6,z:.7});}}
+      else if(k==='tiro'){const p=this.pg.get(a),A=AR[b];p?.toca('tira_'+A.q);so(A.so,...this.en(S.j[a],1),1,A.du||0);this.u=1;if(A.q[0]==='a'){const q=this.en(S.j[a],1),g=c*PI/18000;this.P(F,'humo_2',q[0]+cos(g)*40,q[1]+sin(g)*40,cos(g)*60,sin(g)*60,{v:.5,dz:1.6,z:.7});}}
       else if(k==='rayo'){if(f==='elec'){const n=max(3,hypot(c-a,d-b)/26|0);let x=a,y=b;for(let i=1;i<=n;i++){const g=i<n?RN(-13,13):0,X=a+(c-a)*i/n+g,Y=b+(d-b)*i/n-g;this.ry.push({k:'y',x,y,X,Y,c:i&1?0xbfeaff:0xfff36a,w:4,t:0,v:.34});x=X;y=Y;}}else this.ry.push({k:'y',x:a,y:b,X:c,Y:d,c:f==='bala'?0xffffff:f==='riel'?0x6ad8ff:f==='orbi'?0xff5a3a:0xff4ad0,w:f==='bala'?1.6:f==='orbi'?22:5,t:0,v:f==='bala'?.09:f==='espejo'?.5:.22});if(f==='blip')so('laserc',a,b,1,0);}
       else if(k==='pum')so(c,a,b,1,0);
       else if(k==='usa'){const q=this.en(S.j[a],1);so(AR[b].so,q[0],q[1]);this.icono(q[0],q[1]-46,b);for(let i=0;i<10;i++)this.P(F,'estrella_'+(1+i%2),q[0],q[1],RN(-120,120),RN(-190,-20),{g:260,z:.6,v:.8,r:RN(-6,6),tint:b==='cura'?0x8dff6a:b==='escu'?0x7fe3ff:0xffd23a});}
@@ -333,7 +333,7 @@ export class Vista{
   calidad(b,r){if(this.baja===b&&this.real===r)return;this.baja=VS_OP.baja=b;this.real=VS_OP.real=r;this.md=null;if(!this.A)return;this.A.renderer.resolution=min(b?1:2,devicePixelRatio||1);this.A.resize();if(this.M&&!this.fj){const c={...this.cam};this.mundo(this.M).then(()=>{});Object.assign(this.cam,c);}}
   cuadro(dt,k){
     const M=this.M;this.t+=dt;if(!M)return;this.mide(dt);const S=M.S,t=this.t;
-    S.j.forEach((j,i)=>{let p=this.pg.get(i);if(!p)this.pg.set(i,p=new Pingu(this,i));const q=j.b!=null?this.en(j,k):[j.x,j.y,0];p.ver(j,q[0],q[1],q[2]);});
+    S.j.forEach((j,i)=>{let p=this.pg.get(i);if(!p)this.pg.set(i,p=new Ave(this,i));const q=j.b!=null?this.en(j,k):[j.x,j.y,0];p.ver(j,q[0],q[1],q[2]);});
     const yw=S.a-M.M.a;this.agu.y=yw;this.wb.y=S.a-(this.wb.U?0:42);this.clima(dt);const Vv=new Set();
     if(this.lis===M)for(const e of S.e){
       Vv.add(e);let v=this.tv.get(e);const o=M.M.e[e.o]||{p:e.p[0][0].map(z=>z/K),x:PI_.mu,m:'ice',g:0,c:[60,70,80]};

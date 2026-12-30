@@ -11,7 +11,8 @@ Batallas por turnos de pinguinos en el navegador: 2 a 8 jugadores, sin servidor,
 - Mejores jugadas: tus 10 ultimas, para ver o bajar en video.
 - Aviso cuando la busqueda encuentra partida y no estas mirando.
 - Mas de 190 prendas: gorras, sombreros, lentes, remeras, capas y calzado.
-- 53 mapas y mapas al azar en 11 ambientes, iguales para todos los de la sala.
+- 78 mapas, 25 de ellos del juego original, y mapas al azar en 11 ambientes, iguales para todos los de la sala.
+- Comparte la busqueda publica con [Pinguinos Pandilleros](https://github.com/weskerty/MCPW), la version con arte propio. Los mapas originales quedan para la practica y las salas privadas.
 - En una sala privada, quien la crea elige tiempos, mapas, equipos, gravedad baja, una sola arma o que suba el agua.
 - Modo todos a la vez, en salas privadas: sin turnos, por tiempo, y el suelo no se rompe.
 - Fondos con fotos reales, agua con luz y olas, y graficos livianos que se activan solos en equipos lentos.

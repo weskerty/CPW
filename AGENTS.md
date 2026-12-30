@@ -14,6 +14,7 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 - El turno dura 20 segundos siempre (`RG_TURNO`), salvo que el creador de una sala privada elija otro.
 - Codigo sin comentarios, con nombres cortos y prefijo por archivo (`RG_` reglas, `MU_` mundo, `MP_` mapas, `VS_` vista, `FN_` fondo, `PA_` partida). Textos del juego sin acentos.
 - Cambios chicos: editar lo necesario, no reescribir archivos.
+- Este juego comparte salas con otro: el motor es el mismo archivo por archivo en los dos repos. Antes de tocar `src/`, `lib/`, `mapas/` o `tools/`, lee "Dos juegos, un motor".
 - Solo recursos con licencia que permita redistribuir. Autor, enlace y licencia van en el `LICENCIA.md` de su carpeta.
 
 ## Archivos
@@ -30,6 +31,9 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Editor.js` | El editor de mapas. Se baja solo cuando se abre |
 | `src/Repite.js` | Muestra una jugada guardada y graba su video. Se baja solo cuando se abre |
 | `src/Revisa.js` | Revisa todo lo que llega de otros jugadores o de un archivo |
+| `src/Piel.js` | Propio de cada juego: nombre, textos, armas (nombre y frase), emotes, colores, letras y clave de guardado |
+| `src/Pose.js` | Propio de cada juego: como se arma y se mueve el pinguino |
+| `src/Lamina.js` | Hojas de dibujos |
 | `src/Vista.js` | Dibujo con PixiJS: terreno, pinguinos, efectos, camara |
 | `src/Fondo.js` | Cielos y paisajes de los temas nuevos, dibujados por codigo |
 | `src/Agua.js` | Agua, lava y brea con WebGL |
@@ -37,13 +41,36 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
 | `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
-| `recursos/mapas.json` | Los 25 mapas del juego original y las medidas de los objetos |
+| `recursos/mapas.json` | Solo en este repo: los 25 mapas del juego original y sus 4 temas. No salen en la busqueda publica |
 | `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
 | `recursos/temas.json` | Los temas: texturas, cielo, fondo, liquido, clima |
 | `recursos/texturas/` | Texturas CC0 de Poly Haven |
 | `recursos/fondos/` | Fotos panoramicas CC0 de Poly Haven |
 | `sw.js` | Guarda el juego en el equipo y baja solo lo que cambio |
 | `tools/` | Pruebas y herramientas |
+
+## Dos juegos, un motor
+
+Este juego y su mellizo son dos webs con arte y nombre distintos, y la gente de las dos se encuentra en la misma busqueda. Para eso los dos simulan exactamente lo mismo.
+
+| Que | Donde | Regla |
+|---|---|---|
+| Motor | `src/` menos `Piel.js`, `Pose.js` y `estilo.css`; `lib/`, `mapas/`, `sw.js`, `tools/*.mjs`, `tools/*.html`, `.github/`, `recursos/texturas`, `recursos/fondos`, `recursos/temas.json`, `recursos/nuevos.json` | Igual en los dos repos, byte por byte |
+| Piel | `src/Piel.js`, `src/Pose.js`, `src/estilo.css`, `index.html`, `app.json`, `fuentes/`, el resto de `recursos/`, `tools/*.py` | De cada juego |
+
+Para cambiar algo del motor:
+
+1. Cambialo en un repo y probalo.
+2. `node tools/motor.mjs ../otro_repo copia` lo pasa al otro. Sin `copia` solo compara, y falla si hay diferencias.
+3. Subi los dos repos seguidos, con menos de 5 minutos entre uno y otro.
+
+Al publicar, `node tools/motor.mjs web` compara contra el otro repo en GitHub (su numero esta en `PI.otro`), espera hasta 5 minutos y, si siguen distintos, no publica. Si un solo juego cambia reglas o mapas, su version cambia y las dos webs dejan de encontrarse.
+
+- La sala publica se llama `JU` en `src/Partida.js`. Es la misma en los dos.
+- Ropa y emotes viajan por numero: el 5 de una web es el 5 de la otra, con otro dibujo. Las listas de `recursos/ropa.json` tienen el mismo largo en los dos juegos: si sumas una prenda en uno, suma su par en el otro.
+- El motor no nombra a ningun juego ni trae textos de armas: eso va en `Piel.js`.
+- Un juego puede tener mapas que el otro no (`recursos/mapas.json`, y `ex:1` en `Piel.js`). Nunca salen en publica. En una sala privada salen solo si todos los tienen; si alguien sin ellos entra a mitad, se le explica y juega la proxima.
+- `node tools/salas.mjs mixta` prueba todo esto con jugadores de las dos webs.
 
 ## Lo mas importante: que de igual en todos los equipos
 
@@ -67,6 +94,8 @@ node tools/mapas.mjs mi_mapa    revisa uno solo
 node tools/prueba.mjs sigue     juega 4 partidas seguidas en practica, sala publica y privada
 node tools/prueba.mjs 8 2600    juega con 8 en cada mapa, tres copias a la vez, y avisa si alguna da distinto
 node tools/salas.mjs entra      entra gente a mitad de partida; tambien: final, trampa, cae, version, tiempos
+node tools/salas.mjs mixta      jugadores de las dos webs en la misma sala
+node tools/motor.mjs ../otro    compara el motor con el del otro juego
 node tools/dentro.mjs 5000 1    busca pinguinos que queden dentro del terreno
 node tools/nacer.mjs            reaparicion en mapas muy rotos
 node tools/malos.mjs            datos malos de otros jugadores y archivos rotos
@@ -85,7 +114,7 @@ Si ya lo habias abierto, el juego guarda la version anterior: toca "Version nuev
 
 ## Publicar
 
-Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre las pruebas `sigue` y `malos`, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
+Cada commit en `main` se publica solo con `.github/workflows/web.yml`: revisa los mapas, corre las pruebas `sigue`, `mixta` y `malos`, compara el motor con el del otro juego, calcula la version y sube la pagina. Si algo falla no se publica y queda la version anterior.
 
 La version de reglas sale de un hash de los archivos que lista `tools/lista.mjs`. Dos versiones distintas no se mezclan en la busqueda publica. Si agregas un archivo que afecta la simulacion, sumalo a esa lista. Un cambio de dibujo no separa salas.
 
@@ -108,7 +137,7 @@ Coordenadas: `x` crece a la derecha, `y` crece hacia abajo. Un pinguino mide 44 
   {"puente":[430,500,800,500,16]},
   {"caja":[700,650,100,300],"x":"castillo","g":0}
  ],
- "o": [["cube_medium","wood",350,392]]
+ "o": [["caja_m","wood",350,392]]
 }
 ```
 
@@ -151,7 +180,7 @@ Opciones de cada forma:
 | `f` | Con 1 es pared de fondo: se ve oscura y no choca |
 | `c` | Color `[rojo, verde, azul]`: negativo oscurece, positivo aclara |
 
-Figuras para `o`: `ball_small`, `ball_medium`, `cube_small` (26), `cube_medium` (52), `cube_large` (100), `triangle_small`, `triangle_medium`, `rectangle_medium` (100x52), `rectangle_large` (192x52), `plank_small`, `plank_medium`, `plank_large`. Materiales: `wood`, `ice`, `stone`, `metal`. La `x,y` es el centro: un `cube_medium` sobre un piso en `y=420` va en `y=392`.
+Figuras para `o`: `bola_c` (26), `bola_m` (52), `caja_c` (26), `caja_m` (52), `caja_g` (100), `cuna_c`, `cuna_m`, `bloque_m` (100x52), `bloque_g` (192x52), `tabla_c` (144x30), `tabla_m` (192x30), `tabla_g` (396x30). Materiales: `wood`, `ice`, `stone`, `metal`. La `x,y` es el centro: una `caja_m` sobre un piso en `y=420` va en `y=392`.
 
 Consejos: que se pueda caminar o saltar entre las partes, que haya al menos 8 pisos planos de 60 de ancho, dejar 110 libres arriba de cada piso, y no poner bolas en pendientes.
 
@@ -165,7 +194,7 @@ Se suma una entrada en `recursos/temas.json`:
 - `fondo`: capas de lejos a cerca `[figura, color, velocidad, alto]`. Las figuras estan en `FIG` de `src/Fondo.js`.
 - `fo`: fotos de fondo de `recursos/fondos`, sin `.webp`. Cada mapa usa una, siempre la misma, segun su nombre. Si no hay foto, o el jugador elige fondos dibujados, se usa `fondo`.
 - `tx`: juegos de texturas. Cada uno cambia un nombre de `x` por otro archivo de `recursos/texturas`; con `g:` adelante cambia el borde. Solo cambia el dibujo, no la fisica.
-- `clima`: `nieve`, `hojas`, `otono`, `brasas`, `polvo` o vacio. `amb`: sonido de fondo de uno de los cuatro temas originales.
+- `clima`: `nieve`, `hojas`, `otono`, `brasas`, `polvo` o vacio. `amb`: sonido de fondo: `bosque`, `frio`, `roca` o `seco`.
 - `part`: colores de los pedazos que saltan. `o`: materiales de los objetos en mapas al azar. `tipos`: formas de mapa al azar que usa (`TIPO` en `src/Mapas.js`). Sin `tipos` no sale en los mapas al azar.
 
 Una textura nueva: imagen cuadrada que se repita sin cortes, 384x384, en `recursos/texturas/nombre.webp`, y su linea en `LICENCIA.md`.
@@ -190,11 +219,11 @@ La ropa nueva se dibuja en `tools/ropa.py`, en SVG dentro del mismo archivo, y s
 
 ## Armas
 
-Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `n` nombre, `i` icono, `s` dibujo, `q` como la agarra, `t` tipo (`p` con potencia, `a` directo, `o` elige lugar), `m` municion, `so` sonido y `e` lo que hace. Dentro de `e`: `P` proyectil, `R` rayo de ese alcance, `X` golpe, `c` cantidad, `d` pausa entre tiros, `f` apertura en grados, `v` velocidad minima y maxima.
+Cada linea de `RG_ARMAS` en `src/Reglas.js` es un arma: `q` como la agarra (`al` arma larga, `ac` corta, `og` grande al hombro, `oc` chica en la mano, `pu` puno), `t` tipo (`p` con potencia, `a` directo, `o` elige lugar), `m` municion, `so` sonido y `e` lo que hace. Dentro de `e`: `P` proyectil, `R` rayo de ese alcance, `X` golpe, `c` cantidad, `d` pausa entre tiros, `f` apertura en grados, `v` velocidad minima y maxima.
 
 `bum(dano, radio, empuje, crater minimo, crater maximo, opciones)` es una explosion. En un proyectil, `g` es cuanto pesa, `b` cuanto rebota, `k` como explota (`t` al tocar, `r` por tiempo, `b` cualquiera), `t` su duracion y `a` lo que pasa al explotar. Las claves que esten en `RG_ROTAS` salen en gris y no se pueden usar.
 
-`d` es la frase que ve el jugador al elegirla. Con `li:1` es una ayuda (tipo `u`): se usa desde el panel, una por turno, y no gasta el tiro; `U` dice que cambia (`v` vida, `es` escudo, `fz` fuerza, `po` pogo) y lo aplica `USA` en `src/Mundo.js`.
+El nombre y la frase van en `armas` de `src/Piel.js`, el icono en `recursos/iconos/<clave>.webp` y el dibujo en la hoja `ar`: `m_<clave>` en la mano y `p_<clave>` volando. Con `li:1` es una ayuda (tipo `u`): se usa desde el panel, una por turno, y no gasta el tiro; `U` dice que cambia (`v` vida, `es` escudo, `fz` fuerza, `po` pogo) y lo aplica `USA` en `src/Mundo.js`.
 
 Comportamientos de un proyectil, todos en `PROY`: `D` taladra, `H` persigue, `ca` se abre al caer, `pe` se pega, `mi` queda de trampa entre turnos (`r` distancia, `e` espera, `u` usos, `y` tambien salta con su dueno), `bu` va y vuelve, `ll` lleva al que dispara, `cada` golpea cada tantos cuadros. En un rayo: `pa` atraviesa, `rb` rebota, `sa` salta a otros rivales. En `e`: `re` empuja para atras al que dispara, `O` cae del cielo, `T` teletransporta. En una explosion: `am` no toca a su dueno, `st` deja un estado (`fu` fuego, `ac` acido, `ga` gas, `hi` hielo, `pe` pegote, `ma` mareo).
 
@@ -245,11 +274,11 @@ Con `cf[7]` en 1 no hay turnos: la fase es `libre` y todos se mueven y disparan 
 
 ## Mapas propios
 
-Los mapas hechos en el juego se guardan en el navegador (`localStorage`, clave `cpw_mm`). Viajan a los demas dentro del nombre del mapa: `mio-` y despues el JSON. `MP_VALE` en `src/Mapas.js` revisa todo lo que llega de otro jugador y descarta lo que no reconoce; si sumas un campo al formato, controlalo ahi. En una sala privada se eligen con Mapas: Propios, y usa los de quien creo la sala.
+Los mapas hechos en el juego se guardan en el navegador (`localStorage`, clave `mm` con el prefijo de `PI.id`). Viajan a los demas dentro del nombre del mapa: `mio-` y despues el JSON. `MP_VALE` en `src/Mapas.js` revisa todo lo que llega de otro jugador y descarta lo que no reconoce; si sumas un campo al formato, controlalo ahi. En una sala privada se eligen con Mapas: Propios, y usa los de quien creo la sala.
 
 ## Mejores jugadas
 
-`Partida.graba` guarda una foto de la partida al empezar cada turno y las jugadas que siguen. De cada partida queda el turno propio con mas dano, y `Entra.js` lo guarda comprimido en el navegador (`localStorage`, clave `cpw_mj`), hasta 10. No es video: `Repite.js` vuelve a simular esas jugadas en otra copia de `Mundo`. El video se graba solo si el jugador lo pide.
+`Partida.graba` guarda una foto de la partida al empezar cada turno y las jugadas que siguen. De cada partida queda el turno propio con mas dano, y `Entra.js` lo guarda comprimido en el navegador (`localStorage`, clave `mj` con el mismo prefijo), hasta 10. No es video: `Repite.js` vuelve a simular esas jugadas en otra copia de `Mundo`. El video se graba solo si el jugador lo pide.
 
 Si cambia la fisica o un arma, una jugada vieja puede dar otra cosa. Por eso se guarda la huella final: al abrirla se simula entera y, si no coincide, avisa. Si ya no se puede leer, tambien avisa. `node tools/prueba.mjs sigue` controla que la repeticion de la misma huella.
 
