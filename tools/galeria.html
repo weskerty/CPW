@@ -11,7 +11,7 @@ try{
     const M=new Mundo(VS_R.mapas,{m:n,r:7,j:Array.from({length:+q.get('j')||4},(_,i)=>({id:'p'+i,n:'P'+(i+1)}))});for(let i=0;i<70;i++)M.paso(0,[]);
     if(q.has('roto'))for(let i=0;i<14;i++){const x=M.RN()*M.M.w,y=M.RN()*M.M.a;M.XP(x,y,{x:[1,150,100,60,90]},0);for(let k=0;k<12;k++)M.paso(0,[]);}
     await V.mundo(M);V.foto();V.foto();const m=M.M,z=Math.min(960/(m.w+60),560/(m.a+210)),c=q.has('cerca');V.fj=c?[M.S.j[0].x,M.S.j[0].y,1.25]:[m.w/2,m.a+110-280/z,z];
-    await new Promise(r=>setTimeout(r,+q.get('esp')||350));for(let i=0;i<4;i++)V.cuadro(.1,1);V.A.render();const g=document.createElement('img');g.src=V.A.canvas.toDataURL('image/jpeg',.85);const f=document.createElement('figure');f.append(g,(m.n||'')+' '+n+' '+m.t+' '+JSON.stringify(V.vr||'')+' '+(m.q||'')+' '+m.w+'x'+m.h+' lugares '+m.s.length);document.querySelector('#G').append(f);M.libre();V.M=null;E.textContent=n;await new Promise(r=>setTimeout(r,30));
+    V.cuadro(0,1);await new Promise(r=>setTimeout(r,+q.get('esp')||350));for(let i=0;i<4;i++)V.cuadro(.1,1);V.A.render();const g=document.createElement('img');g.src=V.A.canvas.toDataURL('image/jpeg',.85);const f=document.createElement('figure');f.append(g,(m.n||'')+' '+n+' '+m.t+' '+JSON.stringify(V.vr||'')+' '+(m.q||'')+' '+m.w+'x'+m.h+' lugares '+m.s.length);document.querySelector('#G').append(f);M.libre();V.M=null;E.textContent=n;await new Promise(r=>setTimeout(r,30));
   }
   E.textContent='Listo '+l.length+' webgl '+V.A.renderer.name+' '+(V.wa?.U?'agua nueva':'agua simple');
 }catch(e){E.textContent='Error '+(e.stack||e);}

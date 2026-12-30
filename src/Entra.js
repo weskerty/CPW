@@ -119,7 +119,7 @@ const SALA=()=>{
   b.v.hidden=!(PG.nv&&PA.ot.size);
   if(!PG.pub){PG.tm.replaceWith(PG.tm=TIEMPOS());b.e.disabled=!j||l.length<2;b.o.disabled=!j;}
 };
-const CARTEL=(t,...h)=>{const e=Q('#FI');PG.hj='';if(PG.ab==='juego')CIERRA();GO(e).append(EL('h2',{textContent:t}),...h);e.className='';e.hidden=false;clearTimeout(PG.tf);PG.tf=setTimeout(()=>e.className='ch',3400);so.toca('final');};
+const CARTEL=(t,...h)=>{const e=Q('#FI');PG.hj='';if(['juego','armas','emotes'].includes(PG.ab))CIERRA();GO(Q('#AV'));GO(e).append(EL('h2',{textContent:t}),...h);e.className='';e.hidden=false;clearTimeout(PG.tf);PG.tf=setTimeout(()=>e.className='ch',3400);so.toca('final');};
 const FINAL=()=>{
   const S=PA.M.S,o=PA.orden(),ga=PA.M.GANA(),g=ga.includes(PA.mi);so.toca(g?'fin1':'fin2',.8);
   CARTEL(!ga.length?'Empate':S.cf[6]?(g?'Gano tu equipo':'Gana el equipo '+(S.j[ga[0]].eq?'rojo':'azul')):g?'Ganaste':'Gana '+(S.j[ga[0]].n),EL('div',{c:'ba'},...ga.slice(0,4).map(i=>{const c=EL('canvas');setTimeout(()=>PINTOR(c,3,(x,t)=>VS_PINTA(x,'win',t+i*.3,S.j[i].ro)));return EL('div',{css:'--c:'+VS_CSS[V.col(i)]},c,EL('b',{textContent:S.j[i].n}));})),EL('p',{textContent:'Todos contra todos, ya no suma puntos'}));
