@@ -1,4 +1,4 @@
-import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{MU_LISTO}from'../src/Mundo.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
+import{RE}from'./recursos.mjs';import fs from 'fs';import{Partida}from'../src/Partida.js';import{RG_LISTA,RG_ROTAS}from'../src/Reglas.js';import{Mundo,MU_LISTO}from'../src/Mundo.js';await MU_LISTO;await new Promise(r=>setTimeout(r,200));
 let T=0,id=0;const CO=[],real=setTimeout.bind(globalThis);
 globalThis.performance={now:()=>T};Date.now=()=>1e12+T;
 globalThis.setTimeout=(f,d=0,...a)=>{CO.push({i:++id,t:T+d,f:()=>f(...a)});return id;};
@@ -26,7 +26,8 @@ if(q==='sigue'){
     if(!mal&&vi.some(l=>l.length<4))mal='pocas partidas';
     if(!mal&&N>1&&new Set(vi.map(l=>JSON.stringify(l.slice(0,4)))).size>1)mal='salas distintas '+JSON.stringify(vi.map(l=>l.map(x=>x.slice(0,2))));
     if(!mal&&new Set(L.map(P=>P.red?.sala||'')).size>1)mal='sala distinta';
-    console.log('sigue',modo,mal?'MAL '+mal:'bien',(T/1000|0)+'s',vi[0].map(x=>x[0]).join(' > '));if(mal||ERR.length){console.log(ERR[0]||'');process.exit(1);}
+    let me=0;if(!mal)for(const P of L){const r=P.me;if(!r)continue;const M=new Mundo(RE,JSON.parse(r.f));let d=0,q=0;for(const[m,e]of r.l)for(const x of M.paso(m,e)){if(x[0]==='tiro')q=1;if(!q)continue;if(x[0]==='dano'&&x[1]!==r.i&&!(M.S.cf[6]&&M.S.j[x[1]].eq===M.S.j[r.i].eq))d+=x[2];if(x[0]==='muere'&&x[5]===r.i&&x[1]!==r.i)d+=40;}me=r.d;if(Math.abs(d-r.d)>1e-6)mal='repeticion distinta '+d+' '+r.d;}
+    console.log('sigue',modo,mal?'MAL '+mal:'bien',(T/1000|0)+'s','mejor tiro '+me.toFixed(0),vi[0].map(x=>x[0]).join(' > '));if(mal||ERR.length){console.log(ERR[0]||'');process.exit(1);}
     for(const P of L){P.viva=0;P.sal_();}await CORRE(5000);
   }
   process.exit();

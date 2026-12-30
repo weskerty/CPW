@@ -31,7 +31,7 @@ export const FN_CAPA=(k,col,bru,n)=>{
   if(['montes','picos','volcanes','mesetas','dunas','crateres','castillos','piramides'].includes(k)){
     g.save();g.beginPath();g.moveTo(0,H);for(let x=0;x<=W+3;x+=3)g.lineTo(x,Y(x));g.lineTo(W,H);g.clip();
     const q=CRESTA(r,16,.4);for(let i=0;i<14;i++){g.beginPath();for(let x=0;x<=W;x+=6)g[x?'lineTo':'moveTo'](x,Y(x+(k==='mesetas'?0:i*(i%2?9:-7)))+18+i*(k==='mesetas'?22:30)+q(x*2+i*90)*(k==='dunas'?3:9));g.strokeStyle=i%2?CS(A.map(v=>v*.72),.22):CS(A.map(v=>v*1.3+20),.2);g.lineWidth=k==='mesetas'?9:7;g.stroke();}
-    for(let x=0;x<W;x+=3){const s=(Y(x+16)-Y(x-16))/3.2;if(k!=='dunas'&&abs(s)>1.2){g.fillStyle=s<0?'rgba(255,245,225,.13)':'rgba(10,5,25,.16)';g.fillRect(x,Y(x),3,min(170,30+abs(s)*22));}}
+    const V=['255,245,225,.17','10,5,25,.22'].map(v=>{const q=g.createLinearGradient(0,0,0,230);q.addColorStop(0,`rgba(${v})`);q.addColorStop(1,`rgba(${v.replace(/[^,]+$/,'0')})`);return q;});for(let x=0;x<W;x+=3){const s=(Y(x+16)-Y(x-16))/3.2;if(k!=='dunas'&&abs(s)>.2){g.save();g.translate(x,Y(x));g.globalAlpha=min(1,abs(s)/5);g.fillStyle=V[s<0?0:1];g.fillRect(0,0,3,230);g.restore();}}
     if(k==='picos'&&A[2]>A[0])for(let x=0;x<W;x+=3){const h=H-Y(x);if(h>H*.42){g.fillStyle='rgba(255,255,255,.75)';g.fillRect(x,Y(x),3,(h-H*.42)*.55+sin(x*.21)*7+sin(x*.053)*9);}}
     g.restore();
   }

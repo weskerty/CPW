@@ -49,8 +49,8 @@ export const ED_ABRE=({EL,AVISA,RE,so,d,prueba,cierra,guarda,mios,borra})=>{
   };
   const SUELTA=(x,y)=>{
     const t=OMS()[om],o=[of,t],h=ALTO(RE,o),w=ANCHO(RE,o),P=M.C.slice(0,3).flat(),D=(X,Y)=>P.reduce((n,p)=>{const i=CL.Clipper.PointInPolygon({X:round(X*E),Y:round(Y*E)},p);return i?n+(CL.Clipper.Orientation(p)?1:-1):n;},0)>0;
-    if(M.o.length>=40)return AVISA('Hasta 40 objetos');let Y=y;while(Y<M.a&&!D(x,Y))Y+=3;for(const[f,k,X,q]of M.o)if(abs(X-x)<(w+ANCHO(RE,[f,k]))*.8){const b=q-ALTO(RE,[f,k]);if(b>y-h&&b<Y)Y=b;}
-    if(Y>=M.a)return AVISA('Ahi no hay donde apoyarlo');FOTO();M.o=[...M.o,[of,t,round(x),round(Y-h-1)],...(esp?[[of,t,round(M.w-x),round(Y-h-1)]]:[])];so.toca('ropa',.5);LUG();
+    if(M.o.length>=40)return AVISA('Hasta 40 objetos');let Y=y;while(Y<M.a&&![-.85,-.4,0,.4,.85].some(q=>D(x+q*w,Y)))Y+=3;for(const[f,k,X,q]of M.o)if(abs(X-x)<(w+ANCHO(RE,[f,k]))*.8){const b=q-ALTO(RE,[f,k]);if(b>y-h&&b<Y)Y=b;}
+    if(Y>=M.a)return AVISA('Ahi no hay donde apoyarlo');FOTO();M.o=[...M.o,[of,t,round(x),round(Y-h-1)],...(esp&&abs(M.w-2*x)>w*2.1?[[of,t,round(M.w-x),round(Y-h-1)]]:[])];so.toca('ropa',.5);LUG();
   };
   const OMS=()=>['wood','stone','ice','metal'];
   const XY=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left-r.width/2)/z+cx,(e.clientY-r.top-r.height/2)/z+cy];};
