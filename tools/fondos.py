@@ -11,7 +11,6 @@ L={
 'costa':('simons_town_rocks',),'playa':('spiaggia_di_mondello',),'caleta':('secluded_beach',),'alba_mar':('umhlanga_sunrise',),
 'lago_helado':('winter_lake_01',{'m':('#1b3a63','#7fb4dc','#f6fbff'),'k':.5,'b':1.1}),'campo_helado':('snow_field',{'m':('#1f4270','#86b8de','#ffffff'),'k':.6,'b':1.2}),
 'ceniza':('cape_hill',{'m':('#0d0508','#6b1a12','#ff9a3c'),'k':.8}),'grieta':('valley_of_desolation',{'m':('#0a0406','#5a1a18','#ff8a40'),'k':.75}),
-'luna':('goegap',{'luna':1}),
 'otono':('autumn_park',{'c':1.25}),'colinas':('autumn_hill_view',),'ladera':('blaubeuren_hillside',{'c':1.1}),
 'ruina':('zavelstein',),'castillo':('castel_st_angelo_roof',),
 'noche_ciudad':('shanghai_bund',),'puerto':('golden_bay',),'torres':('canary_wharf',),'ocaso':('the_sky_is_on_fire',),
