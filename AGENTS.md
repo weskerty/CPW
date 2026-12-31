@@ -41,7 +41,7 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Ruleta.js` | La animacion que muestra el mapa y el modo sorteados |
 | `src/Emote.js` | Nombres de los emotes, y los emotes con video de Pinguinos Pandilleros. Aca los videos no se usan |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
-| `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
+| `lib/` | Librerias: temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
 | `recursos/mapas.json` | Solo en este repo: los 25 mapas del juego original y sus 4 temas. No salen en la busqueda publica |
 | `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
@@ -342,7 +342,8 @@ No hay servidor: todo lo que llega por la red, de un archivo o de un enlace lo p
 - Para buscar una clave que vino de afuera usa `Object.hasOwn`, no `objeto[clave]` solo.
 - Lo que se descomprime tiene tope de tamano (`MU_ABRE`).
 - El texto se muestra con `textContent` o como texto de PixiJS. Nunca `innerHTML`, `eval` ni `new Function`.
-- Ningun codigo se baja de otro sitio. Las librerias van en `lib/`.
-- `index.html` tiene una politica de contenido cerrada. Si sumas un relay en `SL_PV` (`lib/Salas.js`), sumalo tambien ahi. No agregues `unsafe-eval` ni `unsafe-inline`: PixiJS anda sin eso gracias a `lib/pixi-csp.mjs`, que sale del mismo paquete y version que `lib/pixi.mjs`.
+- Ningun codigo se baja de otro sitio. Las librerias van en `lib/`, menos la red (abajo).
+- Red y voz: [P2P](https://github.com/weskerty/P2P), compartida por todos los juegos. `Partida.conecta` la importa de `../P2P/1/p2p.js` del mismo dominio, siempre la ultima, recien al entrar en linea: practicar anda sin ella. NO copiarla aca: un arreglo va en ese repo y le llega a todos. Para probar salas en tu equipo, clona P2P al lado de este repo y servi la carpeta de arriba; `?local=1` no la usa.
+- `index.html` tiene una politica de contenido cerrada. Tiene que permitir los relays de `SL_PV` de P2P: `tools/malos.mjs` lo compara con la publicada. No agregues `unsafe-eval` ni `unsafe-inline`: PixiJS anda sin eso gracias a `lib/pixi-csp.mjs`, que sale del mismo paquete y version que `lib/pixi.mjs`.
 
 `node tools/malos.mjs` prueba todo esto con partidas alteradas, mensajes basura y archivos rotos, y falla si algo entra o si una partida buena se rechaza. Con `todo` recorre todos los mapas. Corre en cada publicacion.

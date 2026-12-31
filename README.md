@@ -54,6 +54,6 @@ La direccion del juego con `#CODIGO` al final abre esa sala, en cualquier domini
 - [pantela002/crazy-prenguin-wars](https://github.com/pantela002/crazy-prenguin-wars), el remake del que salen los recursos ordenados.
 - Texturas de `recursos/texturas`: [Poly Haven](https://polyhaven.com), CC0. La lista esta en su `LICENCIA.md`.
 - Red, salas y voz: [GrandAnadie](https://github.com/weskerty/GrandAnadie).
-- [PixiJS](https://pixijs.com), [Rapier](https://rapier.rs), Clipper, noble.
+- [PixiJS](https://pixijs.com), [Rapier](https://rapier.rs), Clipper, [P2P](https://github.com/weskerty/P2P).
 
 Proyecto de fans, no comercial, sin relacion con Digital Chocolate.
