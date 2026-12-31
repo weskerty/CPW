@@ -79,7 +79,7 @@ Al publicar, `node tools/motor.mjs web` compara contra el otro repo en GitHub (s
 
 ## Emotes
 
-Son 16 dibujos: el boton sale de `recursos/emotes/0.webp` a `15.webp`, la animacion de `e0` a `e15` en `recursos/laminas/fx`, el sonido de `e_0_` a `e_15_` y el nombre de `em` en `src/Piel.js`. Este juego no lleva videos: los emotes con video son solo de Pinguinos Pandilleros y se prenden con `vi` en su `Piel.js`. Sin `vi` no se pide `emotes/emotes.json` ni nada de esa carpeta.
+Son 16 dibujos: el boton sale de `recursos/emotes/0.webp` a `15.webp`, la animacion de `e0` a `e15` en `recursos/laminas/fx`, el sonido de `e_0_` a `e_15_` y el nombre de `em` en `src/Piel.js`. Este juego no lleva videos: los emotes con video son solo de Pinguinos Pandilleros y se prenden con `vi` en su `Piel.js`. Un emote de aquel que no sea de los 16 aca no muestra nada. Sin `vi` no se pide `emotes/emotes.json` ni nada de esa carpeta.
 
 ## Lo mas importante: que de igual en todos los equipos
 
