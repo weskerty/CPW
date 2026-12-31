@@ -39,11 +39,10 @@ Juego por turnos de 2 a 8 pinguinos, en el navegador, sin servidor y sin compila
 | `src/Agua.js` | Agua, lava y brea con WebGL |
 | `src/Guarda.js` | Recarga si el navegador mezclo archivos de dos versiones |
 | `src/Ruleta.js` | La animacion que muestra el mapa y el modo sorteados |
-| `src/Emote.js` | Emotes con video: baja, muestra y hace sonar los de `emotes/` |
+| `src/Emote.js` | Nombres de los emotes, y los emotes con video de Pinguinos Pandilleros. Aca los videos no se usan |
 | `src/Sonido.js`, `src/Mando.js`, `src/Local.js` | Sonido, mando y vibracion, red de mentira para probar en una sola maquina |
 | `lib/` | Librerias: red y voz (`Red.js`, `Salas.js`, `Voz.js`), temporizador (`Pulso.js`, `hilo.js`), Rapier, PixiJS, Clipper |
 | `mapas/` | Un archivo por mapa nuevo |
-| `emotes/` | Videos cortos con sonido para los emotes. No es motor: cada juego puede tener los suyos |
 | `recursos/mapas.json` | Solo en este repo: los 25 mapas del juego original y sus 4 temas. No salen en la busqueda publica |
 | `recursos/nuevos.json` | Lo genera `tools/mapas.mjs` con lo que hay en `mapas/`. No se edita a mano |
 | `recursos/temas.json` | Los temas: texturas, cielo, fondo, liquido, clima |
@@ -72,21 +71,15 @@ Para cambiar algo del motor:
 Al publicar, `node tools/motor.mjs web` compara contra el otro repo en GitHub (su numero esta en `PI.otro`), espera hasta 5 minutos y, si siguen distintos, no publica. Si un solo juego cambia reglas o mapas, su version cambia y las dos webs dejan de encontrarse.
 
 - La sala publica se llama `JU` en `src/Partida.js`. Es la misma en los dos.
-- Ropa y emotes viajan por numero: el 5 de una web es el 5 de la otra, con otro dibujo. Las listas de `recursos/ropa.json` tienen el mismo largo en los dos juegos: si sumas una prenda en uno, suma su par en el otro.
+- La ropa viaja por numero: la prenda 5 de una web es la 5 de la otra, con otro dibujo. Las listas de `recursos/ropa.json` tienen el mismo largo en los dos juegos: si sumas una prenda en uno, suma su par en el otro.
+- Los emotes viajan con el nombre del grupo (`g`) y, si es uno de los 16 de siempre, tambien con su numero (`x`), segun el orden de `EO_N` en `src/Emote.js`. Cada web muestra lo suyo: Pinguinos Pandilleros su video y CPW su dibujo. Si a una le falta ese grupo, sale el nombre en un globo de texto.
 - El motor no nombra a ningun juego ni trae textos de armas: eso va en `Piel.js`.
 - Un juego puede tener mapas que el otro no (`recursos/mapas.json`, y `ex:1` en `Piel.js`). Nunca salen en publica. En una sala privada salen solo si todos los tienen; si alguien sin ellos entra a mitad, se le explica y juega la proxima.
 - `node tools/salas.mjs mixta` prueba todo esto con jugadores de las dos webs.
 
-## Emotes con video
+## Emotes
 
-Para sumar uno alcanza con subir el archivo a `emotes/` con el nombre del emote y un numero: `risa3.mp4`. La lista se arma sola al publicar. Nombres, en el orden de los botones: `risa`, `enojo`, `llanto`, `mareo`, `verguenza`, `bien`, `golpe`, `alivio`, `susto`, `ojos`, `burla`, `malvado`, `sueno`, `fiesta`, `estrella`, `duda` (`EO_N` en `src/Emote.js`). Si falta el video de un emote, sale el de siempre.
-
-- Formato: MP4 con H.264 y AAC, cuadrado, de 2 a 4 segundos. Se corta a los 4,2 s, lo que no es cuadrado se recorta al medio, y de mas de 4 MB no entra. Para convertir: `ffmpeg -i original -t 4 -vf "crop='min(iw,ih)':'min(iw,ih)',scale=320:320,fps=24" -c:v libx264 -profile:v main -pix_fmt yuv420p -crf 26 -af loudnorm=I=-15:TP=-1.5 -c:a aac -ac 1 -b:a 72k -movflags +faststart emotes/risa3.mp4`
-- Solo videos propios o con licencia que permita repartirlos. Autor, licencia y enlace van en `emotes/LICENCIA.md`.
-- Si hay varios, sale uno al azar: quien lo manda sortea un numero que viaja con el emote (`n` en el mensaje `m`) y todos muestran el mismo si las dos webs tienen los mismos archivos.
-- Se baja recien cuando alguien lo usa. Si tarda mas de 3 segundos queda el emote comun.
-- Cada jugador puede mandar un video cada 6 segundos, y hay hasta 4 a la vez (2 con graficos livianos); lo que pasa de ahi sale como emote comun. Silenciar a un jugador tambien calla los suyos.
-- El video va siempre mudo y el sonido sale por `Sonido.suena`, porque los telefonos solo dejan sonar lo que pasa por ese canal.
+Son 16 dibujos: el boton sale de `recursos/emotes/0.webp` a `15.webp`, la animacion de `e0` a `e15` en `recursos/laminas/fx`, el sonido de `e_0_` a `e_15_` y el nombre de `em` en `src/Piel.js`. Este juego no lleva videos: los emotes con video son solo de Pinguinos Pandilleros y se prenden con `vi` en su `Piel.js`. Sin `vi` no se pide `emotes/emotes.json` ni nada de esa carpeta.
 
 ## Lo mas importante: que de igual en todos los equipos
 
@@ -125,7 +118,7 @@ Para verlo, servi la carpeta con cualquier servidor estatico (`python3 -m http.s
 - `index.html?mapa=mi_mapa` y Practicar: juega ese mapa contra bots. Tambien vale `?mapa=azar-abc-2`.
 - `tools/galeria.html?m=mi_mapa`: una foto del mapa entero. Con `?todos` muestra todos, con `?azar=12` doce al azar, con `&cerca` de cerca y con `&roto` despues de varias explosiones.
 - `tools/botones.html`: abre los menus a 5 tamanos y avisa si apretar un boton mueve el panel o saca barras; con `?oscuro` simula el modo oscuro. Dentro de un panel, `:active` no debe usar `transform`. La pagina declara `color-scheme: only light` para que Chrome no le cambie los colores.
-- `tools/memes.html`: pasa todos los videos de `emotes/` con 8 pinguinos, dice si alguno no se ve o no suena y cuanto pesa cada cuadro.
+- `tools/memes.html`: solo en Pinguinos Pandilleros. Pasa todos los videos de `emotes/` con 8 pinguinos, dice si alguno no se ve o no suena y cuanto pesa cada cuadro.
 - `tools/corona.html`: dibuja la corona con cada emote y con chat, y avisa si tapa algo. Al agregar algo sobre la cabeza, sumarlo a `Ave.tope`.
 - `tools/mesa.html?n=2&local=1`: dos jugadores en la misma pantalla, sin internet.  Con `&otra=/CARPETA/` el segundo abre la web melliza, si esta en el mismo dominio.
 - `tools/red.html`: dice si la red deja conectar equipos.
