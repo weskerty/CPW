@@ -90,6 +90,6 @@ if __name__=='__main__':
             z=np.asarray(p.resize((s,int(s*.872)),Image.LANCZOS),np.float32)[40:40+A]/255;m=np.minimum(SM(0,120,np.arange(s)),SM(s,s-120,np.arange(s)))[None,:,None];k=(np.arange(s)+i*1024-60)%W;o[:,k]=np.maximum(o[:,k],z*m)
         o=np.clip(o-.045,0,1)*.8;v=CIELO(3560,60,3900,1,.26);n=np.asarray(Image.fromarray((np.clip(v,0,1)*255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(26)),np.float32)/255;GUARDA('galaxias',1-(1-o)*(1-n*np.array([.4,.38,.7])*.7))
     if 'via' in Q:
-        c=CIELO(3560,60,3900,1.05,.25);y=np.mgrid[0:A,0:W][0];GUARDA('via_lactea',c*(1-.75*SM(620,900,y))[...,None])
+        c=CIELO(3560,60,3900,.8,.25);y=np.mgrid[0:A,0:W][0];GUARDA('via_lactea',c*(1-.75*SM(620,900,y))[...,None])
     if 'orbita' in Q:
         c=CIELO(300,120,3600,.6,.27);GUARDA('orbita',ESFERA(c,1180,1560,1120,T,(-.45,-.75,.5),-2.6,AT,NUBES(),.2))
